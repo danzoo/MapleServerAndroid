@@ -153,6 +153,19 @@ public class StatEffect {
         return loadFromData(source, itemid, false, false);
     }
 
+    // A timed stat buff with no WZ source: code-defined triggers (chair effects) build their
+    // statups by hand and hand them in here. The sourceid keys the character's buff registry and
+    // doubles as the buff icon; overTime is what routes applyTo into the buff path.
+    public static StatEffect createSyntheticBuff(int sourceid, int durationMs, List<Pair<BuffStat, Integer>> statups) {
+        StatEffect ret = new StatEffect();
+        ret.sourceid = sourceid;
+        ret.duration = durationMs;
+        ret.overTime = true;
+        ret.skill = false;
+        ret.statups = statups;
+        return ret;
+    }
+
     private static void addBuffStatPairToListIfNotZero(List<Pair<BuffStat, Integer>> list, BuffStat buffstat, Integer val) {
         if (val != 0) {
             list.add(new Pair<>(buffstat, val));

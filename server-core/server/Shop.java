@@ -240,6 +240,21 @@ public class Shop {
         return items.get(slot);
     }
 
+    // Rechargeables appended to a shop have no shopitems row, so without this they carry price 0,
+    // and Shop.buy falls through every branch for a zero-price zero-pitch item and silently drops
+    // the purchase. Price a full stack from the item data: the whole-stack price where the item
+    // carries one, otherwise unit price times the stack size (some stars only have unitPrice).
+    private static int rechargeablePrice(int itemId) {
+        ItemInformationProvider ii = ItemInformationProvider.getInstance();
+        int price = ii.getWholePrice(itemId);
+
+        if (price > 0) {
+            return price;
+        }
+
+        return (int) Math.ceil(ii.getUnitPrice(itemId) * ii.getBaseSlotMax(itemId));
+    }
+
     public static Shop createFromDB(int id, boolean isShopId) {
         Shop ret = null;
         int shopId = -1;
@@ -277,7 +292,10 @@ public class Shop {
                             priceIdx != -1 &&
                             pitchIdx != -1) {
                         if (ItemConstants.isRechargeable(itemCursor.getInt(itemidIdx))) {
-                            ShopItem starItem = new ShopItem((short) 1, itemCursor.getInt(itemidIdx), itemCursor.getInt(priceIdx), itemCursor.getInt(pitchIdx));
+                            int dbPrice = itemCursor.getInt(priceIdx);
+                            ShopItem starItem = new ShopItem((short) 1, itemCursor.getInt(itemidIdx),
+                                    dbPrice > 0 ? dbPrice : rechargeablePrice(itemCursor.getInt(itemidIdx)),
+                                    itemCursor.getInt(pitchIdx));
                             ret.addItem(starItem);
                             if (rechargeableItems.contains(starItem.getItemId())) {
                                 recharges.remove(Integer.valueOf(starItem.getItemId()));
@@ -289,7 +307,7 @@ public class Shop {
                 }
 
                 for (Integer recharge : recharges) {
-                    ret.addItem(new ShopItem((short) 1000, recharge, 0, 0));
+                    ret.addItem(new ShopItem((short) 1000, recharge, rechargeablePrice(recharge), 0));
                 }
             }
         } catch (SQLiteException e) {

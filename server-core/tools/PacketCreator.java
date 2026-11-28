@@ -6291,16 +6291,25 @@ public class PacketCreator {
     }
 
     public static Packet showOwnRecovery(byte heal) {
+        return showOwnRecovery(heal, false);
+    }
+
+    // Mode 0x0A pops an HP recovery, 0x0B an MP one; the client draws both as a heal number.
+    public static Packet showOwnRecovery(byte heal, boolean mp) {
         OutPacket p = OutPacket.create(SendOpcode.SHOW_ITEM_GAIN_INCHAT);
-        p.writeByte(0x0A);
+        p.writeByte(mp ? 0x0B : 0x0A);
         p.writeByte(heal);
         return p;
     }
 
     public static Packet showRecovery(int chrId, byte amount) {
+        return showRecovery(chrId, amount, false);
+    }
+
+    public static Packet showRecovery(int chrId, byte amount, boolean mp) {
         OutPacket p = OutPacket.create(SendOpcode.SHOW_FOREIGN_EFFECT);
         p.writeInt(chrId);
-        p.writeByte(0x0A);
+        p.writeByte(mp ? 0x0B : 0x0A);
         p.writeByte(amount);
         return p;
     }

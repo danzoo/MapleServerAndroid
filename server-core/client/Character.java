@@ -229,6 +229,8 @@ public class Character extends AbstractCharacterObject {
     private ScheduledFuture<?> recoveryTask = null;
     private ScheduledFuture<?> extraRecoveryTask = null;
     private ScheduledFuture<?> chairRecoveryTask = null;
+    private ScheduledFuture<?> chairBuffTask = null;
+    private StatEffect activeChairBuff = null;
     private ScheduledFuture<?> pendantOfSpirit = null; //1122017
     private ScheduledFuture<?> cpqSchedule = null;
     private final Lock chrLock = new ReentrantLock(true);
@@ -2483,6 +2485,104 @@ public class Character extends AbstractCharacterObject {
             }, healInterval, healInterval);
         } finally {
             chrLock.unlock();
+        }
+    }
+
+    // Item chairs carry their recovery rates in the Install data (info/recoveryHP, info/recoveryMP)
+    // and, unlike map chairs, have no skill buff to arm the generic chair task. Schedule one straight
+    // from the item values; it cancels itself once the player is no longer on this chair.
+    private void startItemChairRecovery(int itemId) {
+        final Pair<Integer, Integer> rec = ItemInformationProvider.getInstance().getChairRecovery(itemId);
+        final int healHP = rec.getLeft();
+        final int healMP = rec.getRight();
+
+        if (healHP <= 0 && healMP <= 0) {
+            return;
+        }
+
+        chrLock.lock();
+        try {
+            if (chairRecoveryTask != null) {
+                stopChairTask();
+            }
+
+            chairRecoveryTask = TimerManager.getInstance().register(new Runnable() {
+                @Override
+                public void run() {
+                    if (chair.get() != itemId) {
+                        stopChairTask();
+                        return;
+                    }
+
+                    if (healHP > 0) {
+                        byte recHP = (byte) Math.min(healHP, 127);
+                        sendPacket(PacketCreator.showOwnRecovery(recHP));
+                        getMap().broadcastMessage(Character.this, PacketCreator.showRecovery(id, recHP), false);
+                    }
+
+                    if (healMP > 0) {
+                        byte recMP = (byte) Math.min(healMP, 127);
+                        sendPacket(PacketCreator.showOwnRecovery(recMP, true));
+                        getMap().broadcastMessage(Character.this, PacketCreator.showRecovery(id, recMP, true), false);
+                    }
+
+                    addMPHP(healHP, healMP);
+                }
+            }, 10000, 10000);
+        } finally {
+            chrLock.unlock();
+        }
+    }
+
+    // A chair registered in ChairBuffRegistry grants its buff once the player has stayed seated for
+    // the trigger's delay; standing up before then cancels the pending grant, and standing up after
+    // removes an already-granted buff with the chair.
+    private void startChairBuffTask(int itemId) {
+        final ChairBuffRegistry.Trigger trigger = ChairBuffRegistry.get(itemId);
+        if (trigger == null) {
+            return;
+        }
+
+        stopChairBuffTask();
+
+        chrLock.lock();
+        try {
+            chairBuffTask = TimerManager.getInstance().schedule(new Runnable() {
+                @Override
+                public void run() {
+                    if (chair.get() != itemId) {
+                        return;
+                    }
+
+                    activeChairBuff = ChairBuffRegistry.buildEffect(itemId);
+                    if (activeChairBuff != null) {
+                        activeChairBuff.applyTo(Character.this);
+                    }
+                }
+            }, trigger.sitDelayMs);
+        } finally {
+            chrLock.unlock();
+        }
+    }
+
+    private void stopChairBuffTask() {
+        StatEffect toCancel = null;
+
+        chrLock.lock();
+        try {
+            if (chairBuffTask != null) {
+                chairBuffTask.cancel(false);
+                chairBuffTask = null;
+            }
+
+            toCancel = activeChairBuff;
+            activeChairBuff = null;
+        } finally {
+            chrLock.unlock();
+        }
+
+        if (toCancel != null) {
+            cancelEffect(toCancel, false, -1);
         }
     }
 
@@ -7875,6 +7975,8 @@ public class Character extends AbstractCharacterObject {
                 this.getWorldServer().unregisterFisherPlayer(this);
             }
 
+            stopChairTask();
+            stopChairBuffTask();
             setChair(-1);
             if (unregisterChairBuff()) {
                 getMap().broadcastMessage(this, PacketCreator.cancelForeignChairSkillEffect(this.getId()), false);
@@ -7892,6 +7994,8 @@ public class Character extends AbstractCharacterObject {
                 if (chair.get() < 0) {
                     setChair(itemId);
                     getMap().broadcastMessage(this, PacketCreator.showChair(this.getId(), itemId), false);
+                    startItemChairRecovery(itemId);
+                    startChairBuffTask(itemId);
                 }
                 sendPacket(PacketCreator.enableActions());
             } else if (itemId >= 0) {    // sit on map chair

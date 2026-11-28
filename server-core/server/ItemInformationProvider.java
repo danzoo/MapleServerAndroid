@@ -102,6 +102,7 @@ public class ItemInformationProvider {
     protected Map<Integer, Integer> equipMaxLevelCache = new HashMap<>();
     protected Map<Integer, List<Integer>> scrollReqsCache = new HashMap<>();
     protected Map<Integer, Integer> wholePriceCache = new HashMap<>();
+    protected Map<Integer, Pair<Integer, Integer>> chairRecoveryCache = new HashMap<>();
     protected Map<Integer, Double> unitPriceCache = new HashMap<>();
     protected Map<Integer, Integer> projectileWatkCache = new HashMap<>();
     protected Map<Integer, String> nameCache = new HashMap<>();
@@ -361,9 +362,15 @@ public class ItemInformationProvider {
     }
 
     public short getSlotMax(Client c, int itemId) {
+        return (short) (getBaseSlotMax(itemId) + getExtraSlotMaxFromPlayer(c, itemId));
+    }
+
+    // The slot limit from item data alone, without the player's mastery bonus. Shop pricing needs
+    // it at a point where no client is at hand.
+    public short getBaseSlotMax(int itemId) {
         Short slotMax = slotMaxCache.get(itemId);
         if (slotMax != null) {
-            return (short) (slotMax + getExtraSlotMaxFromPlayer(c, itemId));
+            return slotMax;
         }
         short ret = 0;
         Data item = getItemData(itemId);
@@ -381,7 +388,34 @@ public class ItemInformationProvider {
         }
 
         slotMaxCache.put(itemId, ret);
-        return (short) (ret + getExtraSlotMaxFromPlayer(c, itemId));
+        return ret;
+    }
+
+    // A chair's advertised regen, read from the Install data (info/recoveryHP / info/recoveryMP).
+    // Returns {hp, mp} per tick; {0, 0} when the chair recovers nothing.
+    public Pair<Integer, Integer> getChairRecovery(int itemId) {
+        Pair<Integer, Integer> cached = chairRecoveryCache.get(itemId);
+        if (cached != null) {
+            return cached;
+        }
+
+        int hp = 0;
+        int mp = 0;
+        Data item = getItemData(itemId);
+        if (item != null) {
+            Data hpEntry = item.getChildByPath("info/recoveryHP");
+            Data mpEntry = item.getChildByPath("info/recoveryMP");
+            if (hpEntry != null) {
+                hp = DataTool.getInt(hpEntry);
+            }
+            if (mpEntry != null) {
+                mp = DataTool.getInt(mpEntry);
+            }
+        }
+
+        Pair<Integer, Integer> rec = new Pair<>(hp, mp);
+        chairRecoveryCache.put(itemId, rec);
+        return rec;
     }
 
     public int getMeso(int itemId) {
