@@ -24,6 +24,7 @@ package client.inventory.manipulator;
 import client.BuffStat;
 import client.Character;
 import client.Client;
+import client.Job;
 import client.inventory.*;
 import client.newyear.NewYearCardRecord;
 import config.YamlConfig;
@@ -526,8 +527,9 @@ public class InventoryManipulator {
         if (source == null || !ii.canWearEquipment(chr, source, dst)) {
             c.sendPacket(PacketCreator.enableActions());
             return;
-        } else if ((ItemId.isExplorerMount(source.getItemId()) && chr.isCygnus()) ||
-                ((ItemId.isCygnusMount(source.getItemId())) && !chr.isCygnus())) {// Adventurer taming equipment
+        } else if (chr.getJob() != Job.GOD &&
+                ((ItemId.isExplorerMount(source.getItemId()) && chr.isCygnus()) ||
+                ((ItemId.isCygnusMount(source.getItemId())) && !chr.isCygnus()))) {// Adventurer taming equipment
             return;
         }
         boolean itemChanged = false;

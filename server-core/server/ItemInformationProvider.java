@@ -1793,7 +1793,7 @@ public class ItemInformationProvider {
             return items;
         }
         Collection<Item> itemz = new LinkedList<>();
-        if (chr.getJob() == Job.SUPERGM || chr.getJob() == Job.GM) {
+        if (chr.getJob() == Job.SUPERGM || chr.getJob() == Job.GM || chr.getJob() == Job.GOD) {
             for (Item item : items) {
                 Equip equip = (Equip) item;
                 equip.wear(true);
@@ -1881,7 +1881,7 @@ public class ItemInformationProvider {
             return false;
         }
 
-        if (chr.getJob() == Job.SUPERGM || chr.getJob() == Job.GM) {
+        if (chr.getJob() == Job.SUPERGM || chr.getJob() == Job.GM || chr.getJob() == Job.GOD) {
             equip.wear(true);
             return true;
         }
