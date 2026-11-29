@@ -34,6 +34,16 @@ public class MapleDBHelper extends SQLiteOpenHelper {
             }
         }
         migrateInventoryTypes();
+        migrateOfflineState();
+    }
+
+    private void migrateOfflineState() {
+        SQLiteDatabase db = getWritableDatabase();
+        db.execSQL("CREATE TABLE IF NOT EXISTS playerbuffs ("
+            + "charid INTEGER NOT NULL, ordinal INTEGER NOT NULL, "
+            + "sourceid INTEGER NOT NULL, sourcelevel INTEGER NOT NULL DEFAULT 0, "
+            + "starttime INTEGER NOT NULL, expiretime INTEGER NOT NULL, "
+            + "statvalues TEXT NOT NULL DEFAULT '{}', PRIMARY KEY (charid, sourceid))");
     }
 
     // Idempotent migration for the dedicated scroll/ore inventories: move pre-existing scrolls

@@ -47,6 +47,9 @@ import constants.id.MapId;
 import constants.id.MobId;
 import constants.inventory.ItemConstants;
 import constants.skills.*;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import net.packet.Packet;
 import net.server.HostPort;
 import net.server.PlayerBuffValueHolder;
@@ -104,6 +107,7 @@ import static java.util.concurrent.TimeUnit.*;
 
 public class Character extends AbstractCharacterObject {
     private static final Logger log = LoggerFactory.getLogger(Character.class);
+    private static final ObjectMapper OFFLINE_BUFF_MAPPER = new ObjectMapper();
     private static final long SLOW_CHARACTER_OPERATION_NANOS = MILLISECONDS.toNanos(250);
     private volatile String activeSavePhase = "idle";
 
@@ -210,6 +214,7 @@ public class Character extends AbstractCharacterObject {
     private final Map<Disease, Long> diseaseExpires = new LinkedHashMap<>();
     private final Map<Integer, Map<BuffStat, BuffStatValueHolder>> buffEffects = new LinkedHashMap<>(); // non-overriding buffs thanks to Ronan
     private final Map<Integer, Long> buffExpires = new LinkedHashMap<>();
+    private transient List<PersistentBuff> persistentBuffsToRestore = new ArrayList<>();
     private final Map<Integer, KeyBinding> keymap = new LinkedHashMap<>();
     private final Map<Integer, Summon> summons = new LinkedHashMap<>();
     private final Map<Integer, CooldownValueHolder> coolDowns = new LinkedHashMap<>();
@@ -2238,6 +2243,7 @@ public class Character extends AbstractCharacterObject {
             String whereClause3 = "charid = ?";
             String[] whereArgs3 = {String.valueOf(cid)};
             con.delete("cooldowns", whereClause3, whereArgs3);
+            con.delete("playerbuffs", whereClause3, whereArgs3);
 
             String whereClause4 = "charid = ?";
             String[] whereArgs4 = {String.valueOf(cid)};
@@ -3539,6 +3545,97 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
+    public List<PersistentBuff> snapshotPersistentBuffs() {
+        List<PersistentBuff> ret = new ArrayList<>();
+        long now = Server.getInstance().getCurrentTime();
+
+        effLock.lock();
+        chrLock.lock();
+        try {
+            int ordinal = 0;
+            for (Entry<Integer, Map<BuffStat, BuffStatValueHolder>> source : buffEffects.entrySet()) {
+                StatEffect effect = getEffectFromBuffSource(source.getValue());
+                Long expiration = buffExpires.get(source.getKey());
+                if (effect == null || !effect.isPersistableOffline() || expiration == null || expiration <= now) {
+                    continue;
+                }
+
+                int sourceLevel = 0;
+                if (effect.isSkill()) {
+                    Skill sourceSkill = SkillFactory.getSkill(effect.getSourceId());
+                    SkillEntry entry = sourceSkill == null ? null : skills.get(sourceSkill);
+                    if (entry != null) {
+                        sourceLevel = entry.skillevel;
+                    }
+                }
+
+                Map<BuffStat, Integer> statValues = new LinkedHashMap<>();
+                for (Entry<BuffStat, BuffStatValueHolder> stat : source.getValue().entrySet()) {
+                    statValues.put(stat.getKey(), stat.getValue().value);
+                }
+
+                ret.add(new PersistentBuff(ordinal++, source.getKey(), sourceLevel,
+                        source.getValue().values().iterator().next().startTime,
+                        expiration, statValues));
+            }
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
+
+        return ret;
+    }
+
+    public void restorePersistentBuffs() {
+        List<PersistentBuff> pending = new ArrayList<>(persistentBuffsToRestore);
+        persistentBuffsToRestore.clear();
+        if (pending.isEmpty()) {
+            return;
+        }
+
+        List<PersistentBuff> restored = new ArrayList<>();
+        long now = Server.getInstance().getCurrentTime();
+        for (PersistentBuff saved : pending) {
+            if (saved.expiretime <= now) {
+                continue;
+            }
+
+            StatEffect effect;
+            if (saved.sourceid > 0) {
+                Skill skill = SkillFactory.getSkill(saved.sourceid);
+                effect = skill == null || saved.sourcelevel <= 0 ? null : skill.getEffect(saved.sourcelevel);
+            } else {
+                effect = ItemInformationProvider.getInstance().getItemEffect(-saved.sourceid);
+            }
+
+            if (effect == null || effect.getBuffSourceId() != saved.sourceid || !effect.isPersistableOffline()) {
+                log.warn("Skipping unavailable offline buff {} for character {}", saved.sourceid, id);
+                continue;
+            }
+
+            registerEffect(effect, saved.starttime, saved.expiretime, true, saved.statvalues);
+            restored.add(saved);
+        }
+
+        for (PersistentBuff saved : restored) {
+            StatEffect effect = saved.sourceid > 0
+                    ? SkillFactory.getSkill(saved.sourceid).getEffect(saved.sourcelevel)
+                    : ItemInformationProvider.getInstance().getItemEffect(-saved.sourceid);
+            List<Pair<BuffStat, Integer>> statups = new ArrayList<>();
+            for (Entry<BuffStat, Integer> entry : saved.statvalues.entrySet()) {
+                statups.add(new Pair<>(entry.getKey(), entry.getValue()));
+            }
+            effect.updateBuffEffect(this, statups, saved.starttime);
+        }
+
+        SQLiteDatabase con = DatabaseConnection.getConnection();
+        try {
+            con.delete("playerbuffs", "charid = ?", new String[]{String.valueOf(id)});
+        } catch (SQLiteException se) {
+            log.error("restorePersistentBuffs delete error", se);
+        }
+    }
+
     public List<Pair<BuffStat, Integer>> getAllActiveStatups() {
         effLock.lock();
         chrLock.lock();
@@ -4518,6 +4615,11 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void registerEffect(StatEffect effect, long starttime, long expirationtime, boolean isSilent) {
+        registerEffect(effect, starttime, expirationtime, isSilent, null);
+    }
+
+    private void registerEffect(StatEffect effect, long starttime, long expirationtime,
+                                boolean isSilent, Map<BuffStat, Integer> savedStatValues) {
         if (effect.isDragonBlood()) {
             prepareDragonBlood(effect);
         } else if (effect.isBerserk()) {
@@ -4634,7 +4736,9 @@ public class Character extends AbstractCharacterObject {
             Map<BuffStat, BuffStatValueHolder> appliedStatups = new LinkedHashMap<>();
 
             for (Pair<BuffStat, Integer> ps : effect.getStatups()) {
-                appliedStatups.put(ps.getLeft(), new BuffStatValueHolder(effect, starttime, ps.getRight()));
+                int value = savedStatValues != null && savedStatValues.containsKey(ps.getLeft())
+                        ? savedStatValues.get(ps.getLeft()) : ps.getRight();
+                appliedStatups.put(ps.getLeft(), new BuffStatValueHolder(effect, starttime, value));
             }
 
             boolean active = effect.isActive(this);
@@ -7632,6 +7736,24 @@ public class Character extends AbstractCharacterObject {
                 String[] whereArgs = {String.valueOf(ret.getId())};
                 con.delete(table, whereClause, whereArgs);
 
+                try (Cursor ps = con.rawQuery("SELECT sourceid,sourcelevel,starttime,expiretime,statvalues FROM playerbuffs WHERE charid = ? ORDER BY ordinal", new String[]{String.valueOf(ret.getId())})) {
+                    while (ps.moveToNext()) {
+                        try {
+                            PersistentBuff saved = new PersistentBuff();
+                            saved.sourceid = ps.getInt(ps.getColumnIndexOrThrow("sourceid"));
+                            saved.sourcelevel = ps.getInt(ps.getColumnIndexOrThrow("sourcelevel"));
+                            saved.starttime = ps.getLong(ps.getColumnIndexOrThrow("starttime"));
+                            saved.expiretime = ps.getLong(ps.getColumnIndexOrThrow("expiretime"));
+                            saved.statvalues = OFFLINE_BUFF_MAPPER.readValue(
+                                    ps.getString(ps.getColumnIndexOrThrow("statvalues")),
+                                    new TypeReference<Map<BuffStat, Integer>>() {});
+                            ret.persistentBuffsToRestore.add(saved);
+                        } catch (JsonProcessingException e) {
+                            log.error("loadCharFromDB playerbuff error", e);
+                        }
+                    }
+                }
+
                 // Debuffs (load)
                 Map<Disease, Pair<Long, MobSkill>> loadedDiseases = new LinkedHashMap<>();
                 try (Cursor ps = con.rawQuery("SELECT * FROM playerdiseases WHERE charid = ?", new String[]{String.valueOf(ret.getId())})) {
@@ -8443,52 +8565,55 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
-    public synchronized void saveCooldowns() {
-        List<PlayerCoolDownValueHolder> listcd = getAllCooldowns();
+    public synchronized void savePersistentState(List<PersistentBuff> buffs) {
+        List<PlayerCoolDownValueHolder> cooldowns = getAllCooldowns();
+        Map<Disease, Pair<Long, MobSkill>> diseases = getAllDiseases();
+        SQLiteDatabase con = DatabaseConnection.getConnection();
 
-        if (!listcd.isEmpty()) {
-            SQLiteDatabase con = DatabaseConnection.getConnection();
-            try {
-                deleteWhereCharacterId(con, "DELETE FROM cooldowns WHERE charid = ?");
-                ContentValues cooldownValues = new ContentValues();
+        try {
+            con.beginTransaction();
+            con.delete("playerbuffs", "charid = ?", new String[]{String.valueOf(getId())});
+            con.delete("cooldowns", "charid = ?", new String[]{String.valueOf(getId())});
+            con.delete("playerdiseases", "charid = ?", new String[]{String.valueOf(getId())});
+
+            ContentValues buffValues = new ContentValues();
+            for (PersistentBuff buff : buffs) {
+                buffValues.put("charid", getId());
+                buffValues.put("ordinal", buff.ordinal);
+                buffValues.put("sourceid", buff.sourceid);
+                buffValues.put("sourcelevel", buff.sourcelevel);
+                buffValues.put("starttime", buff.starttime);
+                buffValues.put("expiretime", buff.expiretime);
+                buffValues.put("statvalues", OFFLINE_BUFF_MAPPER.writeValueAsString(buff.statvalues));
+                con.insert("playerbuffs", null, buffValues);
+            }
+
+            ContentValues cooldownValues = new ContentValues();
+            for (PlayerCoolDownValueHolder cooling : cooldowns) {
                 cooldownValues.put("charid", getId());
-                String cooldownTable = "cooldowns";
-
-                for (PlayerCoolDownValueHolder cooling : listcd) {
-                    cooldownValues.put("SkillID", cooling.skillId);
-                    cooldownValues.put("StartTime", cooling.startTime);
-                    cooldownValues.put("length", cooling.length);
-                    con.insert(cooldownTable, null, cooldownValues);
-                }
-            } catch (SQLiteException se) {
-                log.error("saveCooldowns error", se);
+                cooldownValues.put("SkillID", cooling.skillId);
+                cooldownValues.put("StartTime", cooling.startTime);
+                cooldownValues.put("length", cooling.length);
+                con.insert("cooldowns", null, cooldownValues);
             }
-        }
 
-        Map<Disease, Pair<Long, MobSkill>> listds = getAllDiseases();
-        if (!listds.isEmpty()) {
-            SQLiteDatabase con = DatabaseConnection.getConnection();
-            try {
-                deleteWhereCharacterId(con, "DELETE FROM playerdiseases WHERE charid = ?");
-                ContentValues diseaseValues = new ContentValues();
+            ContentValues diseaseValues = new ContentValues();
+            for (Entry<Disease, Pair<Long, MobSkill>> entry : diseases.entrySet()) {
+                MobSkill mobSkill = entry.getValue().getRight();
+                MobSkillId mobSkillId = mobSkill.getId();
                 diseaseValues.put("charid", getId());
-
-                String diseaseTable = "playerdiseases";
-
-                for (Map.Entry<Disease, Pair<Long, MobSkill>> entry : listds.entrySet()) {
-                    diseaseValues.put("disease", entry.getKey().ordinal());
-
-                    MobSkill mobSkill = entry.getValue().getRight();
-                    MobSkillId mobSkillId = mobSkill.getId();
-                    diseaseValues.put("mobskillid", mobSkillId.type().getId());
-                    diseaseValues.put("mobskilllv", mobSkillId.level());
-                    diseaseValues.put("length", entry.getValue().getLeft().intValue());
-
-                    con.insert(diseaseTable, null, diseaseValues);
-                }
-            } catch (SQLiteException se) {
-                log.error("save playerdiseases error", se);
+                diseaseValues.put("disease", entry.getKey().ordinal());
+                diseaseValues.put("mobskillid", mobSkillId.type().getId());
+                diseaseValues.put("mobskilllv", mobSkillId.level());
+                diseaseValues.put("length", entry.getValue().getLeft().intValue());
+                con.insert("playerdiseases", null, diseaseValues);
             }
+
+            con.setTransactionSuccessful();
+        } catch (SQLiteException | JsonProcessingException se) {
+            log.error("savePersistentState error", se);
+        } finally {
+            con.endTransaction();
         }
     }
 
@@ -10040,6 +10165,28 @@ public class Character extends AbstractCharacterObject {
     private void silentPartyUpdateInternal(Party chrParty) {
         if (chrParty != null) {
             getWorldServer().updateParty(chrParty.getId(), PartyOperation.SILENT_UPDATE, getMPC());
+        }
+    }
+
+    public static class PersistentBuff {
+        public int ordinal;
+        public int sourceid;
+        public int sourcelevel;
+        public long starttime;
+        public long expiretime;
+        public Map<BuffStat, Integer> statvalues = new LinkedHashMap<>();
+
+        public PersistentBuff() {
+        }
+
+        PersistentBuff(int ordinal, int sourceid, int sourcelevel, long starttime,
+                       long expiretime, Map<BuffStat, Integer> statvalues) {
+            this.ordinal = ordinal;
+            this.sourceid = sourceid;
+            this.sourcelevel = sourcelevel;
+            this.starttime = starttime;
+            this.expiretime = expiretime;
+            this.statvalues = statvalues;
         }
     }
 

@@ -995,6 +995,7 @@ public class Client extends ChannelInboundHandlerAdapter {
 
     private void disconnectInternal(boolean shutdown, boolean cashshop) {//once per Client instance
         if (player != null && player.isLoggedin() && player.getClient() != null) {
+            final List<Character.PersistentBuff> persistentBuffs = player.snapshotPersistentBuffs();
             final int messengerid = player.getMessenger() == null ? 0 : player.getMessenger().getId();
             //final int fid = player.getFamilyId();
             final BuddyList bl = player.getBuddylist();
@@ -1050,7 +1051,7 @@ public class Client extends ChannelInboundHandlerAdapter {
                     wserv.removePlayer(player);
                     //getChannelServer().removePlayer(player); already being done
 
-                    player.saveCooldowns();
+                    player.savePersistentState(persistentBuffs);
                     player.cancelAllDebuffs();
                     player.saveCharToDB(true);
 
@@ -1062,7 +1063,7 @@ public class Client extends ChannelInboundHandlerAdapter {
                 } else {
                     getChannelServer().removePlayer(player);
 
-                    player.saveCooldowns();
+                    player.savePersistentState(persistentBuffs);
                     player.cancelAllDebuffs();
                     player.saveCharToDB();
                 }

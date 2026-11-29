@@ -1754,6 +1754,25 @@ public class StatEffect {
         return null;
     }
 
+    public boolean isPersistableOffline() {
+        if (statups.isEmpty() || isMapChair() || isMagicDoor() || isMonsterRiding()
+                || isBeholder() || isMist() || isCombo() || getSummonMovementType() != null) {
+            return false;
+        }
+
+        for (Pair<BuffStat, Integer> statup : statups) {
+            switch (statup.getLeft()) {
+                case ARAN_COMBO:
+                case COMBO:
+                case ENERGY_CHARGE:
+                case HOMING_BEACON:
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
     public boolean isSkill() {
         return skill;
     }

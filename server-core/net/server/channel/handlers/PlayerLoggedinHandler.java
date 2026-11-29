@@ -229,6 +229,10 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
             }
 
             c.sendPacket(PacketCreator.getCharInfo(player));
+            if (newcomer) {
+                // SET_FIELD creates the client's player object; restore after it or the buff packet is discarded.
+                player.restorePersistentBuffs();
+            }
             if (!player.isHidden()) {
                 if (player.isGM() && YamlConfig.config.server.USE_AUTOHIDE_GM) {
                     player.toggleHide(true);

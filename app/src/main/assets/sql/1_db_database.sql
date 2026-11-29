@@ -181,6 +181,16 @@ CREATE TABLE IF NOT EXISTS `cooldowns` (
 ,  `length` integer  NOT NULL
 ,  `StartTime` integer  NOT NULL
 );
+CREATE TABLE IF NOT EXISTS `playerbuffs` (
+  `charid` integer NOT NULL
+,  `ordinal` integer NOT NULL
+,  `sourceid` integer NOT NULL
+,  `sourcelevel` integer NOT NULL DEFAULT 0
+,  `starttime` integer NOT NULL
+,  `expiretime` integer NOT NULL
+,  `statvalues` text NOT NULL DEFAULT '{}'
+,  PRIMARY KEY (`charid`, `sourceid`)
+);
 CREATE TABLE IF NOT EXISTS `temp_data` (
   `dropperid` integer NOT NULL
 ,  `itemid` integer NOT NULL DEFAULT '0'
