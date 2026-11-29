@@ -3586,9 +3586,35 @@ public class Character extends AbstractCharacterObject {
         return ret;
     }
 
-    public void restorePersistentBuffs() {
+    private static List<PersistentBuff> loadPersistentBuffsFromDB(int characterId) {
+        List<PersistentBuff> buffs = new ArrayList<>();
+        SQLiteDatabase con = DatabaseConnection.getConnection();
+        try (Cursor ps = con.rawQuery("SELECT sourceid,sourcelevel,starttime,expiretime,statvalues FROM playerbuffs WHERE charid = ? ORDER BY ordinal", new String[]{String.valueOf(characterId)})) {
+            while (ps.moveToNext()) {
+                try {
+                    PersistentBuff saved = new PersistentBuff();
+                    saved.sourceid = ps.getInt(ps.getColumnIndexOrThrow("sourceid"));
+                    saved.sourcelevel = ps.getInt(ps.getColumnIndexOrThrow("sourcelevel"));
+                    saved.starttime = ps.getLong(ps.getColumnIndexOrThrow("starttime"));
+                    saved.expiretime = ps.getLong(ps.getColumnIndexOrThrow("expiretime"));
+                    saved.statvalues = OFFLINE_BUFF_MAPPER.readValue(
+                            ps.getString(ps.getColumnIndexOrThrow("statvalues")),
+                            new TypeReference<Map<BuffStat, Integer>>() {});
+                    buffs.add(saved);
+                } catch (JsonProcessingException e) {
+                    log.error("loadCharFromDB playerbuff error", e);
+                }
+            }
+        }
+        return buffs;
+    }
+
+    public void restorePersistentBuffs(boolean loadFromDatabase) {
         List<PersistentBuff> pending = new ArrayList<>(persistentBuffsToRestore);
         persistentBuffsToRestore.clear();
+        if (pending.isEmpty() && loadFromDatabase) {
+            pending = loadPersistentBuffsFromDB(id);
+        }
         if (pending.isEmpty()) {
             return;
         }
@@ -7736,23 +7762,7 @@ public class Character extends AbstractCharacterObject {
                 String[] whereArgs = {String.valueOf(ret.getId())};
                 con.delete(table, whereClause, whereArgs);
 
-                try (Cursor ps = con.rawQuery("SELECT sourceid,sourcelevel,starttime,expiretime,statvalues FROM playerbuffs WHERE charid = ? ORDER BY ordinal", new String[]{String.valueOf(ret.getId())})) {
-                    while (ps.moveToNext()) {
-                        try {
-                            PersistentBuff saved = new PersistentBuff();
-                            saved.sourceid = ps.getInt(ps.getColumnIndexOrThrow("sourceid"));
-                            saved.sourcelevel = ps.getInt(ps.getColumnIndexOrThrow("sourcelevel"));
-                            saved.starttime = ps.getLong(ps.getColumnIndexOrThrow("starttime"));
-                            saved.expiretime = ps.getLong(ps.getColumnIndexOrThrow("expiretime"));
-                            saved.statvalues = OFFLINE_BUFF_MAPPER.readValue(
-                                    ps.getString(ps.getColumnIndexOrThrow("statvalues")),
-                                    new TypeReference<Map<BuffStat, Integer>>() {});
-                            ret.persistentBuffsToRestore.add(saved);
-                        } catch (JsonProcessingException e) {
-                            log.error("loadCharFromDB playerbuff error", e);
-                        }
-                    }
-                }
+                ret.persistentBuffsToRestore.addAll(loadPersistentBuffsFromDB(ret.getId()));
 
                 // Debuffs (load)
                 Map<Disease, Pair<Long, MobSkill>> loadedDiseases = new LinkedHashMap<>();
