@@ -109,17 +109,7 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
                             }
                         }
 
-                        int olv = chr.getSkillLevel(oid);
-                        if (olv <= 0) {
-                            olv = SkillFactory.getSkill(oid).getMaxLevel();
-                        }
-
-                        int duration = combo.getEffect(olv).getDuration();
-                        List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.COMBO, neworbcount));
-                        chr.setBuffedValue(BuffStat.COMBO, neworbcount);
-                        duration -= (int) (currentServerTime() - chr.getBuffedStarttime(BuffStat.COMBO));
-                        c.sendPacket(PacketCreator.giveBuff(oid, duration, stat));
-                        chr.getMap().broadcastMessage(chr, PacketCreator.giveForeignBuff(chr.getId(), stat), false);
+                        chr.updateComboOrbs(neworbcount);
                     }
                 }
             } else if (chr.getSkillLevel(SkillFactory.getSkill(5110001)) > 0 && (chr.getJob().isA(Job.MARAUDER))) {

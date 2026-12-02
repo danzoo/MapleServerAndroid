@@ -1109,10 +1109,28 @@ public class StatEffect {
     }
 
     public void updateBuffEffectUntil(Character target, List<Pair<BuffStat, Integer>> activeStats, long expiretime) {
+        // No original start known: treat the buff as freshly cast so the client cover starts empty.
+        updateBuffEffectUntil(target, activeStats, Server.getInstance().getCurrentTime(), expiretime);
+    }
+
+    public void updateBuffEffectUntil(Character target, List<Pair<BuffStat, Integer>> activeStats,
+                                      long starttime, long expiretime) {
         long now = Server.getInstance().getCurrentTime();
         if (!activeStats.isEmpty() && expiretime > now) {
-            int leftDuration = (int) Math.min(Integer.MAX_VALUE, expiretime - now);
-            target.sendPacket(PacketCreator.giveBuff(getBuffSourceId(), leftDuration, activeStats));
+            if (isMonsterRiding() && activeStats.stream().anyMatch(stat -> stat.getLeft() == BuffStat.MONSTER_RIDING)
+                    && target.getBuffSource(BuffStat.MONSTER_RIDING) == sourceid) {
+                // Riding packets encode the existing mount item and skill, not a remaining duration.
+                List<Pair<BuffStat, Integer>> ridingStats = sourceid == Corsair.BATTLE_SHIP
+                        ? activeStats : Collections.singletonList(new Pair<>(BuffStat.MONSTER_RIDING, 0));
+                target.sendPacket(PacketCreator.giveBuff(target.getMount().getItemId(), sourceid, ridingStats));
+                if (sourceid == Corsair.BATTLE_SHIP) {
+                    target.announceBattleshipHp();
+                }
+            } else {
+                int leftDuration = (int) Math.min(Integer.MAX_VALUE, expiretime - now);
+                int totalDuration = (int) Math.min(Integer.MAX_VALUE, Math.max(expiretime - starttime, leftDuration));
+                target.sendPacket(PacketCreator.giveBuff(getBuffSourceId(), leftDuration, totalDuration, activeStats));
+            }
         }
     }
 
@@ -1623,14 +1641,33 @@ public class StatEffect {
         return null;
     }
 
+    private int getRestorableSummonSkillLevel(Character chr) {
+        Skill summonSkill = SkillFactory.getSkill(sourceid);
+        if (summonSkill == null || chr.getSkillLevel(summonSkill) <= 0) {
+            return 0;
+        }
+        // Learned levels may change after casting; only the cached effect identifies the cast level.
+        int maxLevel = Math.min(summonSkill.getMaxLevel(), Byte.MAX_VALUE);
+        for (int level = 1; level <= maxLevel; level++) {
+            if (summonSkill.getEffect(level) == this) {
+                return level;
+            }
+        }
+        return 0;
+    }
+
     public boolean canRestoreBuffSummon(Character chr) {
-        return getSummonMovementType() == null || chr.getSkillLevel(sourceid) > 0;
+        return getSummonMovementType() == null || getRestorableSummonSkillLevel(chr) > 0;
     }
 
     public void restoreBuffSummon(Character chr) {
         SummonMovementType movement = getSummonMovementType();
-        if (movement != null && movement != SummonMovementType.STATIONARY && canRestoreBuffSummon(chr)) {
-            Summon summon = new Summon(chr, sourceid, chr.getPosition(), movement);
+        if (movement != null && movement != SummonMovementType.STATIONARY) {
+            int skillLevel = getRestorableSummonSkillLevel(chr);
+            if (skillLevel == 0) {
+                return;
+            }
+            Summon summon = new Summon(chr, sourceid, skillLevel, chr.getPosition(), movement);
             summon.addHP(x);
             if (isBeholder()) {
                 summon.addHP(1);

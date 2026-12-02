@@ -38,13 +38,16 @@ public class Summon extends AbstractAnimatedMapObject {
     private final SummonMovementType movementType;
 
     public Summon(Character owner, int skill, Point pos, SummonMovementType movementType) {
+        this(owner, skill, owner.getSkillLevel(SkillFactory.getSkill(skill)), pos, movementType);
+    }
+
+    public Summon(Character owner, int skill, int skillLevel, Point pos, SummonMovementType movementType) {
+        if (skillLevel < 1 || skillLevel > Byte.MAX_VALUE) {
+            throw new IllegalArgumentException("Invalid summon skill level: " + skillLevel);
+        }
         this.owner = owner;
         this.skill = skill;
-        this.skillLevel = owner.getSkillLevel(SkillFactory.getSkill(skill));
-        if (skillLevel == 0) {
-            throw new RuntimeException();
-        }
-
+        this.skillLevel = (byte) skillLevel;
         this.movementType = movementType;
         setPosition(pos);
     }

@@ -218,10 +218,7 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
             player.setEnteredChannelWorld();
 
             List<PlayerBuffValueHolder> buffs = server.getPlayerBuffStorage().getBuffsFromStorage(cid);
-            if (buffs != null) {
-                List<Pair<Long, PlayerBuffValueHolder>> timedBuffs = getLocalStartTimes(buffs);
-                player.silentGiveBuffs(timedBuffs);
-            }
+            player.prepareBuffRestoreAfterVisible(buffs);
 
             Map<Disease, Pair<Long, MobSkill>> diseases = server.getPlayerBuffStorage().getDiseasesFromStorage(cid);
             if (diseases != null) {
@@ -229,9 +226,7 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
             }
 
             c.sendPacket(PacketCreator.getCharInfo(player));
-            // SET_FIELD creates the client's player object; restore after it or the buff packet is discarded.
-            player.restorePersistentBuffs(buffs == null);
-            player.sendActiveBuffs();
+            // PLAYER_MAP_TRANSFER confirms the first fully visible game frame, not just SET_FIELD parsing.
             if (!player.isHidden()) {
                 if (player.isGM() && YamlConfig.config.server.USE_AUTOHIDE_GM) {
                     player.toggleHide(true);
@@ -390,7 +385,6 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
                 }
             }
 
-            player.buffExpireTask();
             player.diseaseExpireTask();
             player.skillCooldownTask();
             player.expirationTask();
@@ -471,16 +465,4 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
         }
     }
 
-    private static List<Pair<Long, PlayerBuffValueHolder>> getLocalStartTimes(List<PlayerBuffValueHolder> lpbvl) {
-        List<Pair<Long, PlayerBuffValueHolder>> timedBuffs = new ArrayList<>();
-        long curtime = currentServerTime();
-
-        for (PlayerBuffValueHolder pb : lpbvl) {
-            timedBuffs.add(new Pair<>(curtime - pb.usedTime, pb));
-        }
-
-        timedBuffs.sort((p1, p2) -> p1.getLeft().compareTo(p2.getLeft()));
-
-        return timedBuffs;
-    }
 }

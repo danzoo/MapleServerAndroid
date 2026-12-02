@@ -2858,6 +2858,13 @@ public class PacketCreator {
      */
     //1F 00 00 00 00 00 03 00 00 40 00 00 00 E0 00 00 00 00 00 00 00 00 E0 01 8E AA 4F 00 00 C2 EB 0B E0 01 8E AA 4F 00 00 C2 EB 0B 0C 00 8E AA 4F 00 00 C2 EB 0B 44 02 8E AA 4F 00 00 C2 EB 0B 44 02 8E AA 4F 00 00 C2 EB 0B 00 00 E0 7A 1D 00 8E AA 4F 00 00 00 00 00 00 00 00 03
     public static Packet giveBuff(int buffid, int bufflength, List<Pair<BuffStat, Integer>> statups) {
+        return giveBuff(buffid, bufflength, bufflength, statups);
+    }
+
+    // totalDuration is the buff's original full lifetime in ms; bufflength is what is actually left.
+    // The client draws its icon cover from the consumed fraction (total - left) / total, so a buff
+    // restored after logout does not look freshly cast. For a normal cast the two are equal.
+    public static Packet giveBuff(int buffid, int bufflength, int totalDuration, List<Pair<BuffStat, Integer>> statups) {
         List<Pair<BuffStat, Integer>> ordered = new ArrayList<>(statups);
         ordered.sort((left, right) -> {
             int group = Boolean.compare(left.getLeft().isFirst(), right.getLeft().isFirst());
@@ -2878,6 +2885,7 @@ public class PacketCreator {
             p.writeShort(statup.getRight().shortValue());
             p.writeInt(buffid);
             p.writeInt(bufflength);
+            p.writeInt(totalDuration);
         }
         p.writeInt(0);
         p.writeByte(0);

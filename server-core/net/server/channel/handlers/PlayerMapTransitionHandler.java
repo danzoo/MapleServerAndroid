@@ -42,7 +42,34 @@ public final class PlayerMapTransitionHandler extends AbstractPacketHandler {
     @Override
     public final void handlePacket(InPacket p, Client c) {
         Character chr = c.getPlayer();
+        if (chr == null || chr.getClient() != c) {
+            return;
+        }
+        // New clients report the field whose first fully bright frame was presented. Reject
+        // stale/malformed acknowledgements; legacy empty packets can finish ordinary map changes
+        // but cannot start a pending login buff clock.
+        if (p.available() != 0 && p.available() != Integer.BYTES) {
+            return;
+        }
+        boolean visibleReady = p.available() == Integer.BYTES;
+        int visibleMapId = visibleReady ? p.readInt() : chr.getMapId();
+        if (visibleMapId != chr.getMapId()) {
+            return;
+        }
         chr.setMapTransitionComplete();
+        if (visibleReady && chr.restoreBuffsAfterVisible(c, visibleMapId)) {
+            chr.buffExpireTask();
+            chr.updateCouponRates();
+            chr.sendActiveBuffs();
+            chr.spawnRestoredBuffSummons();
+
+            // The map-entry broadcast ran before the paused buffs were active.
+            Integer magnet = chr.getBuffedValue(BuffStat.MESO_MAGNET);
+            if (!chr.isHidden() && magnet != null) {
+                chr.getMap().broadcastMessage(chr, PacketCreator.giveForeignBuff(chr.getId(),
+                        Collections.singletonList(new Pair<>(BuffStat.MESO_MAGNET, magnet))), false);
+            }
+        }
 
         int beaconid = chr.getBuffSource(BuffStat.HOMING_BEACON);
         if (beaconid != -1) {

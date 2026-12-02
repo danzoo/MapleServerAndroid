@@ -215,6 +215,9 @@ public class Character extends AbstractCharacterObject {
     private final Map<Integer, Map<BuffStat, BuffStatValueHolder>> buffEffects = new LinkedHashMap<>(); // non-overriding buffs thanks to Ronan
     private final Map<Integer, Long> buffExpires = new LinkedHashMap<>();
     private transient List<PersistentBuff> persistentBuffsToRestore = new ArrayList<>();
+    private final Object loginBuffLock = new Object();
+    private transient List<PlayerBuffValueHolder> loginTransferBuffs;
+    private volatile boolean awaitingVisibleBuffRestore;
     private final Map<Integer, KeyBinding> keymap = new LinkedHashMap<>();
     private final Map<Integer, Summon> summons = new LinkedHashMap<>();
     private final Map<Integer, CooldownValueHolder> coolDowns = new LinkedHashMap<>();
@@ -3539,7 +3542,23 @@ public class Character extends AbstractCharacterObject {
     }
 
     public List<PersistentBuff> snapshotPersistentBuffs() {
-        return snapshotPersistentBuffs(getAllBuffs());
+        synchronized (loginBuffLock) {
+            if (awaitingVisibleBuffRestore) {
+                if (loginTransferBuffs != null) {
+                    return snapshotPersistentBuffs(loginTransferBuffs);
+                }
+                // Disconnecting behind the black screen must not overwrite the paused DB snapshot
+                // with the character's still-empty active buff registry.
+                List<PersistentBuff> saved = new ArrayList<>();
+                for (PersistentBuff buff : persistentBuffsToRestore) {
+                    saved.add(new PersistentBuff(buff.ordinal, buff.sourceid, buff.sourcelevel,
+                            buff.starttime, buff.expiretime, buff.remainingtime,
+                            buff.statvalues == null ? null : new LinkedHashMap<>(buff.statvalues)));
+                }
+                return saved;
+            }
+            return snapshotPersistentBuffs(getAllBuffs());
+        }
     }
 
     public List<PersistentBuff> snapshotPersistentBuffs(List<PlayerBuffValueHolder> storedBuffs) {
@@ -3624,6 +3643,50 @@ public class Character extends AbstractCharacterObject {
         return Long.parseLong(cursor.getString(cursor.getColumnIndexOrThrow(column)));
     }
 
+    public void prepareBuffRestoreAfterVisible(List<PlayerBuffValueHolder> transferBuffs) {
+        synchronized (loginBuffLock) {
+            loginTransferBuffs = transferBuffs == null ? null : new ArrayList<>(transferBuffs);
+            if (transferBuffs == null && persistentBuffsToRestore.isEmpty()) {
+                persistentBuffsToRestore.addAll(loadPersistentBuffsFromDB(id));
+            }
+            awaitingVisibleBuffRestore = true;
+        }
+    }
+
+    public boolean restoreBuffsAfterVisible(Client readyClient, int visibleMapId) {
+        synchronized (loginBuffLock) {
+            if (!awaitingVisibleBuffRestore || getClient() != readyClient
+                    || visibleMapId != getMapId()) {
+                return false;
+            }
+            if (loginTransferBuffs != null) {
+                long now = Server.getInstance().getCurrentTime();
+                List<Pair<Long, PlayerBuffValueHolder>> timed = new ArrayList<>();
+                for (PlayerBuffValueHolder buff : loginTransferBuffs) {
+                    timed.add(new Pair<>(now - buff.usedTime, buff));
+                }
+                timed.sort(Comparator.comparingLong(Pair::getLeft));
+                silentGiveBuffs(timed);
+                restorePersistentBuffs(false);
+            } else {
+                restorePersistentBuffs(true);
+            }
+            loginTransferBuffs = null;
+            awaitingVisibleBuffRestore = false;
+            return true;
+        }
+    }
+
+    public void spawnRestoredBuffSummons() {
+        for (Summon summon : new ArrayList<>(summons.values())) {
+            if (!summon.isStationary() && map.getMapObject(summon.getObjectId()) != summon) {
+                summon.setPosition(getPosition());
+                map.spawnSummon(summon);
+                addVisibleMapObject(summon);
+            }
+        }
+    }
+
     public void restorePersistentBuffs(boolean loadFromDatabase) {
         List<PersistentBuff> pending = new ArrayList<>(persistentBuffsToRestore);
         persistentBuffsToRestore.clear();
@@ -3702,16 +3765,19 @@ public class Character extends AbstractCharacterObject {
         try {
             Map<Integer, List<Pair<BuffStat, Integer>>> bySource = new LinkedHashMap<>();
             Map<Integer, StatEffect> activeEffects = new LinkedHashMap<>();
+            Map<Integer, Long> startTimes = new LinkedHashMap<>();
             for (Entry<BuffStat, BuffStatValueHolder> stat : effects.entrySet()) {
                 BuffStatValueHolder holder = stat.getValue();
                 int sourceId = holder.effect.getBuffSourceId();
                 bySource.computeIfAbsent(sourceId, key -> new ArrayList<>())
                         .add(new Pair<>(stat.getKey(), holder.value));
                 activeEffects.put(sourceId, holder.effect);
+                startTimes.putIfAbsent(sourceId, holder.startTime);
             }
             for (Entry<Integer, List<Pair<BuffStat, Integer>>> source : bySource.entrySet()) {
+                long exp = buffExpires.getOrDefault(source.getKey(), -1L);
                 activeEffects.get(source.getKey()).updateBuffEffectUntil(this, source.getValue(),
-                        buffExpires.getOrDefault(source.getKey(), -1L));
+                        startTimes.getOrDefault(source.getKey(), exp), exp);
             }
         } finally {
             chrLock.unlock();
@@ -6294,13 +6360,23 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
-    public void handleOrbconsume() {
-        int skillid = Crusader.COMBO;
-        Skill combo = SkillFactory.getSkill(skillid);
-        List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.COMBO, 1));
-        setBuffedValue(BuffStat.COMBO, 1);
-        sendPacket(PacketCreator.giveBuff(skillid, combo.getEffect(getSkillLevel(combo)).getDuration() + (int) ((getBuffedStarttime(BuffStat.COMBO) - System.currentTimeMillis())), stat));
+    public void updateComboOrbs(int orbCount) {
+        StatEffect comboEffect = getBuffEffect(BuffStat.COMBO);
+        if (comboEffect == null) {
+            return;
+        }
+        long expiration = getBuffExpiration(comboEffect.getBuffSourceId());
+        if (expiration <= Server.getInstance().getCurrentTime()) {
+            return;
+        }
+        List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.COMBO, orbCount));
+        setBuffedValue(BuffStat.COMBO, orbCount);
+        comboEffect.updateBuffEffectUntil(this, stat, expiration);
         getMap().broadcastMessage(this, PacketCreator.giveForeignBuff(getId(), stat), false);
+    }
+
+    public void handleOrbconsume() {
+        updateComboOrbs(1);
     }
 
     public boolean hasEntered(String script) {
@@ -6795,6 +6871,13 @@ public class Character extends AbstractCharacterObject {
             chrLock.unlock();
         }
 
+        Set<Integer> selectedCoupons = new HashSet<>(couponEffects);
+        for (BuffStatValueHolder buff : getAllStatups()) {
+            if (ItemConstants.isRateCoupon(buff.effect.getSourceId())
+                    && !selectedCoupons.contains(buff.effect.getSourceId())) {
+                cancelEffect(buff.effect, false, buff.startTime);
+            }
+        }
         for (Integer couponId : couponEffects) {
             commitBuffCoupon(couponId);
         }
@@ -6805,6 +6888,9 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void updateCouponRates() {
+        if (awaitingVisibleBuffRestore) {
+            return;
+        }
         Inventory cashInv = this.getInventory(InventoryType.CASH);
         if (cashInv == null) {
             return;
@@ -6847,8 +6933,6 @@ public class Character extends AbstractCharacterObject {
     }
 
     private void revertCouponsEffects() {
-        dispelBuffCoupons();
-
         this.expRate /= this.expCoupon;
         this.dropRate /= this.dropCoupon;
         this.mesoRate /= this.mesoCoupon;
@@ -6934,7 +7018,8 @@ public class Character extends AbstractCharacterObject {
     }
 
     private void commitBuffCoupon(int couponid) {
-        if (!isLoggedin() || getCashShop().isOpened()) {
+        if (!isLoggedin() || getCashShop().isOpened()
+                || getBuffExpiration(-couponid) > Server.getInstance().getCurrentTime()) {
             return;
         }
 
@@ -10211,13 +10296,16 @@ public class Character extends AbstractCharacterObject {
         long now = Server.getInstance().getCurrentTime();
         for (Pair<Long, PlayerBuffValueHolder> mbsv : buffs) {
             PlayerBuffValueHolder mbsvh = mbsv.getRight();
-            if (mbsvh.remainingTime > 0 && mbsvh.statValues != null) {
+            if (mbsvh.effect != null && mbsvh.remainingTime > 0 && mbsvh.statValues != null
+                    && !mbsvh.statValues.isEmpty() && mbsvh.effect.canRestoreBuffSummon(this)) {
                 long expiry = mbsvh.remainingTime >= Long.MAX_VALUE - now
                         ? Long.MAX_VALUE : now + mbsvh.remainingTime;
                 registerEffect(mbsvh.effect, mbsv.getLeft(), expiry, true, mbsvh.statValues);
                 mbsvh.effect.restoreBuffSummon(this);
-            } else if (mbsvh.remainingTime == -1) {
-                mbsvh.effect.silentApplyBuff(this, mbsv.getLeft());
+            } else {
+                // A snapshot without a remaining duration cannot be recovered by reapplying the
+                // current skill's base duration: that silently refreshes or upgrades the buff.
+                log.warn("Skipping incomplete transfer buff for character {}", id);
             }
         }
     }
