@@ -22,7 +22,6 @@ package net.server.channel.handlers;
 import client.Character;
 import client.Client;
 import constants.skills.Gunslinger;
-import constants.skills.NightWalker;
 import net.AbstractPacketHandler;
 import net.packet.InPacket;
 import org.slf4j.Logger;
@@ -44,7 +43,6 @@ public class GrenadeEffectHandler extends AbstractPacketHandler {
         int skillId = p.readInt();
 
         switch (skillId) {
-            case NightWalker.POISON_BOMB:
             case Gunslinger.GRENADE:
                 int skillLevel = chr.getSkillLevel(skillId);
                 if (skillLevel > 0) {

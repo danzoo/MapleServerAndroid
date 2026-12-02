@@ -393,7 +393,7 @@ public class StatEffect {
             } else {
                 if (isMapChair(sourceid)) {
                     addBuffStatPairToListIfNotZero(statups, BuffStat.MAP_CHAIR, 1);
-                } else if ((sourceid == Beginner.NIMBLE_FEET || sourceid == Noblesse.NIMBLE_FEET || sourceid == Evan.NIMBLE_FEET || sourceid == Legend.AGILE_BODY) && YamlConfig.config.server.USE_ULTRA_NIMBLE_FEET == true) {
+                } else if ((sourceid == Beginner.NIMBLE_FEET) && YamlConfig.config.server.USE_ULTRA_NIMBLE_FEET == true) {
                     ret.jump = (short) (ret.speed * 4);
                     ret.speed *= 15;
                 }
@@ -414,7 +414,7 @@ public class StatEffect {
             ret.lt = (Point) ltd.getData();
             ret.rb = (Point) source.getChildByPath("rb").getData();
 
-            if (YamlConfig.config.server.USE_MAXRANGE_ECHO_OF_HERO && (sourceid == Beginner.ECHO_OF_HERO || sourceid == Noblesse.ECHO_OF_HERO || sourceid == Legend.ECHO_OF_HERO || sourceid == Evan.ECHO_OF_HERO)) {
+            if (YamlConfig.config.server.USE_MAXRANGE_ECHO_OF_HERO && (sourceid == Beginner.ECHO_OF_HERO)) {
                 ret.lt = new Point(Integer.MIN_VALUE, Integer.MIN_VALUE);
                 ret.rb = new Point(Integer.MAX_VALUE, Integer.MAX_VALUE);
             }
@@ -422,7 +422,7 @@ public class StatEffect {
 
         int x = DataTool.getInt("x", source, 0);
 
-        if ((sourceid == Beginner.RECOVERY || sourceid == Noblesse.RECOVERY || sourceid == Evan.RECOVERY || sourceid == Legend.RECOVERY) && YamlConfig.config.server.USE_ULTRA_RECOVERY == true) {
+        if ((sourceid == Beginner.RECOVERY) && YamlConfig.config.server.USE_ULTRA_RECOVERY == true) {
             x *= 10;
         }
         ret.x = x;
@@ -442,41 +442,21 @@ public class StatEffect {
             switch (sourceid) {
                 // BEGINNER
                 case Beginner.RECOVERY:
-                case Noblesse.RECOVERY:
-                case Legend.RECOVERY:
-                case Evan.RECOVERY:
                     statups.add(new Pair<>(BuffStat.RECOVERY, x));
                     break;
                 case Beginner.ECHO_OF_HERO:
-                case Noblesse.ECHO_OF_HERO:
-                case Legend.ECHO_OF_HERO:
-                case Evan.ECHO_OF_HERO:
                     statups.add(new Pair<>(BuffStat.ECHO_OF_HERO, ret.x));
                     break;
                 case Beginner.MONSTER_RIDER:
-                case Noblesse.MONSTER_RIDER:
-                case Legend.MONSTER_RIDER:
                 case Corsair.BATTLE_SHIP:
                 case Beginner.SPACESHIP:
-                case Noblesse.SPACESHIP:
                 case Beginner.YETI_MOUNT1:
                 case Beginner.YETI_MOUNT2:
-                case Noblesse.YETI_MOUNT1:
-                case Noblesse.YETI_MOUNT2:
-                case Legend.YETI_MOUNT1:
-                case Legend.YETI_MOUNT2:
                 case Beginner.WITCH_BROOMSTICK:
-                case Noblesse.WITCH_BROOMSTICK:
-                case Legend.WITCH_BROOMSTICK:
                 case Beginner.BALROG_MOUNT:
-                case Noblesse.BALROG_MOUNT:
-                case Legend.BALROG_MOUNT:
                     statups.add(new Pair<>(BuffStat.MONSTER_RIDING, sourceid));
                     break;
                 case Beginner.INVINCIBLE_BARRIER:
-                case Noblesse.INVINCIBLE_BARRIER:
-                case Legend.INVICIBLE_BARRIER:
-                case Evan.INVINCIBLE_BARRIER:
                     statups.add(new Pair<>(BuffStat.DIVINE_BODY, 1));
                     break;
                 case Fighter.POWER_GUARD:
@@ -490,7 +470,6 @@ public class StatEffect {
                     statups.add(new Pair<>(BuffStat.HYPERBODYMP, ret.y));
                     break;
                 case Crusader.COMBO:
-                case DawnWarrior.COMBO:
                     statups.add(new Pair<>(BuffStat.COMBO, 1));
                     break;
                 case WhiteKnight.BW_FIRE_CHARGE:
@@ -501,8 +480,6 @@ public class StatEffect {
                 case WhiteKnight.SWORD_LIT_CHARGE:
                 case Paladin.BW_HOLY_CHARGE:
                 case Paladin.SWORD_HOLY_CHARGE:
-                case DawnWarrior.SOUL_CHARGE:
-                case ThunderBreaker.LIGHTNING_CHARGE:
                     statups.add(new Pair<>(BuffStat.WK_CHARGE, x));
                     break;
                 case DragonKnight.DRAGON_BLOOD:
@@ -511,17 +488,10 @@ public class StatEffect {
                 case Hero.STANCE:
                 case Paladin.STANCE:
                 case DarkKnight.STANCE:
-                case Aran.FREEZE_STANDING:
                     statups.add(new Pair<>(BuffStat.STANCE, iprop));
                     break;
-                case DawnWarrior.FINAL_ATTACK:
-                case WindArcher.FINAL_ATTACK:
-                    statups.add(new Pair<>(BuffStat.FINALATTACK, x));
-                    break;
-                // MAGICIAN
+                    // MAGICIAN
                 case Magician.MAGIC_GUARD:
-                case BlazeWizard.MAGIC_GUARD:
-                case Evan.MAGIC_GUARD:
                     statups.add(new Pair<>(BuffStat.MAGIC_GUARD, x));
                     break;
                 case Cleric.INVINCIBLE:
@@ -544,28 +514,14 @@ public class StatEffect {
                 case Bishop.HOLY_SHIELD:
                     statups.add(new Pair<>(BuffStat.HOLY_SHIELD, x));
                     break;
-                case BlazeWizard.ELEMENTAL_RESET:
-                case Evan.ELEMENTAL_RESET:
-                    statups.add(new Pair<>(BuffStat.ELEMENTAL_RESET, x));
-                    break;
-                case Evan.MAGIC_SHIELD:
-                    statups.add(new Pair<>(BuffStat.MAGIC_SHIELD, x));
-                    break;
-                case Evan.MAGIC_RESISTANCE:
-                    statups.add(new Pair<>(BuffStat.MAGIC_RESISTANCE, x));
-                    break;
-                case Evan.SLOW:
-                    statups.add(new Pair<>(BuffStat.SLOW, x));
                     // BOWMAN
                 case Priest.MYSTIC_DOOR:
                 case Hunter.SOUL_ARROW:
                 case Crossbowman.SOUL_ARROW:
-                case WindArcher.SOUL_ARROW:
                     statups.add(new Pair<>(BuffStat.SOULARROW, x));
                     break;
                 case Ranger.PUPPET:
                 case Sniper.PUPPET:
-                case WindArcher.PUPPET:
                 case Outlaw.OCTOPUS:
                 case Corsair.WRATH_OF_THE_OCTOPI:
                     statups.add(new Pair<>(BuffStat.PUPPET, 1));
@@ -585,18 +541,13 @@ public class StatEffect {
                 case Marksman.SHARP_EYES:
                     statups.add(new Pair<>(BuffStat.SHARP_EYES, ret.x << 8 | ret.y));
                     break;
-                case WindArcher.WIND_WALK:
-                    statups.add(new Pair<>(BuffStat.WIND_WALK, x));
-                    //break;    thanks Vcoc for noticing WW not showing for other players when changing maps
                 case Rogue.DARK_SIGHT:
-                case NightWalker.DARK_SIGHT:
                     statups.add(new Pair<>(BuffStat.DARKSIGHT, x));
                     break;
                 case Hermit.MESO_UP:
                     statups.add(new Pair<>(BuffStat.MESOUP, x));
                     break;
                 case Hermit.SHADOW_PARTNER:
-                case NightWalker.SHADOW_PARTNER:
                     statups.add(new Pair<>(BuffStat.SHADOWPARTNER, x));
                     break;
                 case ChiefBandit.MESO_GUARD:
@@ -610,26 +561,19 @@ public class StatEffect {
                     break;
                 // PIRATE
                 case Pirate.DASH:
-                case ThunderBreaker.DASH:
                 case Beginner.SPACE_DASH:
-                case Noblesse.SPACE_DASH:
                     statups.add(new Pair<>(BuffStat.DASH2, ret.x));
                     statups.add(new Pair<>(BuffStat.DASH, ret.y));
                     break;
                 case Corsair.SPEED_INFUSION:
                 case Buccaneer.SPEED_INFUSION:
-                case ThunderBreaker.SPEED_INFUSION:
                     statups.add(new Pair<>(BuffStat.SPEED_INFUSION, x));
                     break;
                 case Outlaw.HOMING_BEACON:
                 case Corsair.BULLSEYE:
                     statups.add(new Pair<>(BuffStat.HOMING_BEACON, x));
                     break;
-                case ThunderBreaker.SPARK:
-                    statups.add(new Pair<>(BuffStat.SPARK, x));
-                    break;
                 // MULTIPLE
-                case Aran.POLEARM_BOOSTER:
                 case Fighter.AXE_BOOSTER:
                 case Fighter.SWORD_BOOSTER:
                 case Page.BW_BOOSTER:
@@ -644,15 +588,7 @@ public class StatEffect {
                 case ILMage.SPELL_BOOSTER:
                 case Brawler.KNUCKLER_BOOSTER:
                 case Gunslinger.GUN_BOOSTER:
-                case DawnWarrior.SWORD_BOOSTER:
-                case BlazeWizard.SPELL_BOOSTER:
-                case WindArcher.BOW_BOOSTER:
-                case NightWalker.CLAW_BOOSTER:
-                case ThunderBreaker.KNUCKLER_BOOSTER:
-                case Evan.MAGIC_BOOSTER:
                 case Beginner.POWER_EXPLOSION:
-                case Noblesse.POWER_EXPLOSION:
-                case Legend.POWER_EXPLOSION:
                     statups.add(new Pair<>(BuffStat.BOOSTER, x));
                     break;
                 case Hero.MAPLE_WARRIOR:
@@ -667,8 +603,6 @@ public class StatEffect {
                 case Shadower.MAPLE_WARRIOR:
                 case Corsair.MAPLE_WARRIOR:
                 case Buccaneer.MAPLE_WARRIOR:
-                case Aran.MAPLE_WARRIOR:
-                case Evan.MAPLE_WARRIOR:
                     statups.add(new Pair<>(BuffStat.MAPLE_WARRIOR, ret.x));
                     break;
                 // SUMMON
@@ -688,12 +622,6 @@ public class StatEffect {
                 case Bishop.BAHAMUT:
                 case DarkKnight.BEHOLDER:
                 case Outlaw.GAVIOTA:
-                case DawnWarrior.SOUL:
-                case BlazeWizard.FLAME:
-                case WindArcher.STORM:
-                case NightWalker.DARKNESS:
-                case ThunderBreaker.LIGHTNING:
-                case BlazeWizard.IFRIT:
                     statups.add(new Pair<>(BuffStat.SUMMON, 1));
                     break;
                 // ----------------------------- MONSTER STATUS ---------------------------------- //
@@ -734,11 +662,6 @@ public class StatEffect {
                 case Buccaneer.SNATCH:
                 case Buccaneer.BARRAGE:
                 case Gunslinger.BLANK_SHOT:
-                case DawnWarrior.COMA:
-                case ThunderBreaker.BARRAGE:
-                case Aran.ROLLING_SPIN:
-                case Evan.FIRE_BREATH:
-                case Evan.BLAZE:
                     monsterStatus.put(MonsterStatus.STUN, 1);
                     break;
                 case NightLord.TAUNT:
@@ -754,14 +677,11 @@ public class StatEffect {
                 case Sniper.BLIZZARD:
                 case Outlaw.ICE_SPLITTER:
                 case FPArchMage.PARALYZE:
-                case Aran.COMBO_TEMPEST:
-                case Evan.ICE_BREATH:
                     monsterStatus.put(MonsterStatus.FREEZE, 1);
                     ret.duration *= 2; // freezing skills are a little strange
                     break;
                 case FPWizard.SLOW:
                 case ILWizard.SLOW:
-                case BlazeWizard.SLOW:
                     monsterStatus.put(MonsterStatus.SPEED, ret.x);
                     break;
                 case FPWizard.POISON_BREATH:
@@ -773,38 +693,15 @@ public class StatEffect {
                     break;
                 case ILMage.SEAL:
                 case FPMage.SEAL:
-                case BlazeWizard.SEAL:
                     monsterStatus.put(MonsterStatus.SEAL, 1);
                     break;
                 case Hermit.SHADOW_WEB: // shadow web
-                case NightWalker.SHADOW_WEB:
                     monsterStatus.put(MonsterStatus.SHADOW_WEB, 1);
                     break;
                 case FPArchMage.FIRE_DEMON:
                 case ILArchMage.ICE_DEMON:
                     monsterStatus.put(MonsterStatus.POISON, 1);
                     monsterStatus.put(MonsterStatus.FREEZE, 1);
-                    break;
-                case Evan.PHANTOM_IMPRINT:
-                    monsterStatus.put(MonsterStatus.PHANTOM_IMPRINT, x);
-                    //ARAN
-                case Aran.COMBO_ABILITY:
-                    statups.add(new Pair<>(BuffStat.ARAN_COMBO, 100));
-                    break;
-                case Aran.COMBO_BARRIER:
-                    statups.add(new Pair<>(BuffStat.COMBO_BARRIER, ret.x));
-                    break;
-                case Aran.COMBO_DRAIN:
-                    statups.add(new Pair<>(BuffStat.COMBO_DRAIN, ret.x));
-                    break;
-                case Aran.SMART_KNOCKBACK:
-                    statups.add(new Pair<>(BuffStat.SMART_KNOCKBACK, ret.x));
-                    break;
-                case Aran.BODY_PRESSURE:
-                    statups.add(new Pair<>(BuffStat.BODY_PRESSURE, ret.x));
-                    break;
-                case Aran.SNOW_CHARGE:
-                    statups.add(new Pair<>(BuffStat.WK_CHARGE, ret.duration));
                     break;
                 default:
                     break;
@@ -1032,7 +929,7 @@ public class StatEffect {
                 applyto.cancelBuffStats(BuffStat.SOULARROW);  // cancel door buff
             }
         } else if (isMist()) {
-            Rect bounds = calculateBoundingBox(sourceid == NightWalker.POISON_BOMB ? pos : applyfrom.getPosition(), applyfrom.isFacingLeft());
+            Rect bounds = calculateBoundingBox(applyfrom.getPosition(), applyfrom.isFacingLeft());
             Mist mist = new Mist(bounds, applyfrom, this);
             applyfrom.getMap().spawnMist(mist, getDuration(), mist.isPoisonMist(), false, mist.isRecoveryMist());
         } else if (isTimeLeap()) {
@@ -1216,7 +1113,14 @@ public class StatEffect {
         int localDuration = getBuffLocalDuration();
         localDuration = alchemistModifyVal(target, localDuration, false);
 
-        long leftDuration = (starttime + localDuration) - Server.getInstance().getCurrentTime();
+        updateBuffEffectUntil(target, activeStats, starttime + localDuration);
+    }
+
+    // Restore path: the persisted absolute expiry is authoritative, so the client's remaining time is
+    // taken straight from it instead of being recomputed from a start time the buff-storage path may
+    // have drifted toward "now" - which would hand back the full base duration (e.g. 吸金药水 10:00).
+    public void updateBuffEffectUntil(Character target, List<Pair<BuffStat, Integer>> activeStats, long expiretime) {
+        long leftDuration = expiretime - Server.getInstance().getCurrentTime();
         if (leftDuration > 0) {
             if (isDash() || isInfusion()) {
                 target.sendPacket(PacketCreator.givePirateBuff(activeStats, (skill ? sourceid : -sourceid), (int) leftDuration));
@@ -1245,15 +1149,15 @@ public class StatEffect {
 
             if (sourceid == Corsair.BATTLE_SHIP) {
                 ridingMountId = ItemId.BATTLESHIP;
-            } else if (sourceid == Beginner.SPACESHIP || sourceid == Noblesse.SPACESHIP) {
+            } else if (sourceid == Beginner.SPACESHIP) {
                 ridingMountId = 1932000 + applyto.getSkillLevel(sourceid);
-            } else if (sourceid == Beginner.YETI_MOUNT1 || sourceid == Noblesse.YETI_MOUNT1 || sourceid == Legend.YETI_MOUNT1) {
+            } else if (sourceid == Beginner.YETI_MOUNT1) {
                 ridingMountId = 1932003;
-            } else if (sourceid == Beginner.YETI_MOUNT2 || sourceid == Noblesse.YETI_MOUNT2 || sourceid == Legend.YETI_MOUNT2) {
+            } else if (sourceid == Beginner.YETI_MOUNT2) {
                 ridingMountId = 1932004;
-            } else if (sourceid == Beginner.WITCH_BROOMSTICK || sourceid == Noblesse.WITCH_BROOMSTICK || sourceid == Legend.WITCH_BROOMSTICK) {
+            } else if (sourceid == Beginner.WITCH_BROOMSTICK) {
                 ridingMountId = 1932005;
-            } else if (sourceid == Beginner.BALROG_MOUNT || sourceid == Noblesse.BALROG_MOUNT || sourceid == Legend.BALROG_MOUNT) {
+            } else if (sourceid == Beginner.BALROG_MOUNT) {
                 ridingMountId = 1932010;
             }
 
@@ -1415,10 +1319,8 @@ public class StatEffect {
             if (mpCon != 0) {
                 double mod = 1.0;
                 boolean isAFpMage = applyfrom.getJob().isA(Job.FP_MAGE);
-                boolean isCygnus = applyfrom.getJob().isA(Job.BLAZEWIZARD2);
-                boolean isEvan = applyfrom.getJob().isA(Job.EVAN7);
-                if (isAFpMage || isCygnus || isEvan || applyfrom.getJob().isA(Job.IL_MAGE)) {
-                    Skill amp = isAFpMage ? SkillFactory.getSkill(FPMage.ELEMENT_AMPLIFICATION) : (isCygnus ? SkillFactory.getSkill(BlazeWizard.ELEMENT_AMPLIFICATION) : (isEvan ? SkillFactory.getSkill(Evan.MAGIC_AMPLIFICATION) : SkillFactory.getSkill(ILMage.ELEMENT_AMPLIFICATION)));
+                if (isAFpMage || applyfrom.getJob().isA(Job.IL_MAGE)) {
+                    Skill amp = isAFpMage ? SkillFactory.getSkill(FPMage.ELEMENT_AMPLIFICATION) : SkillFactory.getSkill(ILMage.ELEMENT_AMPLIFICATION);
                     int ampLevel = applyfrom.getSkillLevel(amp);
                     if (ampLevel > 0) {
                         mod = amp.getEffect(ampLevel).getX() / 100.0;
@@ -1440,7 +1342,7 @@ public class StatEffect {
     }
 
     private int alchemistModifyVal(Character chr, int val, boolean withX) {
-        if (!skill && (chr.getJob().isA(Job.HERMIT) || chr.getJob().isA(Job.NIGHTWALKER3))) {
+        if (!skill && (chr.getJob().isA(Job.HERMIT))) {
             StatEffect alchemistEffect = getAlchemistEffect(chr);
             if (alchemistEffect != null) {
                 return (int) (val * ((withX ? alchemistEffect.getX() : alchemistEffect.getY()) / 100.0));
@@ -1451,9 +1353,6 @@ public class StatEffect {
 
     private StatEffect getAlchemistEffect(Character chr) {
         int id = Hermit.ALCHEMIST;
-        if (chr.isCygnus()) {
-            id = NightWalker.ALCHEMIST;
-        }
         int alchemistLevel = chr.getSkillLevel(SkillFactory.getSkill(id));
         return alchemistLevel == 0 ? null : SkillFactory.getSkill(id).getEffect(alchemistLevel);
     }
@@ -1461,9 +1360,6 @@ public class StatEffect {
     private boolean isGmBuff() {
         switch (sourceid) {
             case Beginner.ECHO_OF_HERO:
-            case Noblesse.ECHO_OF_HERO:
-            case Legend.ECHO_OF_HERO:
-            case Evan.ECHO_OF_HERO:
             case SuperGM.HEAL_PLUS_DISPEL:
             case SuperGM.HASTE:
             case SuperGM.HOLY_SYMBOL:
@@ -1490,9 +1386,6 @@ public class StatEffect {
             case Hermit.SHADOW_WEB:
             case NightLord.NINJA_AMBUSH:
             case Shadower.NINJA_AMBUSH:
-            case BlazeWizard.SLOW:
-            case BlazeWizard.SEAL:
-            case NightWalker.SHADOW_WEB:
             case Crusader.ARMOR_CRASH:
             case DragonKnight.POWER_CRASH:
             case WhiteKnight.MAGIC_CRASH:
@@ -1508,7 +1401,7 @@ public class StatEffect {
             return false;
         }
         // wk charges have lt and rb set but are neither player nor monster buffs
-        return (sourceid < 1211003 || sourceid > 1211008) && sourceid != Paladin.SWORD_HOLY_CHARGE && sourceid != Paladin.BW_HOLY_CHARGE && sourceid != DawnWarrior.SOUL_CHARGE;
+        return (sourceid < 1211003 || sourceid > 1211008) && sourceid != Paladin.SWORD_HOLY_CHARGE && sourceid != Paladin.BW_HOLY_CHARGE;
     }
 
     private boolean isHeal() {
@@ -1532,15 +1425,15 @@ public class StatEffect {
     }
 
     public boolean isRecovery() {
-        return sourceid == Beginner.RECOVERY || sourceid == Noblesse.RECOVERY || sourceid == Legend.RECOVERY || sourceid == Evan.RECOVERY;
+        return sourceid == Beginner.RECOVERY;
     }
 
     public boolean isMapChair() {
-        return sourceid == Beginner.MAP_CHAIR || sourceid == Noblesse.MAP_CHAIR || sourceid == Legend.MAP_CHAIR;
+        return sourceid == Beginner.MAP_CHAIR;
     }
 
     public static boolean isMapChair(int sourceid) {
-        return sourceid == Beginner.MAP_CHAIR || sourceid == Noblesse.MAP_CHAIR || sourceid == Legend.MAP_CHAIR;
+        return sourceid == Beginner.MAP_CHAIR;
     }
 
     public static boolean isHpMpRecovery(int sourceid) {
@@ -1552,15 +1445,15 @@ public class StatEffect {
     }
 
     private boolean isDs() {
-        return skill && (sourceid == Rogue.DARK_SIGHT || sourceid == NightWalker.DARK_SIGHT);
+        return skill && (sourceid == Rogue.DARK_SIGHT);
     }
 
     private boolean isWw() {
-        return skill && (sourceid == WindArcher.WIND_WALK);
+        return false;
     }
 
     private boolean isCombo() {
-        return skill && (sourceid == Crusader.COMBO || sourceid == DawnWarrior.COMBO);
+        return skill && (sourceid == Crusader.COMBO);
     }
 
     private boolean isEnrage() {
@@ -1572,7 +1465,7 @@ public class StatEffect {
     }
 
     private boolean isShadowPartner() {
-        return skill && (sourceid == Hermit.SHADOW_PARTNER || sourceid == NightWalker.SHADOW_PARTNER);
+        return skill && (sourceid == Hermit.SHADOW_PARTNER);
     }
 
     private boolean isChakra() {
@@ -1593,10 +1486,8 @@ public class StatEffect {
     }
 
     public boolean isMonsterRiding() {
-        return skill && (sourceid % 10000000 == 1004 || sourceid == Corsair.BATTLE_SHIP || sourceid == Beginner.SPACESHIP || sourceid == Noblesse.SPACESHIP
-                || sourceid == Beginner.YETI_MOUNT1 || sourceid == Beginner.YETI_MOUNT2 || sourceid == Beginner.WITCH_BROOMSTICK || sourceid == Beginner.BALROG_MOUNT
-                || sourceid == Noblesse.YETI_MOUNT1 || sourceid == Noblesse.YETI_MOUNT2 || sourceid == Noblesse.WITCH_BROOMSTICK || sourceid == Noblesse.BALROG_MOUNT
-                || sourceid == Legend.YETI_MOUNT1 || sourceid == Legend.YETI_MOUNT2 || sourceid == Legend.WITCH_BROOMSTICK || sourceid == Legend.BALROG_MOUNT);
+        return skill && (sourceid % 10000000 == 1004 || sourceid == Corsair.BATTLE_SHIP || sourceid == Beginner.SPACESHIP
+                || sourceid == Beginner.YETI_MOUNT1 || sourceid == Beginner.YETI_MOUNT2 || sourceid == Beginner.WITCH_BROOMSTICK || sourceid == Beginner.BALROG_MOUNT);
     }
 
     public boolean isMagicDoor() {
@@ -1604,7 +1495,7 @@ public class StatEffect {
     }
 
     public boolean isPoison() {
-        return skill && (sourceid == FPMage.POISON_MIST || sourceid == FPWizard.POISON_BREATH || sourceid == FPMage.ELEMENT_COMPOSITION || sourceid == NightWalker.POISON_BOMB || sourceid == BlazeWizard.FLAME_GEAR);
+        return skill && (sourceid == FPMage.POISON_MIST || sourceid == FPWizard.POISON_BREATH || sourceid == FPMage.ELEMENT_COMPOSITION);
     }
 
     public boolean isMorph() {
@@ -1616,11 +1507,11 @@ public class StatEffect {
     }
 
     private boolean isMist() {
-        return skill && (sourceid == FPMage.POISON_MIST || sourceid == Shadower.SMOKE_SCREEN || sourceid == BlazeWizard.FLAME_GEAR || sourceid == NightWalker.POISON_BOMB || sourceid == Evan.RECOVERY_AURA);
+        return skill && (sourceid == FPMage.POISON_MIST || sourceid == Shadower.SMOKE_SCREEN);
     }
 
     private boolean isSoulArrow() {
-        return skill && (sourceid == Hunter.SOUL_ARROW || sourceid == Crossbowman.SOUL_ARROW || sourceid == WindArcher.SOUL_ARROW);
+        return skill && (sourceid == Hunter.SOUL_ARROW || sourceid == Crossbowman.SOUL_ARROW);
     }
 
     private boolean isShadowClaw() {
@@ -1632,7 +1523,7 @@ public class StatEffect {
     }
 
     private boolean isSeal() {
-        return skill && (sourceid == ILMage.SEAL || sourceid == FPMage.SEAL || sourceid == BlazeWizard.SEAL);
+        return skill && (sourceid == ILMage.SEAL || sourceid == FPMage.SEAL);
     }
 
     private boolean isDispel() {
@@ -1660,7 +1551,6 @@ public class StatEffect {
             case NightLord.HEROS_WILL:
             case Shadower.HEROS_WILL:
             case Buccaneer.PIRATES_RAGE:
-            case Aran.HEROS_WILL:
                 return true;
 
             default:
@@ -1683,19 +1573,19 @@ public class StatEffect {
     }
 
     private boolean isDash() {
-        return skill && (sourceid == Pirate.DASH || sourceid == ThunderBreaker.DASH || sourceid == Beginner.SPACE_DASH || sourceid == Noblesse.SPACE_DASH);
+        return skill && (sourceid == Pirate.DASH || sourceid == Beginner.SPACE_DASH);
     }
 
     private boolean isSkillMorph() {
-        return skill && (sourceid == Buccaneer.SUPER_TRANSFORMATION || sourceid == Marauder.TRANSFORMATION || sourceid == WindArcher.EAGLE_EYE || sourceid == ThunderBreaker.TRANSFORMATION);
+        return skill && (sourceid == Buccaneer.SUPER_TRANSFORMATION || sourceid == Marauder.TRANSFORMATION);
     }
 
     private boolean isInfusion() {
-        return skill && (sourceid == Buccaneer.SPEED_INFUSION || sourceid == Corsair.SPEED_INFUSION || sourceid == ThunderBreaker.SPEED_INFUSION);
+        return skill && (sourceid == Buccaneer.SPEED_INFUSION || sourceid == Corsair.SPEED_INFUSION);
     }
 
     private boolean isCygnusFA() {
-        return skill && (sourceid == DawnWarrior.FINAL_ATTACK || sourceid == WindArcher.FINAL_ATTACK);
+        return false;
     }
 
     private boolean isHyperBody() {
@@ -1703,7 +1593,7 @@ public class StatEffect {
     }
 
     private boolean isComboReset() {
-        return sourceid == Aran.COMBO_BARRIER || sourceid == Aran.COMBO_DRAIN;
+        return false;
     }
 
     private int getFatigue() {
@@ -1728,7 +1618,6 @@ public class StatEffect {
         switch (sourceid) {
             case Ranger.PUPPET:
             case Sniper.PUPPET:
-            case WindArcher.PUPPET:
             case Outlaw.OCTOPUS:
             case Corsair.WRATH_OF_THE_OCTOPI:
                 return SummonMovementType.STATIONARY;
@@ -1743,12 +1632,6 @@ public class StatEffect {
             case FPArchMage.ELQUINES:
             case ILArchMage.IFRIT:
             case Bishop.BAHAMUT:
-            case DawnWarrior.SOUL:
-            case BlazeWizard.FLAME:
-            case BlazeWizard.IFRIT:
-            case WindArcher.STORM:
-            case NightWalker.DARKNESS:
-            case ThunderBreaker.LIGHTNING:
                 return SummonMovementType.FOLLOW;
         }
         return null;

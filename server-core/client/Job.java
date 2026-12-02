@@ -48,23 +48,10 @@ public enum Job {
 
     MAPLELEAF_BRIGADIER(800),
     GM(900), SUPERGM(910),
-    GOD(999),
-
-    NOBLESSE(1000),
-    DAWNWARRIOR1(1100), DAWNWARRIOR2(1110), DAWNWARRIOR3(1111), DAWNWARRIOR4(1112),
-    BLAZEWIZARD1(1200), BLAZEWIZARD2(1210), BLAZEWIZARD3(1211), BLAZEWIZARD4(1212),
-    WINDARCHER1(1300), WINDARCHER2(1310), WINDARCHER3(1311), WINDARCHER4(1312),
-    NIGHTWALKER1(1400), NIGHTWALKER2(1410), NIGHTWALKER3(1411), NIGHTWALKER4(1412),
-    THUNDERBREAKER1(1500), THUNDERBREAKER2(1510), THUNDERBREAKER3(1511), THUNDERBREAKER4(1512),
-
-    LEGEND(2000), EVAN(2001),
-    ARAN1(2100), ARAN2(2110), ARAN3(2111), ARAN4(2112),
-
-    EVAN1(2200), EVAN2(2210), EVAN3(2211), EVAN4(2212), EVAN5(2213), EVAN6(2214),
-    EVAN7(2215), EVAN8(2216), EVAN9(2217), EVAN10(2218);
+    GOD(999);
 
     final int jobid;
-    final static int maxId = 22;    // maxId = (EVAN / 100);
+    final static int maxId = 9;    // maxId = highest job branch (GOD / 100); ranking loop covers branches 0..9 (Adventurers 0-5, MapleLeaf Brigadier 8, GM 9)
 
     Job(int id) {
         jobid = id;
@@ -99,18 +86,6 @@ public enum Job {
                 return THIEF;
             case 32:
                 return PIRATE;
-            case 1024:
-                return NOBLESSE;
-            case 2048:
-                return DAWNWARRIOR1;
-            case 4096:
-                return BLAZEWIZARD1;
-            case 8192:
-                return WINDARCHER1;
-            case 16384:
-                return NIGHTWALKER1;
-            case 32768:
-                return THUNDERBREAKER1;
             default:
                 return BEGINNER;
         }

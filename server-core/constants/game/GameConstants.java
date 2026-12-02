@@ -4,7 +4,6 @@ import client.Disease;
 import client.Job;
 import config.YamlConfig;
 import constants.id.MapId;
-import constants.skills.Aran;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import provider.*;
@@ -382,26 +381,8 @@ public class GameConstants {
             return 13;
         } else if (job.isA(Job.PIRATE)) {
             return 14;
-        } else if (job.isA(Job.DAWNWARRIOR1)) {
-            return 15;
-        } else if (job.isA(Job.BLAZEWIZARD1)) {
-            return 16;
-        } else if (job.isA(Job.WINDARCHER1)) {
-            return 17;
-        } else if (job.isA(Job.NIGHTWALKER1)) {
-            return 18;
-        } else if (job.isA(Job.THUNDERBREAKER1)) {
-            return 19;
-        } else if (job.isA(Job.ARAN1)) {
-            return 20;
-        } else if (job.isA(Job.EVAN1)) {
-            return 21;
         } else if (job.isA(Job.BEGINNER)) {
             return 22;
-        } else if (job.isA(Job.NOBLESSE)) {
-            return 23;
-        } else if (job.isA(Job.LEGEND)) {
-            return 24;
         } else {
             return 25;
         }
@@ -493,13 +474,11 @@ public class GameConstants {
     }
 
     public static boolean isAranSkills(final int skill) {
-        return Aran.FULL_SWING == skill || Aran.OVER_SWING == skill || Aran.COMBO_TEMPEST == skill || Aran.COMBO_FENRIR == skill || Aran.COMBO_DRAIN == skill
-                || Aran.HIDDEN_FULL_DOUBLE == skill || Aran.HIDDEN_FULL_TRIPLE == skill || Aran.HIDDEN_OVER_DOUBLE == skill || Aran.HIDDEN_OVER_TRIPLE == skill
-                || Aran.COMBO_SMASH == skill || Aran.DOUBLE_SWING == skill || Aran.TRIPLE_SWING == skill;
+        return false;
     }
 
     public static boolean isHiddenSkills(final int skill) {
-        return Aran.HIDDEN_FULL_DOUBLE == skill || Aran.HIDDEN_FULL_TRIPLE == skill || Aran.HIDDEN_OVER_DOUBLE == skill || Aran.HIDDEN_OVER_TRIPLE == skill;
+        return false;
     }
 
     public static boolean isCygnus(final int job) {
@@ -529,6 +508,14 @@ public class GameConstants {
     }
 
     public static boolean isInJobTree(int skillId, int jobId) {
+        // GOD (the omnipotent test job) has no real job tree, but is meant to bind, cast and spend
+        // SP on every skill - the same latitude the client's Job::can_use already gives TEST_JOB.
+        // Without this, KeymapChangeHandler silently drops its gamepad skill bindings (lost on
+        // relogin), and SpecialMoveHandler / AssignSPProcessor reject its skill use and SP gains.
+        if (jobId == Job.GOD.getId()) {
+            return true;
+        }
+
         int skillJob = skillId / 10000;
 
         if (!isInBranchJobTree(skillJob, jobId, 0)) {
@@ -598,22 +585,7 @@ public class GameConstants {
     }
 
     public static boolean hasSPTable(Job job) {
-        switch (job) {
-            case EVAN:
-            case EVAN1:
-            case EVAN2:
-            case EVAN3:
-            case EVAN4:
-            case EVAN5:
-            case EVAN6:
-            case EVAN7:
-            case EVAN8:
-            case EVAN9:
-            case EVAN10:
-                return true;
-            default:
-                return false;
-        }
+        return false;
     }
 
     public static int getMonsterHP(final int level) {

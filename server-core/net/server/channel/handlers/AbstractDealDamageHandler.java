@@ -157,13 +157,8 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                 int mobCount = attackEffect.getMobCount();
                 if (attack.skill != Cleric.HEAL) {
                     if (player.isAlive()) {
-                        if (attack.skill == Aran.BODY_PRESSURE || attack.skill == Marauder.ENERGY_CHARGE || attack.skill == ThunderBreaker.ENERGY_CHARGE) {  // thanks IxianMace for noticing Energy Charge skills refreshing on touch
+                        if (attack.skill == Marauder.ENERGY_CHARGE) {  // thanks IxianMace for noticing Energy Charge skills refreshing on touch
                             // prevent touch dmg skills refreshing
-                        } else if (attack.skill == DawnWarrior.FINAL_ATTACK || attack.skill == WindArcher.FINAL_ATTACK) {
-                            // prevent cygnus FA refreshing
-                            mobCount = 15;
-                        } else if (attack.skill == NightWalker.POISON_BOMB) {// Poison Bomb
-                            attackEffect.applyTo(player, new Point(attack.position.x, attack.position.y));
                         } else {
                             attackEffect.applyTo(player);
 
@@ -172,8 +167,6 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                                     || attack.skill == Hunter.FINAL_ATTACK || attack.skill == Crossbowman.FINAL_ATTACK) {
 
                                 mobCount = 15;//:(
-                            } else if (attack.skill == Aran.HIDDEN_FULL_DOUBLE || attack.skill == Aran.HIDDEN_FULL_TRIPLE || attack.skill == Aran.HIDDEN_OVER_DOUBLE || attack.skill == Aran.HIDDEN_OVER_TRIPLE) {
-                                mobCount = 12;
                             }
                         }
                     } else {
@@ -214,13 +207,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         distanceToDetect += 200000;
                     }
 
-                    if (player.getJob().isA(Job.ARAN1)) {
-                        distanceToDetect += 200000; // Arans have extra range over normal warriors.
-                    }
-
-                    if (attack.skill == Aran.COMBO_SMASH || attack.skill == Aran.BODY_PRESSURE) {
-                        distanceToDetect += 40000;
-                    } else if (attack.skill == Bishop.GENESIS || attack.skill == ILArchMage.BLIZZARD || attack.skill == FPArchMage.METEOR_SHOWER) {
+                    if (attack.skill == Bishop.GENESIS || attack.skill == ILArchMage.BLIZZARD || attack.skill == FPArchMage.METEOR_SHOWER) {
                         distanceToDetect += 275000;
                     } else if (attack.skill == Hero.BRANDISH || attack.skill == DragonKnight.SPEAR_CRUSHER || attack.skill == DragonKnight.POLE_ARM_CRUSHER) {
                         distanceToDetect += 40000;
@@ -292,7 +279,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                                 }
                             }
                         }
-                    } else if (attack.skill == Marauder.ENERGY_DRAIN || attack.skill == ThunderBreaker.ENERGY_DRAIN || attack.skill == NightWalker.VAMPIRE || attack.skill == Assassin.DRAIN) {
+                    } else if (attack.skill == Marauder.ENERGY_DRAIN || attack.skill == Assassin.DRAIN) {
                         player.addHP(Math.min(monster.getMaxHp(), Math.min((int) ((double) totDamage * (double) SkillFactory.getSkill(attack.skill).getEffect(player.getSkillLevel(SkillFactory.getSkill(attack.skill))).getX() / 100.0), player.getCurrentMaxHp() / 2)));
                     } else if (attack.skill == Bandit.STEAL) {
                         Skill steal = SkillFactory.getSkill(Bandit.STEAL);
@@ -338,29 +325,11 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         }
                     }
 
-                    if (player.isAran()) {
-                        if (player.getBuffedValue(BuffStat.WK_CHARGE) != null) {
-                            Skill snowCharge = SkillFactory.getSkill(Aran.SNOW_CHARGE);
-                            if (totDamageToOneMonster > 0) {
-                                MonsterStatusEffect monsterStatusEffect = new MonsterStatusEffect(Collections.singletonMap(MonsterStatus.SPEED, snowCharge.getEffect(player.getSkillLevel(snowCharge)).getX()), snowCharge, null, false);
-                                long duration = SECONDS.toMillis(snowCharge.getEffect(player.getSkillLevel(snowCharge)).getY());
-                                monster.applyStatus(player, monsterStatusEffect, false, duration);
-                            }
-                        }
-                    }
                     if (player.getBuffedValue(BuffStat.HAMSTRING) != null) {
                         Skill hamstring = SkillFactory.getSkill(Bowmaster.HAMSTRING);
                         if (hamstring.getEffect(player.getSkillLevel(hamstring)).makeChanceResult()) {
                             MonsterStatusEffect monsterStatusEffect = new MonsterStatusEffect(Collections.singletonMap(MonsterStatus.SPEED, hamstring.getEffect(player.getSkillLevel(hamstring)).getX()), hamstring, null, false);
                             long duration = SECONDS.toMillis(hamstring.getEffect(player.getSkillLevel(hamstring)).getY());
-                            monster.applyStatus(player, monsterStatusEffect, false, duration);
-                        }
-                    }
-                    if (player.getBuffedValue(BuffStat.SLOW) != null) {
-                        Skill slow = SkillFactory.getSkill(Evan.SLOW);
-                        if (slow.getEffect(player.getSkillLevel(slow)).makeChanceResult()) {
-                            MonsterStatusEffect monsterStatusEffect = new MonsterStatusEffect(Collections.singletonMap(MonsterStatus.SPEED, slow.getEffect(player.getSkillLevel(slow)).getX()), slow, null, false);
-                            long duration = MINUTES.toMillis(slow.getEffect(player.getSkillLevel(slow)).getY());
                             monster.applyStatus(player, monsterStatusEffect, false, duration);
                         }
                     }
@@ -487,18 +456,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                                 int HHDmg = (player.calculateMaxBaseDamage(player.getTotalWatk()) * (SkillFactory.getSkill(Paladin.HEAVENS_HAMMER).getEffect(player.getSkillLevel(SkillFactory.getSkill(Paladin.HEAVENS_HAMMER))).getDamage() / 100));
                                 damageMonsterWithSkill(player, map, monster, (int) (Math.floor(Math.random() * (HHDmg / 5) + HHDmg * .8)), attack.skill, 1777);
                             }
-                        } else if (attack.skill == Aran.COMBO_TEMPEST) {
-                            if (!monster.isBoss()) {
-                                damageMonsterWithSkill(player, map, monster, monster.getHp(), attack.skill, 0);
-                            } else {
-                                int TmpDmg = (player.calculateMaxBaseDamage(player.getTotalWatk()) * (SkillFactory.getSkill(Aran.COMBO_TEMPEST).getEffect(player.getSkillLevel(SkillFactory.getSkill(Aran.COMBO_TEMPEST))).getDamage() / 100));
-                                damageMonsterWithSkill(player, map, monster, (int) (Math.floor(Math.random() * (TmpDmg / 5) + TmpDmg * .8)), attack.skill, 0);
-                            }
                         } else {
-                            if (attack.skill == Aran.BODY_PRESSURE) {
-                                map.broadcastMessage(PacketCreator.damageMonster(monster.getObjectId(), totDamageToOneMonster));
-                            }
-
                             map.damageMonster(player, monster, totDamageToOneMonster, target.getValue().delay());
                         }
                         if (monster.isBuffed(MonsterStatus.WEAPON_REFLECT) && !attack.magic) {
@@ -590,7 +548,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             }
         }
 
-        if (ret.skill == Evan.ICE_BREATH || ret.skill == Evan.FIRE_BREATH || ret.skill == FPArchMage.BIG_BANG || ret.skill == ILArchMage.BIG_BANG || ret.skill == Bishop.BIG_BANG || ret.skill == Gunslinger.GRENADE || ret.skill == Brawler.CORKSCREW_BLOW || ret.skill == ThunderBreaker.CORKSCREW_BLOW || ret.skill == NightWalker.POISON_BOMB) {
+        if (ret.skill == FPArchMage.BIG_BANG || ret.skill == ILArchMage.BIG_BANG || ret.skill == Bishop.BIG_BANG || ret.skill == Gunslinger.GRENADE || ret.skill == Brawler.CORKSCREW_BLOW) {
             ret.charge = p.readInt();
         } else {
             ret.charge = 0;
@@ -609,7 +567,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             p.readByte();
             ret.rangedirection = p.readByte();
             p.skip(7);
-            if (ret.skill == Bowmaster.HURRICANE || ret.skill == Marksman.PIERCING_ARROW || ret.skill == Corsair.RAPID_FIRE || ret.skill == WindArcher.HURRICANE) {
+            if (ret.skill == Bowmaster.HURRICANE || ret.skill == Marksman.PIERCING_ARROW || ret.skill == Corsair.RAPID_FIRE) {
                 p.skip(4);
             }
         } else {
@@ -624,7 +582,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
         if (magic && ret.skill != 0) {   // thanks onechord for noticing a few false positives stemming from maxdmg as 0
             calcDmgMax = (long) (Math.ceil((chr.getTotalMagic() * Math.ceil(chr.getTotalMagic() / 1000.0) + chr.getTotalMagic()) / 30.0) + Math.ceil(chr.getTotalInt() / 200.0));
-        } else if (ret.skill == 4001344 || ret.skill == NightWalker.LUCKY_SEVEN || ret.skill == NightLord.TRIPLE_THROW) {
+        } else if (ret.skill == 4001344 || ret.skill == NightLord.TRIPLE_THROW) {
             calcDmgMax = (long) ((chr.getTotalLuk() * 5) * Math.ceil(chr.getTotalWatk() / 100.0));
         } else if (ret.skill == DragonKnight.DRAGON_ROAR) {
             calcDmgMax = (long) ((chr.getTotalStr() * 4 + chr.getTotalDex()) * Math.ceil(chr.getTotalWatk() / 100.0));
@@ -651,16 +609,6 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     if (skillLvl > 0) {
                         calcDmgMax = calcDmgMax * SkillFactory.getSkill(FPMage.ELEMENT_AMPLIFICATION).getEffect(skillLvl).getY() / 100;
                     }
-                } else if (chr.getJob() == Job.BLAZEWIZARD3 || chr.getJob() == Job.BLAZEWIZARD4) {
-                    int skillLvl = chr.getSkillLevel(BlazeWizard.ELEMENT_AMPLIFICATION);
-                    if (skillLvl > 0) {
-                        calcDmgMax = calcDmgMax * SkillFactory.getSkill(BlazeWizard.ELEMENT_AMPLIFICATION).getEffect(skillLvl).getY() / 100;
-                    }
-                } else if (chr.getJob() == Job.EVAN7 || chr.getJob() == Job.EVAN8 || chr.getJob() == Job.EVAN9 || chr.getJob() == Job.EVAN10) {
-                    int skillLvl = chr.getSkillLevel(Evan.MAGIC_AMPLIFICATION);
-                    if (skillLvl > 0) {
-                        calcDmgMax = calcDmgMax * SkillFactory.getSkill(Evan.MAGIC_AMPLIFICATION).getEffect(skillLvl).getY() / 100;
-                    }
                 }
 
                 calcDmgMax *= effect.getMatk();
@@ -683,8 +631,8 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
         Integer comboBuff = chr.getBuffedValue(BuffStat.COMBO);
         if (comboBuff != null && comboBuff > 0) {
-            int oid = chr.isCygnus() ? DawnWarrior.COMBO : Crusader.COMBO;
-            int advcomboid = chr.isCygnus() ? DawnWarrior.ADVANCED_COMBO : Hero.ADVANCED_COMBO;
+            int oid = Crusader.COMBO;
+            int advcomboid = Hero.ADVANCED_COMBO;
 
             if (comboBuff > 6) {
                 // Advanced Combo
@@ -719,7 +667,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
         }
 
         if (chr.getEnergyBar() == 15000) {
-            int energycharge = chr.isCygnus() ? ThunderBreaker.ENERGY_CHARGE : Marauder.ENERGY_CHARGE;
+            int energycharge = Marauder.ENERGY_CHARGE;
             StatEffect ceffect = SkillFactory.getSkill(energycharge).getEffect(chr.getSkillLevel(energycharge));
             calcDmgMax *= (100 + ceffect.getDamage()) / 100;
         }
@@ -739,7 +687,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             calcDmgMax += 80000; // Aran Tutorial.
         }
 
-        boolean canCrit = chr.getJob().isA((Job.BOWMAN)) || chr.getJob().isA(Job.THIEF) || chr.getJob().isA(Job.NIGHTWALKER1) || chr.getJob().isA(Job.WINDARCHER1) || chr.getJob() == Job.ARAN3 || chr.getJob() == Job.ARAN4 || chr.getJob() == Job.MARAUDER || chr.getJob() == Job.BUCCANEER;
+        boolean canCrit = chr.getJob().isA((Job.BOWMAN)) || chr.getJob().isA(Job.THIEF) || chr.getJob() == Job.MARAUDER || chr.getJob() == Job.BUCCANEER;
 
         if (chr.getBuffEffect(BuffStat.SHARP_EYES) != null) {
             // Any class that has sharp eyes can crit. Also, since it stacks with normal crit go ahead
@@ -825,20 +773,13 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     if (monster != null) {
                         monster.debuffMob(Hermit.SHADOW_MESO);
                     }
-                } else if (ret.skill == Aran.BODY_PRESSURE) {
-                    if (monster != null) {
-                        int bodyPressureDmg = (int) Math.ceil(monster.getMaxHp() * SkillFactory.getSkill(Aran.BODY_PRESSURE).getEffect(ret.skilllevel).getDamage() / 100.0);
-                        if (bodyPressureDmg > calcDmgMax) {
-                            calcDmgMax = bodyPressureDmg;
-                        }
-                    }
                 }
             }
 
             for (int j = 0; j < ret.numDamage; j++) {
                 int damage = p.readInt();
                 long hitDmgMax = calcDmgMax;
-                if (ret.skill == Buccaneer.BARRAGE || ret.skill == ThunderBreaker.BARRAGE) {
+                if (ret.skill == Buccaneer.BARRAGE) {
                     if (j > 3) {
                         hitDmgMax *= Math.pow(2, (j - 3));
                     }
@@ -854,7 +795,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                 if (ret.skill == Marksman.SNIPE) {
                     damage = 195000 + Randomizer.nextInt(5000);
                     hitDmgMax = 200000;
-                } else if (ret.skill == Beginner.BAMBOO_RAIN || ret.skill == Noblesse.BAMBOO_RAIN || ret.skill == Evan.BAMBOO_THRUST || ret.skill == Legend.BAMBOO_THRUST) {
+                } else if (ret.skill == Beginner.BAMBOO_RAIN) {
                     hitDmgMax = 82569000; // 30% of Max HP of strongest Dojo boss
                 }
 
@@ -891,15 +832,10 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
                 damageLines.add(damage);
             }
-            if (ret.skill != Corsair.RAPID_FIRE || ret.skill != Aran.HIDDEN_FULL_DOUBLE || ret.skill != Aran.HIDDEN_FULL_TRIPLE || ret.skill != Aran.HIDDEN_OVER_DOUBLE || ret.skill != Aran.HIDDEN_OVER_TRIPLE) {
-                p.skip(4);
-            }
-            ret.targets.put(oid, new AttackTarget(delay, curPos, damageLines));
-        }
-        if (ret.skill == NightWalker.POISON_BOMB) { // Poison Bomb
+            // NOTE: the original condition here was an OR of "!=" comparisons (a tautology), so
+            // p.skip(4) always executed; behavior is preserved unconditionally after dead-code removal.
             p.skip(4);
-            ret.position.x = p.readShort();
-            ret.position.y = p.readShort();
+            ret.targets.put(oid, new AttackTarget(delay, curPos, damageLines));
         }
         return ret;
     }

@@ -21,13 +21,11 @@
 */
 package client;
 
-import constants.skills.Aran;
 import constants.skills.Archer;
 import constants.skills.Assassin;
 import constants.skills.Bandit;
 import constants.skills.Beginner;
 import constants.skills.Bishop;
-import constants.skills.BlazeWizard;
 import constants.skills.Bowmaster;
 import constants.skills.Buccaneer;
 import constants.skills.ChiefBandit;
@@ -36,9 +34,7 @@ import constants.skills.Corsair;
 import constants.skills.Crossbowman;
 import constants.skills.Crusader;
 import constants.skills.DarkKnight;
-import constants.skills.DawnWarrior;
 import constants.skills.DragonKnight;
-import constants.skills.Evan;
 import constants.skills.FPArchMage;
 import constants.skills.FPMage;
 import constants.skills.FPWizard;
@@ -51,13 +47,10 @@ import constants.skills.Hunter;
 import constants.skills.ILArchMage;
 import constants.skills.ILMage;
 import constants.skills.ILWizard;
-import constants.skills.Legend;
 import constants.skills.Magician;
 import constants.skills.Marauder;
 import constants.skills.Marksman;
 import constants.skills.NightLord;
-import constants.skills.NightWalker;
-import constants.skills.Noblesse;
 import constants.skills.Page;
 import constants.skills.Paladin;
 import constants.skills.Pirate;
@@ -68,10 +61,8 @@ import constants.skills.Shadower;
 import constants.skills.Sniper;
 import constants.skills.Spearman;
 import constants.skills.SuperGM;
-import constants.skills.ThunderBreaker;
 import constants.skills.Warrior;
 import constants.skills.WhiteKnight;
-import constants.skills.WindArcher;
 import provider.Data;
 import provider.DataDirectoryEntry;
 import provider.DataFileEntry;
@@ -169,17 +160,9 @@ public class SkillFactory {
                 case Hero.MONSTER_MAGNET:
                 case Paladin.MONSTER_MAGNET:
                 case DarkKnight.MONSTER_MAGNET:
-                case Evan.ICE_BREATH:
-                case Evan.FIRE_BREATH:
                 case Gunslinger.RECOIL_SHOT:
                 case Marauder.ENERGY_DRAIN:
-                case BlazeWizard.FLAME_GEAR:
-                case NightWalker.SHADOW_WEB:
-                case NightWalker.POISON_BOMB:
-                case NightWalker.VAMPIRE:
                 case ChiefBandit.CHAKRA:
-                case Aran.COMBAT_STEP:
-                case Evan.RECOVERY_AURA:
                     isBuff = false;
                     break;
                 case Beginner.RECOVERY:
@@ -296,77 +279,6 @@ public class SkillFactory {
                 case SuperGM.BLESS:
                 case SuperGM.HIDE:
                 case SuperGM.HYPER_BODY:
-                case Noblesse.BLESSING_OF_THE_FAIRY:
-                case Noblesse.ECHO_OF_HERO:
-                case Noblesse.MONSTER_RIDER:
-                case Noblesse.NIMBLE_FEET:
-                case Noblesse.RECOVERY:
-                case Noblesse.MAP_CHAIR:
-                case DawnWarrior.COMBO:
-                case DawnWarrior.FINAL_ATTACK:
-                case DawnWarrior.IRON_BODY:
-                case DawnWarrior.RAGE:
-                case DawnWarrior.SOUL:
-                case DawnWarrior.SOUL_CHARGE:
-                case DawnWarrior.SWORD_BOOSTER:
-                case BlazeWizard.ELEMENTAL_RESET:
-                case BlazeWizard.FLAME:
-                case BlazeWizard.IFRIT:
-                case BlazeWizard.MAGIC_ARMOR:
-                case BlazeWizard.MAGIC_GUARD:
-                case BlazeWizard.MEDITATION:
-                case BlazeWizard.SEAL:
-                case BlazeWizard.SLOW:
-                case BlazeWizard.SPELL_BOOSTER:
-                case WindArcher.BOW_BOOSTER:
-                case WindArcher.EAGLE_EYE:
-                case WindArcher.FINAL_ATTACK:
-                case WindArcher.FOCUS:
-                case WindArcher.PUPPET:
-                case WindArcher.SOUL_ARROW:
-                case WindArcher.STORM:
-                case WindArcher.WIND_WALK:
-                case NightWalker.CLAW_BOOSTER:
-                case NightWalker.DARKNESS:
-                case NightWalker.DARK_SIGHT:
-                case NightWalker.HASTE:
-                case NightWalker.SHADOW_PARTNER:
-                case ThunderBreaker.DASH:
-                case ThunderBreaker.ENERGY_CHARGE:
-                case ThunderBreaker.ENERGY_DRAIN:
-                case ThunderBreaker.KNUCKLER_BOOSTER:
-                case ThunderBreaker.LIGHTNING:
-                case ThunderBreaker.SPARK:
-                case ThunderBreaker.LIGHTNING_CHARGE:
-                case ThunderBreaker.SPEED_INFUSION:
-                case ThunderBreaker.TRANSFORMATION:
-                case Legend.BLESSING_OF_THE_FAIRY:
-                case Legend.AGILE_BODY:
-                case Legend.ECHO_OF_HERO:
-                case Legend.RECOVERY:
-                case Legend.MONSTER_RIDER:
-                case Legend.MAP_CHAIR:
-                case Aran.MAPLE_WARRIOR:
-                case Aran.HEROS_WILL:
-                case Aran.POLEARM_BOOSTER:
-                case Aran.COMBO_DRAIN:
-                case Aran.SNOW_CHARGE:
-                case Aran.BODY_PRESSURE:
-                case Aran.SMART_KNOCKBACK:
-                case Aran.COMBO_BARRIER:
-                case Aran.COMBO_ABILITY:
-                case Evan.BLESSING_OF_THE_FAIRY:
-                case Evan.RECOVERY:
-                case Evan.NIMBLE_FEET:
-                case Evan.HEROS_WILL:
-                case Evan.ECHO_OF_HERO:
-                case Evan.MAGIC_BOOSTER:
-                case Evan.MAGIC_GUARD:
-                case Evan.ELEMENTAL_RESET:
-                case Evan.MAPLE_WARRIOR:
-                case Evan.MAGIC_RESISTANCE:
-                case Evan.MAGIC_SHIELD:
-                case Evan.SLOW:
                     isBuff = true;
                     break;
             }

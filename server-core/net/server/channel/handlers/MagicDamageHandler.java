@@ -26,7 +26,6 @@ import client.*;
 import config.YamlConfig;
 import constants.id.MapId;
 import constants.skills.Bishop;
-import constants.skills.Evan;
 import constants.skills.FPArchMage;
 import constants.skills.ILArchMage;
 import net.packet.InPacket;
@@ -62,7 +61,7 @@ public final class MagicDamageHandler extends AbstractDealDamageHandler {
             c.sendPacket(PacketCreator.getEnergy("energy", chr.getDojoEnergy()));
         }
 
-        int charge = (attack.skill == Evan.FIRE_BREATH || attack.skill == Evan.ICE_BREATH || attack.skill == FPArchMage.BIG_BANG || attack.skill == ILArchMage.BIG_BANG || attack.skill == Bishop.BIG_BANG) ? attack.charge : -1;
+        int charge = (attack.skill == FPArchMage.BIG_BANG || attack.skill == ILArchMage.BIG_BANG || attack.skill == Bishop.BIG_BANG) ? attack.charge : -1;
         Packet packet = PacketCreator.magicAttack(chr, attack.skill, attack.skilllevel, attack.stance,
                 attack.numAttackedAndDamage, attack.targets, charge, attack.speed, attack.direction, attack.display);
         chr.getMap().broadcastMessage(chr, packet, false, true);

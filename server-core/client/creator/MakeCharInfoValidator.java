@@ -31,8 +31,6 @@ public class MakeCharInfoValidator {
     private static MakeCharInfo getMakeCharInfo(Character character) {
         return switch (character.getJob()) {
             case BEGINNER, WARRIOR, MAGICIAN, BOWMAN, THIEF, PIRATE -> character.isMale() ? charMale : charFemale;
-            case NOBLESSE -> character.isMale() ? premiumCharMale : premiumCharFemale;
-            case LEGEND -> character.isMale() ? orientCharMale : orientCharFemale;
             default -> null;
         };
     }

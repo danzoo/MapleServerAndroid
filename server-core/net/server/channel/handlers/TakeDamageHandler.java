@@ -33,7 +33,6 @@ import client.status.MonsterStatusEffect;
 import config.YamlConfig;
 import constants.id.MapId;
 import constants.inventory.ItemConstants;
-import constants.skills.Aran;
 import net.AbstractPacketHandler;
 import net.packet.InPacket;
 import org.slf4j.Logger;
@@ -207,15 +206,6 @@ public final class TakeDamageHandler extends AbstractPacketHandler {
                         map.broadcastMessage(chr, PacketCreator.damageMonster(oid, bouncedamage), false, true);
                         attacker.aggroMonsterDamage(chr, bouncedamage);
                     }
-                    StatEffect bPressure = chr.getBuffEffect(BuffStat.BODY_PRESSURE); // thanks Atoot for noticing an issue on Body Pressure neutralise
-                    if (bPressure != null) {
-                        Skill skill = SkillFactory.getSkill(Aran.BODY_PRESSURE);
-                        if (!attacker.alreadyBuffedStats().contains(MonsterStatus.NEUTRALISE)) {
-                            if (!attacker.isBoss() && bPressure.makeChanceResult()) {
-                                attacker.applyStatus(chr, new MonsterStatusEffect(Collections.singletonMap(MonsterStatus.NEUTRALISE, 1), skill, null, false), false, (bPressure.getDuration() / 10) * 2, false);
-                            }
-                        }
-                    }
                 }
 
                 StatEffect cBarrier = chr.getBuffEffect(BuffStat.COMBO_BARRIER);  // thanks BHB for noticing Combo Barrier buff not working
@@ -233,12 +223,6 @@ public final class TakeDamageHandler extends AbstractPacketHandler {
                 }
                 if (achilles != 0 && achilles1 != null) {
                     damage *= (achilles1.getEffect(achilles).getX() / 1000.0);
-                }
-
-                Skill highDef = SkillFactory.getSkill(Aran.HIGH_DEFENSE);
-                int hdLevel = chr.getSkillLevel(highDef);
-                if (highDef != null && hdLevel > 0) {
-                    damage *= Math.ceil(highDef.getEffect(hdLevel).getX() / 1000.0);
                 }
             }
             Integer mesoguard = chr.getBuffedValue(BuffStat.MESOGUARD);

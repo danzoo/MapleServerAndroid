@@ -42,9 +42,6 @@ public final class CancelBuffHandler extends AbstractPacketHandler implements Pa
             case Bowmaster.HURRICANE:
             case Marksman.PIERCING_ARROW:
             case Corsair.RAPID_FIRE:
-            case WindArcher.HURRICANE:
-            case Evan.FIRE_BREATH:
-            case Evan.ICE_BREATH:
                 c.getPlayer().getMap().broadcastMessage(c.getPlayer(), PacketCreator.skillCancel(c.getPlayer(), sourceid), false);
                 break;
 

@@ -1239,8 +1239,7 @@ public final class GmCommandsLv2 {
 
     /** The in-game commands also reset one combo/skill-book entry; kept for parity. */
     private static void applyCompanionSkill(Character c) {
-        boolean legend = (c.getJob() != null && (c.getJob().isA(Job.ARAN1) || c.getJob().isA(Job.LEGEND)));
-        Skill skill = SkillFactory.getSkill(legend ? 5001005 : 21001001);
+        Skill skill = SkillFactory.getSkill(21001001);
         if (skill != null) {
             c.changeSkillLevel(skill, (byte) -1, -1, -1);
         }

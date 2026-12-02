@@ -107,7 +107,7 @@ public class MakeCharInfo {
         // This is because when the Maple Life A or Maple Life B items are used, the client does not send any data
         // regarding what equipment the character should be wearing (as it's all handled server-side)
         Job characterJob = character.getJob();
-        if (characterJob == Job.BEGINNER || characterJob == Job.NOBLESSE || characterJob == Job.LEGEND) {
+        if (characterJob == Job.BEGINNER) {
             if (!verifyTopId(character.getInventory(InventoryType.EQUIPPED).getItem((short) -5).getItemId()))
                 return false;
             if (!verifyBottomId(character.getInventory(InventoryType.EQUIPPED).getItem((short) -6).getItemId()))

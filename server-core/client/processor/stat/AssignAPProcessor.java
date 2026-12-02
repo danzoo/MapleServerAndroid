@@ -661,9 +661,9 @@ public class AssignAPProcessor {
         Job job = player.getJob();
         int MaxHP = 0;
 
-        if (job.isA(Job.WARRIOR) || job.isA(Job.DAWNWARRIOR1)) {
+        if (job.isA(Job.WARRIOR)) {
             if (!usedAPReset) {
-                Skill increaseHP = SkillFactory.getSkill(job.isA(Job.DAWNWARRIOR1) ? DawnWarrior.MAX_HP_INCREASE : Warrior.IMPROVED_MAXHP);
+                Skill increaseHP = SkillFactory.getSkill(Warrior.IMPROVED_MAXHP);
                 int sLvl = player.getSkillLevel(increaseHP);
 
                 if (sLvl > 0) {
@@ -680,17 +680,7 @@ public class AssignAPProcessor {
             } else {
                 MaxHP += 20;
             }
-        } else if (job.isA(Job.ARAN1)) {
-            if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
-                if (usedAPReset) {
-                    MaxHP += 20;
-                } else {
-                    MaxHP += Randomizer.rand(26, 30);
-                }
-            } else {
-                MaxHP += 28;
-            }
-        } else if (job.isA(Job.MAGICIAN) || job.isA(Job.BLAZEWIZARD1)) {
+        } else if (job.isA(Job.MAGICIAN)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (usedAPReset) {
                     MaxHP += 6;
@@ -700,7 +690,7 @@ public class AssignAPProcessor {
             } else {
                 MaxHP += 6;
             }
-        } else if (job.isA(Job.THIEF) || job.isA(Job.NIGHTWALKER1)) {
+        } else if (job.isA(Job.THIEF)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (usedAPReset) {
                     MaxHP += 16;
@@ -710,7 +700,7 @@ public class AssignAPProcessor {
             } else {
                 MaxHP += 16;
             }
-        } else if (job.isA(Job.BOWMAN) || job.isA(Job.WINDARCHER1)) {
+        } else if (job.isA(Job.BOWMAN)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (usedAPReset) {
                     MaxHP += 16;
@@ -720,9 +710,9 @@ public class AssignAPProcessor {
             } else {
                 MaxHP += 16;
             }
-        } else if (job.isA(Job.PIRATE) || job.isA(Job.THUNDERBREAKER1)) {
+        } else if (job.isA(Job.PIRATE)) {
             if (!usedAPReset) {
-                Skill increaseHP = SkillFactory.getSkill(job.isA(Job.PIRATE) ? Brawler.IMPROVE_MAX_HP : ThunderBreaker.IMPROVE_MAX_HP);
+                Skill increaseHP = SkillFactory.getSkill(Brawler.IMPROVE_MAX_HP);
                 int sLvl = player.getSkillLevel(increaseHP);
 
                 if (sLvl > 0) {
@@ -756,7 +746,7 @@ public class AssignAPProcessor {
         Job job = player.getJob();
         int MaxMP = 0;
 
-        if (job.isA(Job.WARRIOR) || job.isA(Job.DAWNWARRIOR1) || job.isA(Job.ARAN1)) {
+        if (job.isA(Job.WARRIOR)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (!usedAPReset) {
                     MaxMP += (Randomizer.rand(2, 4) + (player.getInt() / 10));
@@ -766,9 +756,9 @@ public class AssignAPProcessor {
             } else {
                 MaxMP += 3;
             }
-        } else if (job.isA(Job.MAGICIAN) || job.isA(Job.BLAZEWIZARD1)) {
+        } else if (job.isA(Job.MAGICIAN)) {
             if (!usedAPReset) {
-                Skill increaseMP = SkillFactory.getSkill(job.isA(Job.BLAZEWIZARD1) ? BlazeWizard.INCREASING_MAX_MP : Magician.IMPROVED_MAX_MP_INCREASE);
+                Skill increaseMP = SkillFactory.getSkill(Magician.IMPROVED_MAX_MP_INCREASE);
                 int sLvl = player.getSkillLevel(increaseMP);
 
                 if (sLvl > 0) {
@@ -785,7 +775,7 @@ public class AssignAPProcessor {
             } else {
                 MaxMP += 18;
             }
-        } else if (job.isA(Job.BOWMAN) || job.isA(Job.WINDARCHER1)) {
+        } else if (job.isA(Job.BOWMAN)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (!usedAPReset) {
                     MaxMP += (Randomizer.rand(6, 8) + (player.getInt() / 10));
@@ -795,7 +785,7 @@ public class AssignAPProcessor {
             } else {
                 MaxMP += 10;
             }
-        } else if (job.isA(Job.THIEF) || job.isA(Job.NIGHTWALKER1)) {
+        } else if (job.isA(Job.THIEF)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (!usedAPReset) {
                     MaxMP += (Randomizer.rand(6, 8) + (player.getInt() / 10));
@@ -805,7 +795,7 @@ public class AssignAPProcessor {
             } else {
                 MaxMP += 10;
             }
-        } else if (job.isA(Job.PIRATE) || job.isA(Job.THUNDERBREAKER1)) {
+        } else if (job.isA(Job.PIRATE)) {
             if (YamlConfig.config.server.USE_RANDOMIZE_HPMP_GAIN) {
                 if (!usedAPReset) {
                     MaxMP += (Randomizer.rand(7, 9) + (player.getInt() / 10));
@@ -833,15 +823,15 @@ public class AssignAPProcessor {
     private static int takeHp(Job job) {
         int MaxHP = 0;
 
-        if (job.isA(Job.WARRIOR) || job.isA(Job.DAWNWARRIOR1) || job.isA(Job.ARAN1)) {
+        if (job.isA(Job.WARRIOR)) {
             MaxHP += 54;
-        } else if (job.isA(Job.MAGICIAN) || job.isA(Job.BLAZEWIZARD1)) {
+        } else if (job.isA(Job.MAGICIAN)) {
             MaxHP += 10;
-        } else if (job.isA(Job.THIEF) || job.isA(Job.NIGHTWALKER1)) {
+        } else if (job.isA(Job.THIEF)) {
             MaxHP += 20;
-        } else if (job.isA(Job.BOWMAN) || job.isA(Job.WINDARCHER1)) {
+        } else if (job.isA(Job.BOWMAN)) {
             MaxHP += 20;
-        } else if (job.isA(Job.PIRATE) || job.isA(Job.THUNDERBREAKER1)) {
+        } else if (job.isA(Job.PIRATE)) {
             MaxHP += 42;
         } else {
             MaxHP += 12;
@@ -853,15 +843,15 @@ public class AssignAPProcessor {
     private static int takeMp(Job job) {
         int MaxMP = 0;
 
-        if (job.isA(Job.WARRIOR) || job.isA(Job.DAWNWARRIOR1) || job.isA(Job.ARAN1)) {
+        if (job.isA(Job.WARRIOR)) {
             MaxMP += 4;
-        } else if (job.isA(Job.MAGICIAN) || job.isA(Job.BLAZEWIZARD1)) {
+        } else if (job.isA(Job.MAGICIAN)) {
             MaxMP += 31;
-        } else if (job.isA(Job.BOWMAN) || job.isA(Job.WINDARCHER1)) {
+        } else if (job.isA(Job.BOWMAN)) {
             MaxMP += 12;
-        } else if (job.isA(Job.THIEF) || job.isA(Job.NIGHTWALKER1)) {
+        } else if (job.isA(Job.THIEF)) {
             MaxMP += 12;
-        } else if (job.isA(Job.PIRATE) || job.isA(Job.THUNDERBREAKER1)) {
+        } else if (job.isA(Job.PIRATE)) {
             MaxMP += 16;
         } else {
             MaxMP += 8;
@@ -876,45 +866,33 @@ public class AssignAPProcessor {
 
         if (job == Job.WARRIOR ||
                 job.isA(Job.PAGE) ||
-                job.isA(Job.SPEARMAN) ||
-                job == Job.DAWNWARRIOR1 ||
-                job == Job.ARAN1) {
+                job.isA(Job.SPEARMAN)) {
             multiplier = 24; offset = 118;
 
-        } else if (job.isA(Job.FIGHTER) ||
-                job.isA(Job.DAWNWARRIOR2) ||
-                job.isA(Job.ARAN2)) {
+        } else if (job.isA(Job.FIGHTER)) {
             multiplier = 24; offset = 418;
 
-        } else if (job.isA(Job.MAGICIAN) ||
-                job.isA(Job.BLAZEWIZARD1)) {
+        } else if (job.isA(Job.MAGICIAN)) {
             multiplier = 10; offset = 54;
 
         } else if (job == Job.BOWMAN ||
-                job == Job.THIEF ||
-                job == Job.WINDARCHER1 ||
-                job == Job.NIGHTWALKER1) {
+                job == Job.THIEF) {
             multiplier = 20; offset = 58;
 
         } else if (job.isA(Job.HUNTER) ||
                 job.isA(Job.CROSSBOWMAN) ||
                 job.isA(Job.ASSASSIN) ||
-                job.isA(Job.BANDIT) ||
-                job.isA(Job.WINDARCHER2) ||
-                job.isA(Job.NIGHTWALKER2)) {
+                job.isA(Job.BANDIT)) {
             multiplier = 20; offset = 358;
 
-        } else if (job == Job.PIRATE ||
-                job == Job.THUNDERBREAKER1) {
+        } else if (job == Job.PIRATE) {
             multiplier = 22; offset = 38;
 
         } else if (job.isA(Job.BRAWLER) ||
-                job.isA(Job.GUNSLINGER) ||
-                job.isA(Job.THUNDERBREAKER2)) {
+                job.isA(Job.GUNSLINGER)) {
             multiplier = 22; offset = 338;
 
-        } else if (job == Job.BEGINNER ||
-                job == Job.NOBLESSE) {
+        } else if (job == Job.BEGINNER) {
             multiplier = 12; offset = 38;
         }
 
@@ -926,50 +904,39 @@ public class AssignAPProcessor {
         int offset = 0;
 
         if (job == Job.WARRIOR ||
-                job.isA(Job.FIGHTER) ||
-                job.isA(Job.DAWNWARRIOR1) ||
-                job.isA(Job.ARAN1)) {
+                job.isA(Job.FIGHTER)) {
             multiplier = 4; offset = 55;
 
         } else if (job.isA(Job.PAGE) ||
                 job.isA(Job.SPEARMAN)) {
             multiplier = 4; offset = 155;
 
-        } else if (job == Job.MAGICIAN ||
-                job == Job.BLAZEWIZARD1) {
+        } else if (job == Job.MAGICIAN) {
             multiplier = 22; offset = -1;
 
         } else if (job.isA(Job.FP_WIZARD) ||
                 job.isA(Job.IL_WIZARD) ||
-                job.isA(Job.CLERIC) ||
-                job.isA(Job.BLAZEWIZARD2)) {
+                job.isA(Job.CLERIC)) {
             multiplier = 22; offset = 449;
 
         } else if (job == Job.BOWMAN ||
-                job == Job.THIEF ||
-                job == Job.WINDARCHER1 ||
-                job == Job.NIGHTWALKER1) {
+                job == Job.THIEF) {
             multiplier = 14; offset = -15;
 
         } else if (job.isA(Job.HUNTER) ||
                 job.isA(Job.CROSSBOWMAN) ||
                 job.isA(Job.ASSASSIN) ||
-                job.isA(Job.BANDIT) ||
-                job.isA(Job.WINDARCHER2) ||
-                job.isA(Job.NIGHTWALKER2)) {
+                job.isA(Job.BANDIT)) {
             multiplier = 14; offset = 135;
 
-        } else if (job == Job.PIRATE ||
-                job == Job.THUNDERBREAKER1) {
+        } else if (job == Job.PIRATE) {
             multiplier = 18; offset = -55;
 
         } else if (job.isA(Job.BRAWLER) ||
-                job.isA(Job.GUNSLINGER) ||
-                job.isA(Job.THUNDERBREAKER2)) {
+                job.isA(Job.GUNSLINGER)) {
             multiplier = 18; offset = 95;
 
-        } else if (job == Job.BEGINNER ||
-                job == Job.NOBLESSE) {
+        } else if (job == Job.BEGINNER) {
             multiplier = 10; offset = -5;
         }
 

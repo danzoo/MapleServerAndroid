@@ -50,14 +50,9 @@ public final class SkillEffectHandler extends AbstractPacketHandler {
             case Brawler.CORKSCREW_BLOW:
             case Gunslinger.GRENADE:
             case Corsair.RAPID_FIRE:
-            case WindArcher.HURRICANE:
-            case NightWalker.POISON_BOMB:
-            case ThunderBreaker.CORKSCREW_BLOW:
             case Paladin.MONSTER_MAGNET:
             case DarkKnight.MONSTER_MAGNET:
             case Hero.MONSTER_MAGNET:
-            case Evan.FIRE_BREATH:
-            case Evan.ICE_BREATH:
                 c.getPlayer().getMap().broadcastMessage(c.getPlayer(), PacketCreator.skillEffect(c.getPlayer(), skillId, level, flags, speed, aids), false);
                 return;
             default:

@@ -56,13 +56,8 @@ public class ResetSkillCommand extends Command {
             }
         }
 
-        if (player.getJob().isA(Job.ARAN1) || player.getJob().isA(Job.LEGEND)) {
-            Skill skill = SkillFactory.getSkill(5001005);
-            player.changeSkillLevel(skill, (byte) -1, -1, -1);
-        } else {
-            Skill skill = SkillFactory.getSkill(21001001);
-            player.changeSkillLevel(skill, (byte) -1, -1, -1);
-        }
+        Skill skill = SkillFactory.getSkill(21001001);
+        player.changeSkillLevel(skill, (byte) -1, -1, -1);
 
         player.yellowMessage("Skills reseted.");
     }

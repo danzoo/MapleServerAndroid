@@ -352,19 +352,19 @@ public class Character extends AbstractCharacterObject {
     private static Job getJobStyleInternal(int jobid, byte opt) {
         int jobtype = jobid / 100;
 
-        if (jobtype == Job.WARRIOR.getId() / 100 || jobtype == Job.DAWNWARRIOR1.getId() / 100 || jobtype == Job.ARAN1.getId() / 100) {
+        if (jobtype == Job.WARRIOR.getId() / 100) {
             return (Job.WARRIOR);
-        } else if (jobtype == Job.MAGICIAN.getId() / 100 || jobtype == Job.BLAZEWIZARD1.getId() / 100 || jobtype == Job.EVAN1.getId() / 100) {
+        } else if (jobtype == Job.MAGICIAN.getId() / 100) {
             return (Job.MAGICIAN);
-        } else if (jobtype == Job.BOWMAN.getId() / 100 || jobtype == Job.WINDARCHER1.getId() / 100) {
+        } else if (jobtype == Job.BOWMAN.getId() / 100) {
             if (jobid / 10 == Job.CROSSBOWMAN.getId() / 10) {
                 return (Job.CROSSBOWMAN);
             } else {
                 return (Job.BOWMAN);
             }
-        } else if (jobtype == Job.THIEF.getId() / 100 || jobtype == Job.NIGHTWALKER1.getId() / 100) {
+        } else if (jobtype == Job.THIEF.getId() / 100) {
             return (Job.THIEF);
-        } else if (jobtype == Job.PIRATE.getId() / 100 || jobtype == Job.THUNDERBREAKER1.getId() / 100) {
+        } else if (jobtype == Job.PIRATE.getId() / 100) {
             if (opt == (byte) 0x80) {
                 return (Job.BRAWLER);
             } else {
@@ -752,7 +752,7 @@ public class Character extends AbstractCharacterObject {
         if (weapon_item != null) {
             maxbasedamage = calculateMaxBaseDamage(watk, ItemInformationProvider.getInstance().getWeaponType(weapon_item.getItemId()));
         } else {
-            if (job.isA(Job.PIRATE) || job.isA(Job.THUNDERBREAKER1)) {
+            if (job.isA(Job.PIRATE)) {
                 double weapMulti = 3;
                 if (job.getId() % 100 != 0) {
                     weapMulti = 4.2;
@@ -1029,16 +1029,6 @@ public class Character extends AbstractCharacterObject {
             skills[1] = Corsair.BULLSEYE;
             skills[2] = Corsair.WRATH_OF_THE_OCTOPI;
             skills[3] = Corsair.RAPID_FIRE;
-        } else if (jobId == 2112) {
-            skills[0] = Aran.OVER_SWING;
-            skills[1] = Aran.HIGH_MASTERY;
-            skills[2] = Aran.FREEZE_STANDING;
-        } else if (jobId == 2217) {
-            skills[0] = Evan.MAPLE_WARRIOR;
-            skills[1] = Evan.ILLUSION;
-        } else if (jobId == 2218) {
-            skills[0] = Evan.BLESSING_OF_THE_ONYX;
-            skills[1] = Evan.BLAZE;
         }
         for (Integer skillId : skills) {
             if (skillId != 0) {
@@ -2652,9 +2642,7 @@ public class Character extends AbstractCharacterObject {
             List<BuffStatValueHolder> mbsvhList = getAllStatups();
             for (BuffStatValueHolder mbsvh : mbsvhList) {
                 if (mbsvh.effect.isSkill()) {
-                    if (mbsvh.effect.getBuffSourceId() != Aran.COMBO_ABILITY) { // check discovered thanks to Croosade dev team
-                        cancelEffect(mbsvh.effect, false, mbsvh.startTime);
-                    }
+                    cancelEffect(mbsvh.effect, false, mbsvh.startTime);
                 }
             }
         }
@@ -3566,6 +3554,17 @@ public class Character extends AbstractCharacterObject {
                     SkillEntry entry = sourceSkill == null ? null : skills.get(sourceSkill);
                     if (entry != null) {
                         sourceLevel = entry.skillevel;
+                    } else if (sourceSkill != null) {
+                        // A buff cast by someone else (party Holy Symbol / Hyper Body / Speed Infusion)
+                        // is not in this character's own skill book, so recover the caster's level by
+                        // identity-matching the holder's cached effect against the skill's per-level
+                        // effects. Without it the buff saves at level 0 and is dropped on next login.
+                        for (int lv = 1; lv <= sourceSkill.getMaxLevel(); lv++) {
+                            if (sourceSkill.getEffect(lv) == effect) {
+                                sourceLevel = lv;
+                                break;
+                            }
+                        }
                     }
                 }
 
@@ -3651,7 +3650,7 @@ public class Character extends AbstractCharacterObject {
             for (Entry<BuffStat, Integer> entry : saved.statvalues.entrySet()) {
                 statups.add(new Pair<>(entry.getKey(), entry.getValue()));
             }
-            effect.updateBuffEffect(this, statups, saved.starttime);
+            effect.updateBuffEffectUntil(this, statups, saved.expiretime);
         }
 
         SQLiteDatabase con = DatabaseConnection.getConnection();
@@ -4837,14 +4836,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     private static int getJobMapChair(Job job) {
-        switch (job.getId() / 1000) {
-            case 0:
-                return Beginner.MAP_CHAIR;
-            case 1:
-                return Noblesse.MAP_CHAIR;
-            default:
-                return Legend.MAP_CHAIR;
-        }
+        return Beginner.MAP_CHAIR;
     }
 
     public boolean unregisterChairBuff() {
@@ -6210,7 +6202,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void handleEnergyChargeGain() { // to get here energychargelevel has to be > 0
-        Skill energycharge = isCygnus() ? SkillFactory.getSkill(ThunderBreaker.ENERGY_CHARGE) : SkillFactory.getSkill(Marauder.ENERGY_CHARGE);
+        Skill energycharge = SkillFactory.getSkill(Marauder.ENERGY_CHARGE);
         StatEffect ceffect;
         ceffect = energycharge.getEffect(getSkillLevel(energycharge));
         TimerManager tMan = TimerManager.getInstance();
@@ -6243,7 +6235,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void handleOrbconsume() {
-        int skillid = isCygnus() ? DawnWarrior.COMBO : Crusader.COMBO;
+        int skillid = Crusader.COMBO;
         Skill combo = SkillFactory.getSkill(skillid);
         List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.COMBO, 1));
         setBuffedValue(BuffStat.COMBO, 1);
@@ -6440,10 +6432,7 @@ public class Character extends AbstractCharacterObject {
     // The fairy blessing is a passive the account's other characters pay for, not a skill the SP
     // pool buys: its levels neither consume the points a level earned nor may be bought with them.
     public static boolean isFairyBlessing(int skillid) {
-        return skillid == 12
-                || skillid == Noblesse.BLESSING_OF_THE_FAIRY
-                || skillid == Legend.BLESSING_OF_THE_FAIRY
-                || skillid == Evan.BLESSING_OF_THE_FAIRY;
+        return skillid == 12;
     }
 
     private int spentSp() {
@@ -6522,41 +6511,35 @@ public class Character extends AbstractCharacterObject {
         if (isBeginner) {
             addhp += Randomizer.rand(12, 16);
             addmp += Randomizer.rand(10, 12);
-        } else if (job.isA(Job.WARRIOR) || job.isA(Job.DAWNWARRIOR1)) {
-            improvingMaxHP = isCygnus() ? SkillFactory.getSkill(DawnWarrior.MAX_HP_INCREASE) : SkillFactory.getSkill(Warrior.IMPROVED_MAXHP);
+        } else if (job.isA(Job.WARRIOR)) {
+            improvingMaxHP = SkillFactory.getSkill(Warrior.IMPROVED_MAXHP);
             if (job.isA(Job.CRUSADER)) {
                 improvingMaxMP = SkillFactory.getSkill(1210000);
-            } else if (job.isA(Job.DAWNWARRIOR2)) {
-                improvingMaxMP = SkillFactory.getSkill(11110000);
             }
             improvingMaxHPLevel = getSkillLevel(improvingMaxHP);
             addhp += Randomizer.rand(24, 28);
             addmp += Randomizer.rand(4, 6);
-        } else if (job.isA(Job.MAGICIAN) || job.isA(Job.BLAZEWIZARD1)) {
-            improvingMaxMP = isCygnus() ? SkillFactory.getSkill(BlazeWizard.INCREASING_MAX_MP) : SkillFactory.getSkill(Magician.IMPROVED_MAX_MP_INCREASE);
+        } else if (job.isA(Job.MAGICIAN)) {
+            improvingMaxMP = SkillFactory.getSkill(Magician.IMPROVED_MAX_MP_INCREASE);
             improvingMaxMPLevel = getSkillLevel(improvingMaxMP);
             addhp += Randomizer.rand(10, 14);
             addmp += Randomizer.rand(22, 24);
-        } else if (job.isA(Job.BOWMAN) || job.isA(Job.THIEF) || (job.getId() > 1299 && job.getId() < 1500)) {
+        } else if (job.isA(Job.BOWMAN) || job.isA(Job.THIEF)) {
             addhp += Randomizer.rand(20, 24);
             addmp += Randomizer.rand(14, 16);
         } else if (job.isA(Job.GM)) {
             addhp += 30000;
             addmp += 30000;
-        } else if (job.isA(Job.PIRATE) || job.isA(Job.THUNDERBREAKER1)) {
-            improvingMaxHP = isCygnus() ? SkillFactory.getSkill(ThunderBreaker.IMPROVE_MAX_HP) : SkillFactory.getSkill(Brawler.IMPROVE_MAX_HP);
+        } else if (job.isA(Job.PIRATE)) {
+            improvingMaxHP = SkillFactory.getSkill(Brawler.IMPROVE_MAX_HP);
             improvingMaxHPLevel = getSkillLevel(improvingMaxHP);
             addhp += Randomizer.rand(22, 28);
             addmp += Randomizer.rand(18, 23);
-        } else if (job.isA(Job.ARAN1)) {
-            addhp += Randomizer.rand(44, 48);
-            int aids = Randomizer.rand(4, 8);
-            addmp += aids + Math.floor(aids * 0.1);
         }
-        if (improvingMaxHPLevel > 0 && (job.isA(Job.WARRIOR) || job.isA(Job.PIRATE) || job.isA(Job.DAWNWARRIOR1) || job.isA(Job.THUNDERBREAKER1))) {
+        if (improvingMaxHPLevel > 0 && (job.isA(Job.WARRIOR) || job.isA(Job.PIRATE))) {
             addhp += improvingMaxHP.getEffect(improvingMaxHPLevel).getX();
         }
-        if (improvingMaxMPLevel > 0 && (job.isA(Job.MAGICIAN) || job.isA(Job.CRUSADER) || job.isA(Job.BLAZEWIZARD1))) {
+        if (improvingMaxMPLevel > 0 && (job.isA(Job.MAGICIAN) || job.isA(Job.CRUSADER))) {
             addmp += improvingMaxMP.getEffect(improvingMaxMPLevel).getX();
         }
 
@@ -8264,7 +8247,7 @@ public class Character extends AbstractCharacterObject {
             }
 
             if (energybar == 15000) {
-                Skill energycharge = isCygnus() ? SkillFactory.getSkill(ThunderBreaker.ENERGY_CHARGE) : SkillFactory.getSkill(Marauder.ENERGY_CHARGE);
+                Skill energycharge = SkillFactory.getSkill(Marauder.ENERGY_CHARGE);
                 StatEffect ceffect = energycharge.getEffect(getSkillLevel(energycharge));
                 localwatk += ceffect.getWatk();
             }
@@ -8317,7 +8300,7 @@ public class Character extends AbstractCharacterObject {
                 localmagic += blessing * 2;
             }
 
-            if (job.isA(Job.THIEF) || job.isA(Job.BOWMAN) || job.isA(Job.PIRATE) || job.isA(Job.NIGHTWALKER1) || job.isA(Job.WINDARCHER1)) {
+            if (job.isA(Job.THIEF) || job.isA(Job.BOWMAN) || job.isA(Job.PIRATE)) {
                 Item weapon_item = getInventory(InventoryType.EQUIPPED).getItem((short) -11);
                 if (weapon_item != null) {
                     ItemInformationProvider ii = ItemInformationProvider.getInstance();

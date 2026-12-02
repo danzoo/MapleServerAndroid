@@ -63,6 +63,9 @@ public class PartySearchCoordinator {
 
     public PartySearchCoordinator() {
         for (Job job : jobTable.values()) {
+            if (job == null) {
+                continue;
+            }
             storage.put(job, new PartySearchStorage());
             upcomers.put(job, new PartySearchEchelon());
         }
@@ -114,26 +117,28 @@ public class PartySearchCoordinator {
     private static Map<Integer, Job> instantiateJobTable() {
         Map<Integer, Job> table = new HashMap<>();
 
+        // Slots of removed non-Adventurer jobs are kept as null so the client's
+        // party-search job bitmask indices stay unchanged for Adventurer jobs.
         List<Pair<Integer, Integer>> jobSearchTypes = new LinkedList<Pair<Integer, Integer>>() {{
             add(new Pair<>(Job.MAPLELEAF_BRIGADIER.getId(), 0));
             add(new Pair<>(0, 0));
-            add(new Pair<>(Job.ARAN1.getId(), 0));
+            add(new Pair<>(null, 0));
             add(new Pair<>(100, 3));
-            add(new Pair<>(Job.DAWNWARRIOR1.getId(), 0));
+            add(new Pair<>(null, 0));
             add(new Pair<>(200, 3));
-            add(new Pair<>(Job.BLAZEWIZARD1.getId(), 0));
+            add(new Pair<>(null, 0));
             add(new Pair<>(500, 2));
-            add(new Pair<>(Job.THUNDERBREAKER1.getId(), 0));
+            add(new Pair<>(null, 0));
             add(new Pair<>(400, 2));
-            add(new Pair<>(Job.NIGHTWALKER1.getId(), 0));
+            add(new Pair<>(null, 0));
             add(new Pair<>(300, 2));
-            add(new Pair<>(Job.WINDARCHER1.getId(), 0));
-            add(new Pair<>(Job.EVAN1.getId(), 0));
+            add(new Pair<>(null, 0));
+            add(new Pair<>(null, 0));
         }};
 
         int i = 0;
         for (Pair<Integer, Integer> p : jobSearchTypes) {
-            table.put(i, Job.getById(p.getLeft()));
+            table.put(i, p.getLeft() != null ? Job.getById(p.getLeft()) : null);
             i++;
 
             for (int j = 1; j <= p.getRight(); j++) {
