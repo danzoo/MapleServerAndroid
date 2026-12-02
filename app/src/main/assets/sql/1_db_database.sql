@@ -188,6 +188,7 @@ CREATE TABLE IF NOT EXISTS `playerbuffs` (
 ,  `sourcelevel` integer NOT NULL DEFAULT 0
 ,  `starttime` integer NOT NULL
 ,  `expiretime` integer NOT NULL
+,  `remainingtime` integer NOT NULL DEFAULT -1
 ,  `statvalues` text NOT NULL DEFAULT '{}'
 ,  PRIMARY KEY (`charid`, `sourceid`)
 );

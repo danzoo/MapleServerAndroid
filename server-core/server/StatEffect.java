@@ -1078,14 +1078,7 @@ public class StatEffect {
         //ScheduledFuture<?> schedule = TimerManager.getInstance().schedule(cancelAction, ((starttime + localDuration) - Server.getInstance().getCurrentTime()));
 
         chr.registerEffect(this, localStartTime, localStartTime + localDuration, true);
-        SummonMovementType summonMovementType = getSummonMovementType();
-        if (summonMovementType != null) {
-            final Summon tosummon = new Summon(chr, sourceid, chr.getPosition(), summonMovementType);
-            if (!tosummon.isStationary()) {
-                chr.addSummon(sourceid, tosummon);
-                tosummon.addHP(x);
-            }
-        }
+        restoreBuffSummon(chr);
         if (sourceid == Corsair.BATTLE_SHIP) {
             chr.announceBattleshipHp();
         }
@@ -1110,23 +1103,16 @@ public class StatEffect {
     }
 
     public void updateBuffEffect(Character target, List<Pair<BuffStat, Integer>> activeStats, long starttime) {
-        int localDuration = getBuffLocalDuration();
-        localDuration = alchemistModifyVal(target, localDuration, false);
-
-        updateBuffEffectUntil(target, activeStats, starttime + localDuration);
+        // Never reconstruct the expiry from a skill's base duration: persisted buffs and party
+        // buffs can have a different effective duration, and overlapping updates must preserve it.
+        updateBuffEffectUntil(target, activeStats, target.getBuffExpiration(getBuffSourceId()));
     }
 
-    // Restore path: the persisted absolute expiry is authoritative, so the client's remaining time is
-    // taken straight from it instead of being recomputed from a start time the buff-storage path may
-    // have drifted toward "now" - which would hand back the full base duration (e.g. 吸金药水 10:00).
     public void updateBuffEffectUntil(Character target, List<Pair<BuffStat, Integer>> activeStats, long expiretime) {
-        long leftDuration = expiretime - Server.getInstance().getCurrentTime();
-        if (leftDuration > 0) {
-            if (isDash() || isInfusion()) {
-                target.sendPacket(PacketCreator.givePirateBuff(activeStats, (skill ? sourceid : -sourceid), (int) leftDuration));
-            } else {
-                target.sendPacket(PacketCreator.giveBuff((skill ? sourceid : -sourceid), (int) leftDuration, activeStats));
-            }
+        long now = Server.getInstance().getCurrentTime();
+        if (!activeStats.isEmpty() && expiretime > now) {
+            int leftDuration = (int) Math.min(Integer.MAX_VALUE, expiretime - now);
+            target.sendPacket(PacketCreator.giveBuff(getBuffSourceId(), leftDuration, activeStats));
         }
     }
 
@@ -1187,12 +1173,12 @@ public class StatEffect {
                 buff = PacketCreator.giveBuff((skill ? sourceid : -sourceid), localDuration, localstatups);
             }
             if (isDash()) {
-                buff = PacketCreator.givePirateBuff(statups, sourceid, seconds);
+                buff = PacketCreator.givePirateBuff(statups, sourceid, localDuration);
                 mbuff = PacketCreator.giveForeignPirateBuff(applyto.getId(), sourceid, seconds, localstatups);
             } else if (isWkCharge()) {
                 mbuff = PacketCreator.giveForeignWKChargeEffect(applyto.getId(), sourceid, localstatups);
             } else if (isInfusion()) {
-                buff = PacketCreator.givePirateBuff(localstatups, sourceid, seconds);
+                buff = PacketCreator.givePirateBuff(localstatups, sourceid, localDuration);
                 mbuff = PacketCreator.giveForeignPirateBuff(applyto.getId(), sourceid, seconds, localstatups);
             } else if (isDs()) {
                 List<Pair<BuffStat, Integer>> dsstat = Collections.singletonList(new Pair<>(BuffStat.DARKSIGHT, 0));
@@ -1637,16 +1623,33 @@ public class StatEffect {
         return null;
     }
 
+    public boolean canRestoreBuffSummon(Character chr) {
+        return getSummonMovementType() == null || chr.getSkillLevel(sourceid) > 0;
+    }
+
+    public void restoreBuffSummon(Character chr) {
+        SummonMovementType movement = getSummonMovementType();
+        if (movement != null && movement != SummonMovementType.STATIONARY && canRestoreBuffSummon(chr)) {
+            Summon summon = new Summon(chr, sourceid, chr.getPosition(), movement);
+            summon.addHP(x);
+            if (isBeholder()) {
+                summon.addHP(1);
+            }
+            chr.addSummon(sourceid, summon);
+        }
+    }
+
     public boolean isPersistableOffline() {
+        // Map-local objects and target-dependent combat state cannot survive logout. Timed
+        // combo attack and following summons can: their counters/objects are restored explicitly.
         if (statups.isEmpty() || isMapChair() || isMagicDoor() || isMonsterRiding()
-                || isBeholder() || isMist() || isCombo() || getSummonMovementType() != null) {
+                || isMist() || getSummonMovementType() == SummonMovementType.STATIONARY) {
             return false;
         }
 
         for (Pair<BuffStat, Integer> statup : statups) {
             switch (statup.getLeft()) {
                 case ARAN_COMBO:
-                case COMBO:
                 case ENERGY_CHARGE:
                 case HOMING_BEACON:
                     return false;

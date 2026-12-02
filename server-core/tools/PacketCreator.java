@@ -2853,21 +2853,25 @@ public class PacketCreator {
     }
 
     /**
-     * It is important that statups is in the correct order (see declaration
-     * order in BuffStat) since this method doesn't do automagical
-     * reordering.
-     *
-     * @param buffid
-     * @param bufflength
-     * @param statups
-     * @return
+     * Buff entries use second-mask bits then first-mask bits, each in ascending unsigned bit
+     * order. Sort here rather than trusting callers' map iteration or enum declaration order.
      */
     //1F 00 00 00 00 00 03 00 00 40 00 00 00 E0 00 00 00 00 00 00 00 00 E0 01 8E AA 4F 00 00 C2 EB 0B E0 01 8E AA 4F 00 00 C2 EB 0B 0C 00 8E AA 4F 00 00 C2 EB 0B 44 02 8E AA 4F 00 00 C2 EB 0B 44 02 8E AA 4F 00 00 C2 EB 0B 00 00 E0 7A 1D 00 8E AA 4F 00 00 00 00 00 00 00 00 03
     public static Packet giveBuff(int buffid, int bufflength, List<Pair<BuffStat, Integer>> statups) {
+        List<Pair<BuffStat, Integer>> ordered = new ArrayList<>(statups);
+        ordered.sort((left, right) -> {
+            int group = Boolean.compare(left.getLeft().isFirst(), right.getLeft().isFirst());
+            return group != 0 ? group : Long.compareUnsigned(left.getLeft().getValue(), right.getLeft().getValue());
+        });
+        Set<Pair<Boolean, Long>> seen = new HashSet<>();
+        ordered.removeIf(stat -> !seen.add(new Pair<>(stat.getLeft().isFirst(), stat.getLeft().getValue())));
+        if (ordered.isEmpty()) {
+            throw new IllegalArgumentException("A buff packet needs at least one stat");
+        }
         final OutPacket p = OutPacket.create(SendOpcode.GIVE_BUFF);
         boolean special = false;
-        writeLongMask(p, statups);
-        for (Pair<BuffStat, Integer> statup : statups) {
+        writeLongMask(p, ordered);
+        for (Pair<BuffStat, Integer> statup : ordered) {
             if (statup.getLeft().equals(BuffStat.MONSTER_RIDING) || statup.getLeft().equals(BuffStat.HOMING_BEACON)) {
                 special = true;
             }
@@ -2877,7 +2881,7 @@ public class PacketCreator {
         }
         p.writeInt(0);
         p.writeByte(0);
-        p.writeInt(statups.get(0).getRight()); //Homing beacon ...
+        p.writeInt(ordered.get(0).getRight()); //Homing beacon ...
 
         if (special) {
             p.skip(3);
@@ -5448,19 +5452,10 @@ public class PacketCreator {
         return p;
     }
 
-    public static Packet givePirateBuff(List<Pair<BuffStat, Integer>> statups, int buffid, int duration) {
-        OutPacket p = OutPacket.create(SendOpcode.GIVE_BUFF);
-        boolean infusion = buffid == Buccaneer.SPEED_INFUSION || buffid == Corsair.SPEED_INFUSION;
-        writeLongMask(p, statups);
-        p.writeShort(0);
-        for (Pair<BuffStat, Integer> stat : statups) {
-            p.writeInt(stat.getRight().shortValue());
-            p.writeInt(buffid);
-            p.skip(infusion ? 10 : 5);
-            p.writeShort(duration);
-        }
-        p.skip(3);
-        return p;
+    public static Packet givePirateBuff(List<Pair<BuffStat, Integer>> statups, int buffid, int durationMillis) {
+        // This client reads all local buffs as short value + int source + int milliseconds.
+        // Only foreign-player pirate buffs retain the original special seconds-based layout.
+        return giveBuff(buffid, durationMillis, statups);
     }
 
     public static Packet giveForeignPirateBuff(int cid, int buffid, int time, List<Pair<BuffStat, Integer>> statups) {

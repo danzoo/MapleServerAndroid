@@ -21,7 +21,11 @@
 */
 package net.server;
 
+import client.BuffStat;
 import server.StatEffect;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * @author Danny
@@ -29,9 +33,18 @@ import server.StatEffect;
 public class PlayerBuffValueHolder {
     public int usedTime;
     public StatEffect effect;
+    public long remainingTime = -1;
+    public Map<BuffStat, Integer> statValues;
 
     public PlayerBuffValueHolder(int usedTime, StatEffect effect) {
         this.usedTime = usedTime;
         this.effect = effect;
+    }
+
+    public PlayerBuffValueHolder(int usedTime, StatEffect effect, long remainingTime,
+                                 Map<BuffStat, Integer> statValues) {
+        this(usedTime, effect);
+        this.remainingTime = remainingTime;
+        this.statValues = new LinkedHashMap<>(statValues);
     }
 }

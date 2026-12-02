@@ -41,6 +41,7 @@ import net.packet.Packet;
 import net.net.logging.LoggingUtil;
 import net.net.logging.MonitoredChrLogger;
 import net.server.HostPort;
+import net.server.PlayerBuffValueHolder;
 import net.server.Server;
 import net.server.channel.Channel;
 import net.server.coordinator.login.LoginBypassCoordinator;
@@ -995,7 +996,12 @@ public class Client extends ChannelInboundHandlerAdapter {
 
     private void disconnectInternal(boolean shutdown, boolean cashshop) {//once per Client instance
         if (player != null && player.isLoggedin() && player.getClient() != null) {
-            final List<Character.PersistentBuff> persistentBuffs = player.snapshotPersistentBuffs();
+            // Cash shop / MTS keeps buffs outside the character after cancelAllBuffs. On an
+            // actual logout, persist that paused snapshot instead of overwriting it with nothing.
+            List<PlayerBuffValueHolder> storedBuffs = !this.serverTransition
+                    ? Server.getInstance().getPlayerBuffStorage().getBuffsFromStorage(player.getId()) : null;
+            final List<Character.PersistentBuff> persistentBuffs = storedBuffs == null
+                    ? player.snapshotPersistentBuffs() : player.snapshotPersistentBuffs(storedBuffs);
             final int messengerid = player.getMessenger() == null ? 0 : player.getMessenger().getId();
             //final int fid = player.getFamilyId();
             final BuddyList bl = player.getBuddylist();

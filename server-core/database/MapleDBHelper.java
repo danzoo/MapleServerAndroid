@@ -43,7 +43,20 @@ public class MapleDBHelper extends SQLiteOpenHelper {
             + "charid INTEGER NOT NULL, ordinal INTEGER NOT NULL, "
             + "sourceid INTEGER NOT NULL, sourcelevel INTEGER NOT NULL DEFAULT 0, "
             + "starttime INTEGER NOT NULL, expiretime INTEGER NOT NULL, "
+            + "remainingtime INTEGER NOT NULL DEFAULT -1, "
             + "statvalues TEXT NOT NULL DEFAULT '{}', PRIMARY KEY (charid, sourceid))");
+        boolean hasRemainingTime = false;
+        try (android.database.Cursor columns = db.rawQuery("PRAGMA table_info(playerbuffs)", null)) {
+            while (columns.moveToNext()) {
+                if ("remainingtime".equals(columns.getString(columns.getColumnIndexOrThrow("name")))) {
+                    hasRemainingTime = true;
+                    break;
+                }
+            }
+        }
+        if (!hasRemainingTime) {
+            db.execSQL("ALTER TABLE playerbuffs ADD COLUMN remainingtime INTEGER NOT NULL DEFAULT -1");
+        }
     }
 
     // Idempotent migration for the dedicated scroll/ore inventories: move pre-existing scrolls

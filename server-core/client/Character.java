@@ -3517,16 +3517,21 @@ public class Character extends AbstractCharacterObject {
         try {
             long curtime = Server.getInstance().getCurrentTime();
 
-            Map<Integer, PlayerBuffValueHolder> ret = new LinkedHashMap<>();
-            for (Map<BuffStat, BuffStatValueHolder> bel : buffEffects.values()) {
-                for (BuffStatValueHolder mbsvh : bel.values()) {
-                    int srcid = mbsvh.effect.getBuffSourceId();
-                    if (!ret.containsKey(srcid)) {
-                        ret.put(srcid, new PlayerBuffValueHolder((int) (curtime - mbsvh.startTime), mbsvh.effect));
-                    }
+            List<PlayerBuffValueHolder> ret = new ArrayList<>();
+            for (Entry<Integer, Map<BuffStat, BuffStatValueHolder>> source : buffEffects.entrySet()) {
+                long remaining = buffExpires.getOrDefault(source.getKey(), curtime) - curtime;
+                if (remaining <= 0 || source.getValue().isEmpty()) {
+                    continue;
                 }
+                BuffStatValueHolder holder = source.getValue().values().iterator().next();
+                Map<BuffStat, Integer> values = new LinkedHashMap<>();
+                for (Entry<BuffStat, BuffStatValueHolder> stat : source.getValue().entrySet()) {
+                    values.put(stat.getKey(), stat.getValue().value);
+                }
+                int used = (int) Math.min(Integer.MAX_VALUE, Math.max(0L, curtime - holder.startTime));
+                ret.add(new PlayerBuffValueHolder(used, holder.effect, remaining, values));
             }
-            return new ArrayList<>(ret.values());
+            return ret;
         } finally {
             chrLock.unlock();
             effLock.unlock();
@@ -3534,73 +3539,77 @@ public class Character extends AbstractCharacterObject {
     }
 
     public List<PersistentBuff> snapshotPersistentBuffs() {
+        return snapshotPersistentBuffs(getAllBuffs());
+    }
+
+    public List<PersistentBuff> snapshotPersistentBuffs(List<PlayerBuffValueHolder> storedBuffs) {
         List<PersistentBuff> ret = new ArrayList<>();
         long now = Server.getInstance().getCurrentTime();
+        int ordinal = 0;
+        for (PlayerBuffValueHolder stored : storedBuffs) {
+            StatEffect effect = stored.effect;
+            if (effect == null || !effect.isPersistableOffline() || stored.remainingTime <= 0
+                    || stored.remainingTime > Integer.MAX_VALUE || stored.statValues == null
+                    || stored.statValues.isEmpty()) {
+                continue;
+            }
 
-        effLock.lock();
-        chrLock.lock();
-        try {
-            int ordinal = 0;
-            for (Entry<Integer, Map<BuffStat, BuffStatValueHolder>> source : buffEffects.entrySet()) {
-                StatEffect effect = getEffectFromBuffSource(source.getValue());
-                Long expiration = buffExpires.get(source.getKey());
-                if (effect == null || !effect.isPersistableOffline() || expiration == null || expiration <= now) {
-                    continue;
-                }
-
-                int sourceLevel = 0;
-                if (effect.isSkill()) {
-                    Skill sourceSkill = SkillFactory.getSkill(effect.getSourceId());
-                    SkillEntry entry = sourceSkill == null ? null : skills.get(sourceSkill);
-                    if (entry != null) {
-                        sourceLevel = entry.skillevel;
-                    } else if (sourceSkill != null) {
-                        // A buff cast by someone else (party Holy Symbol / Hyper Body / Speed Infusion)
-                        // is not in this character's own skill book, so recover the caster's level by
-                        // identity-matching the holder's cached effect against the skill's per-level
-                        // effects. Without it the buff saves at level 0 and is dropped on next login.
-                        for (int lv = 1; lv <= sourceSkill.getMaxLevel(); lv++) {
-                            if (sourceSkill.getEffect(lv) == effect) {
-                                sourceLevel = lv;
-                                break;
-                            }
+            int sourceLevel = 0;
+            if (effect.isSkill()) {
+                Skill sourceSkill = SkillFactory.getSkill(effect.getSourceId());
+                if (sourceSkill != null) {
+                    // Persist the actual caster's level, not this recipient's learned level.
+                    for (int lv = 1; lv <= sourceSkill.getMaxLevel(); lv++) {
+                        if (sourceSkill.getEffect(lv) == effect) {
+                            sourceLevel = lv;
+                            break;
                         }
                     }
                 }
-
-                Map<BuffStat, Integer> statValues = new LinkedHashMap<>();
-                for (Entry<BuffStat, BuffStatValueHolder> stat : source.getValue().entrySet()) {
-                    statValues.put(stat.getKey(), stat.getValue().value);
+                if (sourceLevel == 0) {
+                    log.warn("Cannot resolve offline buff level {} for character {}", effect.getBuffSourceId(), id);
+                    continue;
                 }
-
-                ret.add(new PersistentBuff(ordinal++, source.getKey(), sourceLevel,
-                        source.getValue().values().iterator().next().startTime,
-                        expiration, statValues));
             }
-        } finally {
-            chrLock.unlock();
-            effLock.unlock();
-        }
 
+            ret.add(new PersistentBuff(ordinal++, effect.getBuffSourceId(), sourceLevel,
+                    now - stored.usedTime, now + stored.remainingTime, stored.remainingTime,
+                    new LinkedHashMap<>(stored.statValues)));
+        }
         return ret;
     }
 
     private static List<PersistentBuff> loadPersistentBuffsFromDB(int characterId) {
         List<PersistentBuff> buffs = new ArrayList<>();
         SQLiteDatabase con = DatabaseConnection.getConnection();
-        try (Cursor ps = con.rawQuery("SELECT sourceid,sourcelevel,starttime,expiretime,statvalues FROM playerbuffs WHERE charid = ? ORDER BY ordinal", new String[]{String.valueOf(characterId)})) {
+        String query = "SELECT b.*, c.lastLogoutTime, "
+                + "typeof(b.starttime) AS starttype, typeof(b.expiretime) AS expiretype, "
+                + "typeof(b.remainingtime) AS remainingtype, typeof(c.lastLogoutTime) AS logouttype "
+                + "FROM playerbuffs b LEFT JOIN characters c ON c.id = b.charid "
+                + "WHERE b.charid = ? ORDER BY b.ordinal";
+        try (Cursor ps = con.rawQuery(query, new String[]{String.valueOf(characterId)})) {
             while (ps.moveToNext()) {
                 try {
                     PersistentBuff saved = new PersistentBuff();
-                    saved.sourceid = ps.getInt(ps.getColumnIndexOrThrow("sourceid"));
-                    saved.sourcelevel = ps.getInt(ps.getColumnIndexOrThrow("sourcelevel"));
-                    saved.starttime = ps.getLong(ps.getColumnIndexOrThrow("starttime"));
-                    saved.expiretime = ps.getLong(ps.getColumnIndexOrThrow("expiretime"));
+                    saved.sourceid = Integer.parseInt(ps.getString(ps.getColumnIndexOrThrow("sourceid")));
+                    saved.sourcelevel = Integer.parseInt(ps.getString(ps.getColumnIndexOrThrow("sourcelevel")));
+                    saved.starttime = readOfflineBuffTime(ps, "starttime", "starttype");
+                    saved.expiretime = readOfflineBuffTime(ps, "expiretime", "expiretype");
+                    saved.remainingtime = readOfflineBuffTime(ps, "remainingtime", "remainingtype");
+                    if (saved.remainingtime == -1) {
+                        // Old rows did not store a snapshot time; the last logout is the closest
+                        // available reference. Never restore the full original duration instead.
+                        long logout = readOfflineBuffTime(ps, "lastLogoutTime", "logouttype");
+                        if (logout <= 0) {
+                            throw new IllegalArgumentException("Missing legacy buff logout time");
+                        }
+                        saved.remainingtime = Math.subtractExact(saved.expiretime, Math.max(logout, saved.starttime));
+                    }
                     saved.statvalues = OFFLINE_BUFF_MAPPER.readValue(
                             ps.getString(ps.getColumnIndexOrThrow("statvalues")),
                             new TypeReference<Map<BuffStat, Integer>>() {});
                     buffs.add(saved);
-                } catch (JsonProcessingException e) {
+                } catch (JsonProcessingException | IllegalArgumentException | ArithmeticException e) {
                     log.error("loadCharFromDB playerbuff error", e);
                 }
             }
@@ -3608,56 +3617,105 @@ public class Character extends AbstractCharacterObject {
         return buffs;
     }
 
+    private static long readOfflineBuffTime(Cursor cursor, String column, String typeColumn) {
+        if (!"integer".equals(cursor.getString(cursor.getColumnIndexOrThrow(typeColumn)))) {
+            throw new IllegalArgumentException("Invalid offline buff time: " + column);
+        }
+        return Long.parseLong(cursor.getString(cursor.getColumnIndexOrThrow(column)));
+    }
+
     public void restorePersistentBuffs(boolean loadFromDatabase) {
         List<PersistentBuff> pending = new ArrayList<>(persistentBuffsToRestore);
         persistentBuffsToRestore.clear();
-        if (pending.isEmpty() && loadFromDatabase) {
+        if (!loadFromDatabase) {
+            return; // Channel/cash-shop transfers already restored their live in-memory buffs.
+        }
+        if (pending.isEmpty()) {
             pending = loadPersistentBuffsFromDB(id);
         }
         if (pending.isEmpty()) {
             return;
         }
 
-        List<PersistentBuff> restored = new ArrayList<>();
         long now = Server.getInstance().getCurrentTime();
         for (PersistentBuff saved : pending) {
-            if (saved.expiretime <= now) {
-                continue;
-            }
+            try {
+                if (!saved.resumeAt(now)) {
+                    continue;
+                }
 
-            StatEffect effect;
-            if (saved.sourceid > 0) {
-                Skill skill = SkillFactory.getSkill(saved.sourceid);
-                effect = skill == null || saved.sourcelevel <= 0 ? null : skill.getEffect(saved.sourcelevel);
-            } else {
-                effect = ItemInformationProvider.getInstance().getItemEffect(-saved.sourceid);
-            }
+                StatEffect effect;
+                if (saved.sourceid > 0) {
+                    Skill skill = SkillFactory.getSkill(saved.sourceid);
+                    effect = skill == null || saved.sourcelevel <= 0 || saved.sourcelevel > skill.getMaxLevel()
+                            ? null : skill.getEffect(saved.sourcelevel);
+                } else {
+                    effect = saved.sourceid == 0 || saved.sourceid == Integer.MIN_VALUE ? null
+                            : ItemInformationProvider.getInstance().getItemEffect(-saved.sourceid);
+                }
 
-            if (effect == null || effect.getBuffSourceId() != saved.sourceid || !effect.isPersistableOffline()) {
-                log.warn("Skipping unavailable offline buff {} for character {}", saved.sourceid, id);
-                continue;
-            }
+                if (effect == null || effect.getBuffSourceId() != saved.sourceid || !effect.isPersistableOffline()) {
+                    log.warn("Skipping unavailable offline buff {} for character {}", saved.sourceid, id);
+                    continue;
+                }
 
-            registerEffect(effect, saved.starttime, saved.expiretime, true, saved.statvalues);
-            restored.add(saved);
+                Map<BuffStat, Integer> statValues = new LinkedHashMap<>();
+                for (Pair<BuffStat, Integer> statup : effect.getStatups()) {
+                    Integer value = saved.statvalues == null ? null : saved.statvalues.get(statup.getLeft());
+                    if (value != null) {
+                        statValues.put(statup.getLeft(), value);
+                    }
+                }
+                if (statValues.isEmpty() || !effect.canRestoreBuffSummon(this)) {
+                    continue;
+                }
+                registerEffect(effect, saved.starttime, saved.expiretime, true, statValues);
+                effect.restoreBuffSummon(this);
+            } catch (IllegalArgumentException | ArithmeticException e) {
+                log.warn("Skipping invalid offline buff {} for character {}", saved.sourceid, id, e);
+            }
         }
 
-        for (PersistentBuff saved : restored) {
-            StatEffect effect = saved.sourceid > 0
-                    ? SkillFactory.getSkill(saved.sourceid).getEffect(saved.sourcelevel)
-                    : ItemInformationProvider.getInstance().getItemEffect(-saved.sourceid);
-            List<Pair<BuffStat, Integer>> statups = new ArrayList<>();
-            for (Entry<BuffStat, Integer> entry : saved.statvalues.entrySet()) {
-                statups.add(new Pair<>(entry.getKey(), entry.getValue()));
-            }
-            effect.updateBuffEffectUntil(this, statups, saved.expiretime);
-        }
-
+        // The login handler sends the winning stats after both restore paths finish.
         SQLiteDatabase con = DatabaseConnection.getConnection();
         try {
             con.delete("playerbuffs", "charid = ?", new String[]{String.valueOf(id)});
         } catch (SQLiteException se) {
             log.error("restorePersistentBuffs delete error", se);
+        }
+    }
+
+    public long getBuffExpiration(int sourceId) {
+        effLock.lock();
+        chrLock.lock();
+        try {
+            return buffExpires.getOrDefault(sourceId, -1L);
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
+    }
+
+    public void sendActiveBuffs() {
+        effLock.lock();
+        chrLock.lock();
+        try {
+            Map<Integer, List<Pair<BuffStat, Integer>>> bySource = new LinkedHashMap<>();
+            Map<Integer, StatEffect> activeEffects = new LinkedHashMap<>();
+            for (Entry<BuffStat, BuffStatValueHolder> stat : effects.entrySet()) {
+                BuffStatValueHolder holder = stat.getValue();
+                int sourceId = holder.effect.getBuffSourceId();
+                bySource.computeIfAbsent(sourceId, key -> new ArrayList<>())
+                        .add(new Pair<>(stat.getKey(), holder.value));
+                activeEffects.put(sourceId, holder.effect);
+            }
+            for (Entry<Integer, List<Pair<BuffStat, Integer>>> source : bySource.entrySet()) {
+                activeEffects.get(source.getKey()).updateBuffEffectUntil(this, source.getValue(),
+                        buffExpires.getOrDefault(source.getKey(), -1L));
+            }
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
         }
     }
 
@@ -4761,8 +4819,10 @@ public class Character extends AbstractCharacterObject {
             Map<BuffStat, BuffStatValueHolder> appliedStatups = new LinkedHashMap<>();
 
             for (Pair<BuffStat, Integer> ps : effect.getStatups()) {
-                int value = savedStatValues != null && savedStatValues.containsKey(ps.getLeft())
-                        ? savedStatValues.get(ps.getLeft()) : ps.getRight();
+                if (savedStatValues != null && !savedStatValues.containsKey(ps.getLeft())) {
+                    continue;
+                }
+                int value = savedStatValues != null ? savedStatValues.get(ps.getLeft()) : ps.getRight();
                 appliedStatups.put(ps.getLeft(), new BuffStatValueHolder(effect, starttime, value));
             }
 
@@ -8577,8 +8637,11 @@ public class Character extends AbstractCharacterObject {
                 buffValues.put("sourcelevel", buff.sourcelevel);
                 buffValues.put("starttime", buff.starttime);
                 buffValues.put("expiretime", buff.expiretime);
+                buffValues.put("remainingtime", buff.remainingtime);
                 buffValues.put("statvalues", OFFLINE_BUFF_MAPPER.writeValueAsString(buff.statvalues));
-                con.insert("playerbuffs", null, buffValues);
+                if (con.insert("playerbuffs", null, buffValues) == -1) {
+                    throw new SQLiteException("Failed to save offline buff " + buff.sourceid);
+                }
             }
 
             ContentValues cooldownValues = new ContentValues();
@@ -10145,9 +10208,17 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void silentGiveBuffs(List<Pair<Long, PlayerBuffValueHolder>> buffs) {
+        long now = Server.getInstance().getCurrentTime();
         for (Pair<Long, PlayerBuffValueHolder> mbsv : buffs) {
             PlayerBuffValueHolder mbsvh = mbsv.getRight();
-            mbsvh.effect.silentApplyBuff(this, mbsv.getLeft());
+            if (mbsvh.remainingTime > 0 && mbsvh.statValues != null) {
+                long expiry = mbsvh.remainingTime >= Long.MAX_VALUE - now
+                        ? Long.MAX_VALUE : now + mbsvh.remainingTime;
+                registerEffect(mbsvh.effect, mbsv.getLeft(), expiry, true, mbsvh.statValues);
+                mbsvh.effect.restoreBuffSummon(this);
+            } else if (mbsvh.remainingTime == -1) {
+                mbsvh.effect.silentApplyBuff(this, mbsv.getLeft());
+            }
         }
     }
 
@@ -10167,19 +10238,40 @@ public class Character extends AbstractCharacterObject {
         public int sourcelevel;
         public long starttime;
         public long expiretime;
+        public long remainingtime = -1;
         public Map<BuffStat, Integer> statvalues = new LinkedHashMap<>();
 
         public PersistentBuff() {
         }
 
         PersistentBuff(int ordinal, int sourceid, int sourcelevel, long starttime,
-                       long expiretime, Map<BuffStat, Integer> statvalues) {
+                       long expiretime, long remainingtime, Map<BuffStat, Integer> statvalues) {
             this.ordinal = ordinal;
             this.sourceid = sourceid;
             this.sourcelevel = sourcelevel;
             this.starttime = starttime;
             this.expiretime = expiretime;
+            this.remainingtime = remainingtime;
             this.statvalues = statvalues;
+        }
+
+        public boolean resumeAt(long now) {
+            if (remainingtime <= 0 || remainingtime > Integer.MAX_VALUE || starttime < 0) {
+                return false;
+            }
+            long snapshotTime = Math.subtractExact(expiretime, remainingtime);
+            if (snapshotTime < starttime) {
+                return false;
+            }
+            long elapsed = Math.subtractExact(snapshotTime, starttime);
+            long resumedStart = Math.subtractExact(now, elapsed);
+            long resumedExpiry = Math.addExact(now, remainingtime);
+            if (resumedStart < 0) {
+                return false;
+            }
+            starttime = resumedStart;
+            expiretime = resumedExpiry;
+            return true;
         }
     }
 
