@@ -73,7 +73,10 @@ import provider.wz.WZFiles;
 import server.StatEffect;
 import server.life.Element;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class SkillFactory {
@@ -284,7 +287,16 @@ public class SkillFactory {
             }
         }
 
+        // Skill.getEffect(level) indexes this list positionally, so the effects must be appended
+        // in level order. The generated XML sorts numeric children lexicographically
+        // (1,10,11,...,2,20,...), which otherwise hands level 30 the stats of level 9.
+        List<Data> levels = new ArrayList<>();
         for (Data level : data.getChildByPath("level")) {
+            levels.add(level);
+        }
+        levels.sort(Comparator.comparingInt(level -> Integer.parseInt(level.getName())));
+
+        for (Data level : levels) {
             ret.addLevelEffect(StatEffect.loadSkillEffectFromData(level, id, isBuff));
         }
         ret.setAnimationTime(0);

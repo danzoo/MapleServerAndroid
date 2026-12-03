@@ -25,6 +25,8 @@ import client.Character;
 import client.Client;
 import client.Skill;
 import client.SkillFactory;
+import client.inventory.Item;
+import client.inventory.InventoryType;
 import config.YamlConfig;
 import constants.skills.*;
 import net.AbstractPacketHandler;
@@ -38,6 +40,69 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import android.graphics.Point;
 
 public final class SpecialMoveHandler extends AbstractPacketHandler {
+
+    /**
+     * Returns the allowed weapon item categories (itemId/10000 % 100) for a
+     * booster skill, or null when the skill is not weapon-restricted. Booster
+     * skills have no `weapon` requirement in the WZ data, so the mapping lives
+     * here and mirrors the client's SkillData::is_booster_skill table. Both 1H
+     * and 2H variants are accepted where they exist.
+     */
+    private static int[] boosterWeaponCategories(int skillid) {
+        switch (skillid) {
+            case Fighter.SWORD_BOOSTER:   // 1101004
+            case Page.SWORD_BOOSTER:      // 1201004
+                return new int[] { 30, 40 };   // sword 1H / 2H
+            case Fighter.AXE_BOOSTER:     // 1101005
+                return new int[] { 31, 41 };   // axe 1H / 2H
+            case Page.BW_BOOSTER:         // 1201005
+                return new int[] { 32, 42 };   // blunt/mace 1H / 2H
+            case Spearman.SPEAR_BOOSTER:  // 1301004
+                return new int[] { 43 };       // spear
+            case Spearman.POLEARM_BOOSTER:// 1301005
+                return new int[] { 44 };       // polearm
+            case FPMage.SPELL_BOOSTER:    // 2111005
+            case ILMage.SPELL_BOOSTER:    // 2211005
+                return new int[] { 37, 38 };   // wand / staff
+            case Hunter.BOW_BOOSTER:      // 3101002
+                return new int[] { 45 };       // bow
+            case Crossbowman.CROSSBOW_BOOSTER: // 3201002
+                return new int[] { 46 };       // crossbow
+            case Assassin.CLAW_BOOSTER:   // 4101003
+                return new int[] { 47 };       // claw
+            case Bandit.DAGGER_BOOSTER:   // 4201002
+                return new int[] { 33 };       // dagger
+            case Brawler.KNUCKLER_BOOSTER:// 5101006
+                return new int[] { 48 };       // knuckle
+            case Gunslinger.GUN_BOOSTER:  // 5201003
+                return new int[] { 49 };       // gun
+            default:
+                return null;
+        }
+    }
+
+    /**
+     * Server-side guard: reject a booster skill unless the equipped weapon is of
+     * the required type. Prevents a modified client from bypassing the client
+     * check.
+     */
+    private static boolean hasRequiredWeapon(Character chr, int skillid) {
+        int[] cats = boosterWeaponCategories(skillid);
+        if (cats == null) {
+            return true;
+        }
+        Item weapon = chr.getInventory(InventoryType.EQUIPPED).getItem((short) -11);
+        if (weapon == null) {
+            return false;
+        }
+        int cat = (weapon.getItemId() / 10000) % 100;
+        for (int allowed : cats) {
+            if (cat == allowed) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     @Override
     public final void handlePacket(InPacket p, Client c) {
@@ -69,6 +134,11 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
             c.sendPacket(PacketCreator.serverNotice(5, "As you used the secret skill, your energy bar has been reset."));
         }
         if (skillLevel == 0 || skillLevel != __skillLevel) {
+            return;
+        }
+
+        if (!hasRequiredWeapon(chr, skillid)) {
+            c.sendPacket(PacketCreator.enableActions());
             return;
         }
 

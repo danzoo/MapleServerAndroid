@@ -230,6 +230,10 @@ public class Character extends AbstractCharacterObject {
     private ScheduledFuture<?> hpDecreaseTask;
     private ScheduledFuture<?> beholderHealingSchedule, beholderBuffSchedule, berserkSchedule;
     private ScheduledFuture<?> skillCooldownTask = null;
+    // Exact per-skill expiry timers. The 1500ms skillCooldownTask sweep is now only a safety
+    // net: its period and the 777ms UPDATE_INTERVAL quantization of Server.getCurrentTime()
+    // used to stack, so a "7 second" cooldown really re-armed 7.0-9.3 seconds later.
+    private final Map<Integer, ScheduledFuture<?>> cooldownRemovals = new LinkedHashMap<>();
     private ScheduledFuture<?> buffExpireTask = null;
     private ScheduledFuture<?> itemExpireTask = null;
     private ScheduledFuture<?> diseaseExpireTask = null;
@@ -543,6 +547,9 @@ public class Character extends AbstractCharacterObject {
         return owlSearch;
     }
 
+    // Above this a cooldown is left to the sweep; guards the ms->ns widening inside the executor.
+    private static final long MAX_SCHEDULED_COOLDOWN_MS = TimeUnit.DAYS.toMillis(30);
+
     public void addCooldown(int skillId, long startTime, long length) {
         effLock.lock();
         chrLock.lock();
@@ -551,6 +558,63 @@ public class Character extends AbstractCharacterObject {
         } finally {
             chrLock.unlock();
             effLock.unlock();
+        }
+
+        scheduleCooldownExpiry(skillId, startTime, length);
+    }
+
+    /**
+     * Arms the exact expiry for one cooldown. Every caller stores `length` as the remaining
+     * milliseconds measured from `startTime` (the handlers pass SECONDS.toMillis of the skill's
+     * cooltime, giveCoolDowns passes what is left of an offline cooldown), so the wait is simply
+     * `length` on the real timer and never touches the quantized server clock. 5221999 carries
+     * battleshipHp in `length` instead of a duration and keeps relying on the sweep, as before.
+     */
+    private void scheduleCooldownExpiry(int skillId, long startTime, long length) {
+        if (skillId == 5221999 || length <= 0 || length > MAX_SCHEDULED_COOLDOWN_MS) {
+            return;
+        }
+
+        ScheduledFuture<?> task = TimerManager.getInstance()
+                .schedule(() -> expireCooldown(skillId, startTime, length), length);
+
+        effLock.lock();
+        chrLock.lock();
+        try {
+            ScheduledFuture<?> previous = cooldownRemovals.put(skillId, task);
+            if (previous != null) {
+                previous.cancel(false);
+            }
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
+    }
+
+    private void expireCooldown(int skillId, long startTime, long length) {
+        effLock.lock();
+        chrLock.lock();
+        try {
+            CooldownValueHolder holder = coolDowns.get(skillId);
+            // A login restore or a newer cast replaced the entry; that one owns its own timer.
+            if (holder == null || holder.startTime != startTime || holder.length != length) {
+                return;
+            }
+            coolDowns.remove(skillId);
+            cooldownRemovals.remove(skillId);
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
+
+        sendPacket(PacketCreator.skillCooldown(skillId, 0));
+    }
+
+    // Callers hold effLock and chrLock.
+    private void cancelCooldownRemoval(int skillId) {
+        ScheduledFuture<?> task = cooldownRemovals.remove(skillId);
+        if (task != null) {
+            task.cancel(false);
         }
     }
 
@@ -2973,6 +3037,17 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void cancelSkillCooldownTask() {
+        effLock.lock();
+        chrLock.lock();
+        try {
+            for (int skillId : new ArrayList<>(cooldownRemovals.keySet())) {
+                cancelCooldownRemoval(skillId);
+            }
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
+
         if (skillCooldownTask != null) {
             skillCooldownTask.cancel(false);
             skillCooldownTask = null;
@@ -8569,6 +8644,7 @@ public class Character extends AbstractCharacterObject {
             for (CooldownValueHolder mcvh : list) {
                 if (mcvh.skillId != id) {
                     coolDowns.remove(mcvh.skillId);
+                    cancelCooldownRemoval(mcvh.skillId);
                     if (packet) {
                         sendPacket(PacketCreator.skillCooldown(mcvh.skillId, 0));
                     }
@@ -8590,6 +8666,7 @@ public class Character extends AbstractCharacterObject {
         chrLock.lock();
         try {
             this.coolDowns.remove(skillId);
+            cancelCooldownRemoval(skillId);
         } finally {
             chrLock.unlock();
             effLock.unlock();
