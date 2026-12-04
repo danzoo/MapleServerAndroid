@@ -2738,9 +2738,18 @@ public class MapleMap {
         StatEffect summonStat = chr.getStatForBuff(BuffStat.SUMMON);
         if (summonStat != null) {
             Summon summon = chr.getSummonByKey(summonStat.getSourceId());
-            summon.setPosition(chr.getPosition());
-            chr.getMap().spawnSummon(summon);
-            updateMapObjectVisibility(chr, summon);
+            if (summon != null) {
+                summon.setPosition(chr.getPosition());
+                chr.getMap().spawnSummon(summon);
+                updateMapObjectVisibility(chr, summon);
+            } else {
+                // Orphan SUMMON buff with no entity (e.g. a restored buff whose summon could
+                // not be rebuilt). Drop it instead of NPE-ing the whole map change; the cancel
+                // path already tolerates the missing summon.
+                log.warn("Character {} had SUMMON buff {} without a summon entity on map change; clearing orphan buff",
+                        chr.getId(), summonStat.getSourceId());
+                chr.cancelEffectFromBuffStat(BuffStat.SUMMON);
+            }
         }
         if (mapEffect != null) {
             mapEffect.sendStartData(chr.getClient());

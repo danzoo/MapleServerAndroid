@@ -1656,7 +1656,27 @@ public class StatEffect {
     }
 
     public boolean canRestoreBuffSummon(Character chr) {
-        return getSummonMovementType() == null || getRestorableSummonSkillLevel(chr) > 0;
+        if (getSummonMovementType() == null) {
+            // Plain over-time buffs restore fine. But an effect that still carries a
+            // SUMMON/PUPPET stat has no rebuildable entity here (restoreBuffSummon only
+            // rebuilds non-stationary summons), so restoring it would leave an orphan buff
+            // that crashes MapleMap.addPlayer on the next map change.
+            return !grantsSummonStat();
+        }
+        return getRestorableSummonSkillLevel(chr) > 0;
+    }
+
+    private boolean grantsSummonStat() {
+        if (statups == null) {
+            return false;
+        }
+        for (Pair<BuffStat, Integer> statup : statups) {
+            BuffStat bs = statup.getLeft();
+            if (bs == BuffStat.SUMMON || bs == BuffStat.PUPPET) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void restoreBuffSummon(Character chr) {
