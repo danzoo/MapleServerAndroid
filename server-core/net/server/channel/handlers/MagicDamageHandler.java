@@ -73,7 +73,7 @@ public final class MagicDamageHandler extends AbstractDealDamageHandler {
                 return;
             } else {
                 c.sendPacket(PacketCreator.skillCooldown(attack.skill, effect_.getCooldown()));
-                chr.addCooldown(attack.skill, currentServerTime(), SECONDS.toMillis(effect_.getCooldown()));
+                chr.addCooldown(attack.skill, System.currentTimeMillis(), SECONDS.toMillis(effect_.getCooldown()));
             }
         }
         applyAttack(attack, chr, effect.getAttackCount());

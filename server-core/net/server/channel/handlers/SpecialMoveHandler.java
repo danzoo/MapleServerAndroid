@@ -153,7 +153,7 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
                 }
 
                 c.sendPacket(PacketCreator.skillCooldown(skillid, cooldownTime));
-                chr.addCooldown(skillid, currentServerTime(), SECONDS.toMillis(cooldownTime));
+                chr.addCooldown(skillid, System.currentTimeMillis(), SECONDS.toMillis(cooldownTime));
             }
         }
         if (skillid == Hero.MONSTER_MAGNET || skillid == Paladin.MONSTER_MAGNET || skillid == DarkKnight.MONSTER_MAGNET) { // Monster Magnet

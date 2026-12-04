@@ -8,7 +8,7 @@ function start(ms) {
     } else if (ms.getMapId() == 108010401) { // Thief
         spawnMob(188, 20, 9001003, ms.getPlayer().getMap());
     } else if (ms.getMapId() == 108010501) { // Pirate
-        spawnMob(188, 20, 9001008, ms.getPlayer().getMap());
+        spawnMob(188, 20, 9001004, ms.getPlayer().getMap());
     }
 }
 

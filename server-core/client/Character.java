@@ -229,14 +229,13 @@ public class Character extends AbstractCharacterObject {
     private ScheduledFuture<?> dragonBloodSchedule;
     private ScheduledFuture<?> hpDecreaseTask;
     private ScheduledFuture<?> beholderHealingSchedule, beholderBuffSchedule, berserkSchedule;
-    private ScheduledFuture<?> skillCooldownTask = null;
-    // Exact per-skill expiry timers. The 1500ms skillCooldownTask sweep is now only a safety
-    // net: its period and the 777ms UPDATE_INTERVAL quantization of Server.getCurrentTime()
-    // used to stack, so a "7 second" cooldown really re-armed 7.0-9.3 seconds later.
-    private final Map<Integer, ScheduledFuture<?>> cooldownRemovals = new LinkedHashMap<>();
-    private ScheduledFuture<?> buffExpireTask = null;
+    // Unified expiry driver. One 1500ms sweep now replaces the former separate buff / disease /
+    // cooldown sweeps, and all three share the real wall clock (System.currentTimeMillis) instead
+    // of Server.getCurrentTime()'s 777ms-quantized value. A "7 second" cooldown therefore re-arms
+    // within a single sweep period (<=1.5s) rather than stacking quantization on top of it (the old
+    // 7.0-9.3s drift); the per-skill exact timers that papered over that drift are gone.
+    private ScheduledFuture<?> expiryTask = null;
     private ScheduledFuture<?> itemExpireTask = null;
-    private ScheduledFuture<?> diseaseExpireTask = null;
     private ScheduledFuture<?> questExpireTask = null;
     private ScheduledFuture<?> recoveryTask = null;
     private ScheduledFuture<?> extraRecoveryTask = null;
@@ -547,9 +546,12 @@ public class Character extends AbstractCharacterObject {
         return owlSearch;
     }
 
-    // Above this a cooldown is left to the sweep; guards the ms->ns widening inside the executor.
-    private static final long MAX_SCHEDULED_COOLDOWN_MS = TimeUnit.DAYS.toMillis(30);
-
+    /**
+     * Arms a cooldown. `startTime` must be a real wall-clock instant (System.currentTimeMillis) so
+     * it shares the basis of the unified expiry sweep; `length` is the remaining milliseconds. The
+     * 5221999 battleship marker is the exception: it stores battleshipHp in `length` with startTime
+     * 0 and is exempt from expiry, exactly as before.
+     */
     public void addCooldown(int skillId, long startTime, long length) {
         effLock.lock();
         chrLock.lock();
@@ -558,63 +560,6 @@ public class Character extends AbstractCharacterObject {
         } finally {
             chrLock.unlock();
             effLock.unlock();
-        }
-
-        scheduleCooldownExpiry(skillId, startTime, length);
-    }
-
-    /**
-     * Arms the exact expiry for one cooldown. Every caller stores `length` as the remaining
-     * milliseconds measured from `startTime` (the handlers pass SECONDS.toMillis of the skill's
-     * cooltime, giveCoolDowns passes what is left of an offline cooldown), so the wait is simply
-     * `length` on the real timer and never touches the quantized server clock. 5221999 carries
-     * battleshipHp in `length` instead of a duration and keeps relying on the sweep, as before.
-     */
-    private void scheduleCooldownExpiry(int skillId, long startTime, long length) {
-        if (skillId == 5221999 || length <= 0 || length > MAX_SCHEDULED_COOLDOWN_MS) {
-            return;
-        }
-
-        ScheduledFuture<?> task = TimerManager.getInstance()
-                .schedule(() -> expireCooldown(skillId, startTime, length), length);
-
-        effLock.lock();
-        chrLock.lock();
-        try {
-            ScheduledFuture<?> previous = cooldownRemovals.put(skillId, task);
-            if (previous != null) {
-                previous.cancel(false);
-            }
-        } finally {
-            chrLock.unlock();
-            effLock.unlock();
-        }
-    }
-
-    private void expireCooldown(int skillId, long startTime, long length) {
-        effLock.lock();
-        chrLock.lock();
-        try {
-            CooldownValueHolder holder = coolDowns.get(skillId);
-            // A login restore or a newer cast replaced the entry; that one owns its own timer.
-            if (holder == null || holder.startTime != startTime || holder.length != length) {
-                return;
-            }
-            coolDowns.remove(skillId);
-            cooldownRemovals.remove(skillId);
-        } finally {
-            chrLock.unlock();
-            effLock.unlock();
-        }
-
-        sendPacket(PacketCreator.skillCooldown(skillId, 0));
-    }
-
-    // Callers hold effLock and chrLock.
-    private void cancelCooldownRemoval(int skillId) {
-        ScheduledFuture<?> task = cooldownRemovals.remove(skillId);
-        if (task != null) {
-            task.cancel(false);
         }
     }
 
@@ -2161,7 +2106,7 @@ public class Character extends AbstractCharacterObject {
             Skill battleship = SkillFactory.getSkill(Corsair.BATTLE_SHIP);
             int cooldown = battleship.getEffect(getSkillLevel(battleship)).getCooldown();
             sendPacket(PacketCreator.skillCooldown(Corsair.BATTLE_SHIP, cooldown));
-            addCooldown(Corsair.BATTLE_SHIP, Server.getInstance().getCurrentTime(), SECONDS.toMillis(cooldown));
+            addCooldown(Corsair.BATTLE_SHIP, System.currentTimeMillis(), SECONDS.toMillis(cooldown));
             removeCooldown(5221999);
             cancelEffectFromBuffStat(BuffStat.MONSTER_RIDING);
         } else {
@@ -2736,7 +2681,7 @@ public class Character extends AbstractCharacterObject {
     public Map<Disease, Pair<Long, MobSkill>> getAllDiseases() {
         chrLock.lock();
         try {
-            long curtime = Server.getInstance().getCurrentTime();
+            long curtime = System.currentTimeMillis();
             Map<Disease, Pair<Long, MobSkill>> ret = new LinkedHashMap<>();
 
             for (Entry<Disease, Long> de : diseaseExpires.entrySet()) {
@@ -2755,7 +2700,7 @@ public class Character extends AbstractCharacterObject {
     public void silentApplyDiseases(Map<Disease, Pair<Long, MobSkill>> diseaseMap) {
         chrLock.lock();
         try {
-            long curTime = Server.getInstance().getCurrentTime();
+            long curTime = System.currentTimeMillis();
 
             for (Entry<Disease, Pair<Long, MobSkill>> di : diseaseMap.entrySet()) {
                 long expTime = curTime + di.getValue().getLeft();
@@ -2824,7 +2769,7 @@ public class Character extends AbstractCharacterObject {
 
             chrLock.lock();
             try {
-                long curTime = Server.getInstance().getCurrentTime();
+                long curTime = System.currentTimeMillis();
                 diseaseExpires.put(disease, curTime + skill.getDuration());
                 diseases.put(disease, new Pair<>(new DiseaseValueHolder(curTime, skill.getDuration()), skill));
             } finally {
@@ -2962,124 +2907,120 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
+    // The three expiry sweeps (disease / buff / cooldown) now run from a single 1500ms task on the
+    // real wall clock. The public arm/cancel entry points are preserved because login, map
+    // transition, channel change and cash-shop/MTS entry all call them by name; they are idempotent
+    // wrappers over the shared driver, and every call site arms or cancels all three together.
+
     public void cancelDiseaseExpireTask() {
-        if (diseaseExpireTask != null) {
-            diseaseExpireTask.cancel(false);
-            diseaseExpireTask = null;
-        }
+        cancelExpiryTask();
     }
 
     public void diseaseExpireTask() {
-        if (diseaseExpireTask == null) {
-            diseaseExpireTask = TimerManager.getInstance().register(new Runnable() {
-                @Override
-                public void run() {
-                    Set<Disease> toExpire = new LinkedHashSet<>();
-
-                    chrLock.lock();
-                    try {
-                        long curTime = Server.getInstance().getCurrentTime();
-
-                        for (Entry<Disease, Long> de : diseaseExpires.entrySet()) {
-                            if (de.getValue() < curTime) {
-                                toExpire.add(de.getKey());
-                            }
-                        }
-                    } finally {
-                        chrLock.unlock();
-                    }
-
-                    for (Disease d : toExpire) {
-                        dispelDebuff(d);
-                    }
-                }
-            }, 1500);
-        }
+        armExpiryTask();
     }
 
     public void cancelBuffExpireTask() {
-        if (buffExpireTask != null) {
-            buffExpireTask.cancel(false);
-            buffExpireTask = null;
-        }
+        cancelExpiryTask();
     }
 
     public void buffExpireTask() {
-        if (buffExpireTask == null) {
-            buffExpireTask = TimerManager.getInstance().register(new Runnable() {
+        armExpiryTask();
+    }
+
+    public void cancelSkillCooldownTask() {
+        cancelExpiryTask();
+    }
+
+    public void skillCooldownTask() {
+        armExpiryTask();
+    }
+
+    private void armExpiryTask() {
+        if (expiryTask == null) {
+            expiryTask = TimerManager.getInstance().register(new Runnable() {
                 @Override
                 public void run() {
-                    Set<Entry<Integer, Long>> es;
-                    List<BuffStatValueHolder> toCancel = new ArrayList<>();
-
-                    effLock.lock();
-                    chrLock.lock();
-                    try {
-                        es = new LinkedHashSet<>(buffExpires.entrySet());
-
-                        long curTime = Server.getInstance().getCurrentTime();
-                        for (Entry<Integer, Long> bel : es) {
-                            if (curTime >= bel.getValue()) {
-                                toCancel.add(buffEffects.get(bel.getKey()).entrySet().iterator().next().getValue());    //rofl
-                            }
-                        }
-                    } finally {
-                        chrLock.unlock();
-                        effLock.unlock();
-                    }
-
-                    for (BuffStatValueHolder mbsvh : toCancel) {
-                        cancelEffect(mbsvh.effect, false, mbsvh.startTime);
-                    }
+                    runExpirySweep(System.currentTimeMillis());
                 }
             }, 1500);
         }
     }
 
-    public void cancelSkillCooldownTask() {
+    private void cancelExpiryTask() {
+        if (expiryTask != null) {
+            expiryTask.cancel(false);
+            expiryTask = null;
+        }
+    }
+
+    private void runExpirySweep(long curTime) {
+        sweepExpiredDiseases(curTime);
+        sweepExpiredBuffs(curTime);
+        sweepExpiredCooldowns(curTime);
+    }
+
+    private void sweepExpiredDiseases(long curTime) {
+        Set<Disease> toExpire = new LinkedHashSet<>();
+
+        chrLock.lock();
+        try {
+            for (Entry<Disease, Long> de : diseaseExpires.entrySet()) {
+                if (de.getValue() < curTime) {
+                    toExpire.add(de.getKey());
+                }
+            }
+        } finally {
+            chrLock.unlock();
+        }
+
+        for (Disease d : toExpire) {
+            dispelDebuff(d);
+        }
+    }
+
+    private void sweepExpiredBuffs(long curTime) {
+        Set<Entry<Integer, Long>> es;
+        List<BuffStatValueHolder> toCancel = new ArrayList<>();
+
         effLock.lock();
         chrLock.lock();
         try {
-            for (int skillId : new ArrayList<>(cooldownRemovals.keySet())) {
-                cancelCooldownRemoval(skillId);
+            es = new LinkedHashSet<>(buffExpires.entrySet());
+
+            for (Entry<Integer, Long> bel : es) {
+                if (curTime >= bel.getValue()) {
+                    toCancel.add(buffEffects.get(bel.getKey()).entrySet().iterator().next().getValue());    //rofl
+                }
             }
         } finally {
             chrLock.unlock();
             effLock.unlock();
         }
 
-        if (skillCooldownTask != null) {
-            skillCooldownTask.cancel(false);
-            skillCooldownTask = null;
+        for (BuffStatValueHolder mbsvh : toCancel) {
+            cancelEffect(mbsvh.effect, false, mbsvh.startTime);
         }
     }
 
-    public void skillCooldownTask() {
-        if (skillCooldownTask == null) {
-            skillCooldownTask = TimerManager.getInstance().register(new Runnable() {
-                @Override
-                public void run() {
-                    Set<Entry<Integer, CooldownValueHolder>> es;
+    private void sweepExpiredCooldowns(long curTime) {
+        Set<Entry<Integer, CooldownValueHolder>> es;
 
-                    effLock.lock();
-                    chrLock.lock();
-                    try {
-                        es = new LinkedHashSet<>(coolDowns.entrySet());
-                    } finally {
-                        chrLock.unlock();
-                        effLock.unlock();
-                    }
+        effLock.lock();
+        chrLock.lock();
+        try {
+            es = new LinkedHashSet<>(coolDowns.entrySet());
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
 
-                    long curTime = Server.getInstance().getCurrentTime();
-                    for (Entry<Integer, CooldownValueHolder> bel : es) {
-                        CooldownValueHolder mcdvh = bel.getValue();
-                        if (curTime >= mcdvh.startTime + mcdvh.length) {
-                            removeCooldown(mcdvh.skillId);
-                            sendPacket(PacketCreator.skillCooldown(mcdvh.skillId, 0));
-                        }
-                    }
-                }
-            }, 1500);
+        for (Entry<Integer, CooldownValueHolder> bel : es) {
+            CooldownValueHolder mcdvh = bel.getValue();
+            if (curTime >= mcdvh.startTime + mcdvh.length) {
+                removeCooldown(mcdvh.skillId);
+                sendPacket(PacketCreator.skillCooldown(mcdvh.skillId, 0));
+            }
         }
     }
 
@@ -3593,7 +3534,7 @@ public class Character extends AbstractCharacterObject {
         effLock.lock();
         chrLock.lock();
         try {
-            long curtime = Server.getInstance().getCurrentTime();
+            long curtime = System.currentTimeMillis();
 
             List<PlayerBuffValueHolder> ret = new ArrayList<>();
             for (Entry<Integer, Map<BuffStat, BuffStatValueHolder>> source : buffEffects.entrySet()) {
@@ -3638,7 +3579,7 @@ public class Character extends AbstractCharacterObject {
 
     public List<PersistentBuff> snapshotPersistentBuffs(List<PlayerBuffValueHolder> storedBuffs) {
         List<PersistentBuff> ret = new ArrayList<>();
-        long now = Server.getInstance().getCurrentTime();
+        long now = System.currentTimeMillis();
         int ordinal = 0;
         for (PlayerBuffValueHolder stored : storedBuffs) {
             StatEffect effect = stored.effect;
@@ -3735,7 +3676,7 @@ public class Character extends AbstractCharacterObject {
                 return false;
             }
             if (loginTransferBuffs != null) {
-                long now = Server.getInstance().getCurrentTime();
+                long now = System.currentTimeMillis();
                 List<Pair<Long, PlayerBuffValueHolder>> timed = new ArrayList<>();
                 for (PlayerBuffValueHolder buff : loginTransferBuffs) {
                     timed.add(new Pair<>(now - buff.usedTime, buff));
@@ -3775,7 +3716,7 @@ public class Character extends AbstractCharacterObject {
             return;
         }
 
-        long now = Server.getInstance().getCurrentTime();
+        long now = System.currentTimeMillis();
         for (PersistentBuff saved : pending) {
             try {
                 if (!saved.resumeAt(now)) {
@@ -6373,7 +6314,7 @@ public class Character extends AbstractCharacterObject {
             this.battleshipHp = (int) length;
             addCooldown(skillid, 0, length);
         } else {
-            long timeNow = Server.getInstance().getCurrentTime();
+            long timeNow = System.currentTimeMillis();
             int time = (int) ((length + starttime) - timeNow);
             addCooldown(skillid, timeNow, time);
         }
@@ -6441,7 +6382,7 @@ public class Character extends AbstractCharacterObject {
             return;
         }
         long expiration = getBuffExpiration(comboEffect.getBuffSourceId());
-        if (expiration <= Server.getInstance().getCurrentTime()) {
+        if (expiration <= System.currentTimeMillis()) {
             return;
         }
         List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.COMBO, orbCount));
@@ -7094,7 +7035,7 @@ public class Character extends AbstractCharacterObject {
 
     private void commitBuffCoupon(int couponid) {
         if (!isLoggedin() || getCashShop().isOpened()
-                || getBuffExpiration(-couponid) > Server.getInstance().getCurrentTime()) {
+                || getBuffExpiration(-couponid) > System.currentTimeMillis()) {
             return;
         }
 
@@ -7940,7 +7881,7 @@ public class Character extends AbstractCharacterObject {
 
                 // Cooldowns (load)
                 try (Cursor ps = con.rawQuery("SELECT SkillID,StartTime,length FROM cooldowns WHERE charid = ?", new String[]{String.valueOf(ret.getId())})) {
-                    long curTime = Server.getInstance().getCurrentTime();
+                    long curTime = System.currentTimeMillis();
                     while (ps.moveToNext()) {
                         int SkillIDIdx = ps.getColumnIndex("SkillID");
                         int lengthIdx = ps.getColumnIndex("length");
@@ -8644,7 +8585,6 @@ public class Character extends AbstractCharacterObject {
             for (CooldownValueHolder mcvh : list) {
                 if (mcvh.skillId != id) {
                     coolDowns.remove(mcvh.skillId);
-                    cancelCooldownRemoval(mcvh.skillId);
                     if (packet) {
                         sendPacket(PacketCreator.skillCooldown(mcvh.skillId, 0));
                     }
@@ -8666,7 +8606,6 @@ public class Character extends AbstractCharacterObject {
         chrLock.lock();
         try {
             this.coolDowns.remove(skillId);
-            cancelCooldownRemoval(skillId);
         } finally {
             chrLock.unlock();
             effLock.unlock();
@@ -10370,7 +10309,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void silentGiveBuffs(List<Pair<Long, PlayerBuffValueHolder>> buffs) {
-        long now = Server.getInstance().getCurrentTime();
+        long now = System.currentTimeMillis();
         for (Pair<Long, PlayerBuffValueHolder> mbsv : buffs) {
             PlayerBuffValueHolder mbsvh = mbsv.getRight();
             if (mbsvh.effect != null && mbsvh.remainingTime > 0 && mbsvh.statValues != null

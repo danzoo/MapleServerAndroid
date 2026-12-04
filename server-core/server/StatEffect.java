@@ -37,7 +37,6 @@ import constants.id.MapId;
 import constants.inventory.ItemConstants;
 import constants.skills.*;
 import net.packet.Packet;
-import net.server.Server;
 import net.server.world.Party;
 import net.server.world.PartyCharacter;
 import provider.Data;
@@ -1088,9 +1087,9 @@ public class StatEffect {
         final List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.ARAN_COMBO, combo));
         applyto.sendPacket(PacketCreator.giveBuff(sourceid, 99999, stat));
 
-        final long starttime = Server.getInstance().getCurrentTime();
+        final long starttime = System.currentTimeMillis();
 //	final CancelEffectAction cancelAction = new CancelEffectAction(applyto, this, starttime);
-//	final ScheduledFuture<?> schedule = TimerManager.getInstance().schedule(cancelAction, ((starttime + 99999) - Server.getInstance().getCurrentTime()));
+//	final ScheduledFuture<?> schedule = TimerManager.getInstance().schedule(cancelAction, ((starttime + 99999) - System.currentTimeMillis()));
         applyto.registerEffect(this, starttime, Long.MAX_VALUE, false);
     }
 
@@ -1098,7 +1097,7 @@ public class StatEffect {
         final List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.HOMING_BEACON, objectid));
         applyto.sendPacket(PacketCreator.giveBuff(1, sourceid, stat));
 
-        final long starttime = Server.getInstance().getCurrentTime();
+        final long starttime = System.currentTimeMillis();
         applyto.registerEffect(this, starttime, Long.MAX_VALUE, false);
     }
 
@@ -1110,12 +1109,12 @@ public class StatEffect {
 
     public void updateBuffEffectUntil(Character target, List<Pair<BuffStat, Integer>> activeStats, long expiretime) {
         // No original start known: treat the buff as freshly cast so the client cover starts empty.
-        updateBuffEffectUntil(target, activeStats, Server.getInstance().getCurrentTime(), expiretime);
+        updateBuffEffectUntil(target, activeStats, System.currentTimeMillis(), expiretime);
     }
 
     public void updateBuffEffectUntil(Character target, List<Pair<BuffStat, Integer>> activeStats,
                                       long starttime, long expiretime) {
-        long now = Server.getInstance().getCurrentTime();
+        long now = System.currentTimeMillis();
         if (!activeStats.isEmpty() && expiretime > now) {
             if (isMonsterRiding() && activeStats.stream().anyMatch(stat -> stat.getLeft() == BuffStat.MONSTER_RIDING)
                     && target.getBuffSource(BuffStat.MONSTER_RIDING) == sourceid) {
@@ -1252,7 +1251,7 @@ public class StatEffect {
                 applyto.sendPacket(buff);
             }
 
-            long starttime = Server.getInstance().getCurrentTime();
+            long starttime = System.currentTimeMillis();
             //CancelEffectAction cancelAction = new CancelEffectAction(applyto, this, starttime);
             //ScheduledFuture<?> schedule = TimerManager.getInstance().schedule(cancelAction, localDuration);
             applyto.registerEffect(this, starttime, starttime + localDuration, false);

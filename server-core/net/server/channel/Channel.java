@@ -448,14 +448,7 @@ public final class Channel {
     private static final Set<String> DISABLED_EVENTS = new HashSet<>(Arrays.asList(
             // ride & instance transports
             "AirPlane", "Boats", "Cabin", "Elevator", "Genie", "RockSpirit", "RockSpiritVIP",
-            "Subway", "Trains", "q3239",
-            // area bosses, each schedules its spawn map right after boot
-            "AreaBossBamboo", "AreaBossCentipede", "AreaBossDeo", "AreaBossDoor1", "AreaBossDoor2",
-            "AreaBossDoor3", "AreaBossDoor4", "AreaBossDoor5", "AreaBossDoor6", "AreaBossDyle",
-            "AreaBossEliza1", "AreaBossFaust1", "AreaBossFaust2", "AreaBossKimera",
-            "AreaBossKingClang", "AreaBossKingSageCat", "AreaBossLeviathan", "AreaBossMano",
-            "AreaBossNineTailedFox", "AreaBossSeruf", "AreaBossSnackBar", "AreaBossStumpy",
-            "AreaBossTaeRoon", "AreaBossTimer1", "AreaBossTimer2", "AreaBossTimer3", "AreaBossZeno"));
+            "Subway", "Trains", "q3239"));
 
     private static String[] getEvents() {
         List<String> events = new ArrayList<>();
