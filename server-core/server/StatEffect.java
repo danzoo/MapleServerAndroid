@@ -1626,7 +1626,6 @@ public class StatEffect {
                 return SummonMovementType.STATIONARY;
             case Ranger.SILVER_HAWK:
             case Sniper.GOLDEN_EAGLE:
-            case Priest.SUMMON_DRAGON:
             case Marksman.FROST_PREY:
             case Bowmaster.PHOENIX:
             case Outlaw.GAVIOTA:
@@ -1635,6 +1634,7 @@ public class StatEffect {
             case FPArchMage.ELQUINES:
             case ILArchMage.IFRIT:
             case Bishop.BAHAMUT:
+            case Priest.SUMMON_DRAGON:
                 return SummonMovementType.FOLLOW;
         }
         return null;
