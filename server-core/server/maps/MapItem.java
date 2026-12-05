@@ -199,10 +199,11 @@ public class MapItem extends AbstractMapObject {
     // The arc is the client's own: DROP_TOSS_RISE / DROP_FLIGHT_SECONDS / DROP_MAX_FALL_SPEED in
     // MapleClientAndroid's Constants.h, walked by Gameplay/MapleMap/Drop.cpp. The client waits out its
     // own DROP_DELAY and the packet's trip on top of the delay passed here, so it lands no earlier
-    // than this and an honest pickup is never the one refused.
+    // than this and an honest pickup is never the one refused. Keep these numbers in step with the
+    // client; the pickup hop has a separate duration there and is not part of this landing time.
     public void setLandedTime(short delay, Point from, Point to) {
-        final double tossRise = 56.0;
-        final double flightSeconds = 0.608;
+        final double tossRise = 96.0;  // Constants.h DROP_TOSS_RISE
+        final double flightSeconds = 0.9;  // Constants.h DROP_FLIGHT_SECONDS
         final double maxFallSpeed = 375.0;
         final double accel = 2.0 * tossRise / Math.pow(flightSeconds / 2.0, 2);
         final double capSeconds = maxFallSpeed / accel;
