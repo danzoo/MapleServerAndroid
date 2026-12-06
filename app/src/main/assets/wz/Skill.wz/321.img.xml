@@ -1733,7 +1733,7 @@
         <int name="repeat" value="1"/>
       </imgdir>
       <imgdir name="req">
-        <int name="3211002" value="5"/>
+        <int name="3111002" value="5"/>
       </imgdir>
       <imgdir name="summon">
         <imgdir name="attack1">

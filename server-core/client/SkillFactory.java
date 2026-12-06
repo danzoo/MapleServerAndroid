@@ -266,7 +266,8 @@ public class SkillFactory {
                 case NightLord.NINJA_AMBUSH:
                 case NightLord.SHADOW_STARS:
                 case Bandit.DAGGER_BOOSTER:
-                case Bandit.HASTE:
+                // Bandit.HASTE now resolves to Assassin.HASTE (4101004) after the canonical-skill
+                // merge; a second case label with the same value would not compile.
                 case ChiefBandit.MESO_GUARD:
                 case ChiefBandit.PICKPOCKET:
                 case Shadower.HEROS_WILL:
