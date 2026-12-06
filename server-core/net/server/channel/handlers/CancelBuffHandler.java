@@ -46,8 +46,12 @@ public final class CancelBuffHandler extends AbstractPacketHandler implements Pa
 
             default:
                 // The icon id is negative for item buffs (potions, monster cards, ...) and
-                // positive for skill buffs. The registry is keyed by the absolute source id.
-                c.getPlayer().cancelEffectFromSourceid(sourceid < 0 ? -sourceid : sourceid);
+                // positive for skill buffs — the exact signed getBuffSourceId() the server sent
+                // in giveBuff. The buff registry is keyed by that same signed value, so taking
+                // the absolute value here made every item-buff cancel miss: the client dropped
+                // its icon locally, but the server kept the buff and wrote it back to
+                // playerbuffs on logout, resurrecting it on the next login.
+                c.getPlayer().cancelEffectFromSourceid(sourceid);
                 break;
         }
     }

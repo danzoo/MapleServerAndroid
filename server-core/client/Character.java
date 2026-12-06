@@ -4323,10 +4323,10 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
-    // Cancels every stat registered under a source id, regardless of whether the client
-    // reported it as a skill id (positive) or an item id (negative). Using the live registry
-    // avoids depending on WZ lookups and keeps item buffs such as potions and monster cards in
-    // sync with the icon the player double-clicked.
+    // Cancels every stat registered under a source id. The registry is keyed by the signed
+    // getBuffSourceId(): positive for skills, negative for items (potions, monster cards, ...).
+    // The client sends back the exact icon id from the giveBuff packet, which is that same
+    // signed value, so callers must pass it through without normalizing the sign.
     public void cancelEffectFromSourceid(int sourceid) {
         Map<BuffStat, BuffStatValueHolder> statups;
 
