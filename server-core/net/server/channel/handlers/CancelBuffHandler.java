@@ -22,7 +22,6 @@
 package net.server.channel.handlers;
 
 import client.Client;
-import client.SkillFactory;
 import constants.skills.*;
 import net.AbstractPacketHandler;
 import net.PacketHandler;
@@ -46,7 +45,9 @@ public final class CancelBuffHandler extends AbstractPacketHandler implements Pa
                 break;
 
             default:
-                c.getPlayer().cancelEffect(SkillFactory.getSkill(sourceid).getEffect(1), false, -1);
+                // The icon id is negative for item buffs (potions, monster cards, ...) and
+                // positive for skill buffs. The registry is keyed by the absolute source id.
+                c.getPlayer().cancelEffectFromSourceid(sourceid < 0 ? -sourceid : sourceid);
                 break;
         }
     }

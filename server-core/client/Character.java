@@ -4323,6 +4323,27 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
+    // Cancels every stat registered under a source id, regardless of whether the client
+    // reported it as a skill id (positive) or an item id (negative). Using the live registry
+    // avoids depending on WZ lookups and keeps item buffs such as potions and monster cards in
+    // sync with the icon the player double-clicked.
+    public void cancelEffectFromSourceid(int sourceid) {
+        Map<BuffStat, BuffStatValueHolder> statups;
+
+        effLock.lock();
+        chrLock.lock();
+        try {
+            statups = buffEffects.get(sourceid);
+        } finally {
+            chrLock.unlock();
+            effLock.unlock();
+        }
+
+        if (statups != null && !statups.isEmpty()) {
+            cancelEffect(statups.values().iterator().next().effect, false, -1);
+        }
+    }
+
     public void cancelBuffStats(BuffStat stat) {
         effLock.lock();
         try {
