@@ -81,19 +81,17 @@ public final class PlayerMapTransitionHandler extends AbstractPacketHandler {
 
         if (!chr.isHidden()) {  // thanks Lame (Conrad) for noticing hidden characters controlling mobs
             MapleMap map = chr.getMap();
-            for (MapObject mo : map.getMonsters()) {    // thanks BHB, IxianMace, Jefe for noticing several issues regarding mob statuses (such as freeze)
+            // The entry broadcast (sendObjectPlacement) already spawned every mob in view range
+            // from the controller-reported server position. Destroying and respawning them all
+            // here made the whole map visibly snap back to those coordinates and re-roll its
+            // wander the moment the field became visible. Only mobs this client has not been
+            // shown yet need spawn data; existing ones keep their on-screen state and statuses.
+            for (MapObject mo : map.getMonsters()) {
                 Monster m = (Monster) mo;
-                if (m.getSpawnEffect() == 0 || m.getHp() < m.getMaxHp()) {     // avoid effect-spawning mobs
-                    // Rebuild this client's view of the mob so statuses are reset. This used to end
-                    // with aggroSwitchController(chr, ...) for every mob, which handed the entire
-                    // map to whichever character entered last.
-                    m.sendDestroyData(c);
-
-                    if (m.getController() == chr) {
-                        m.aggroRemoveController();
-                    }
-
+                if (!chr.isMapObjectVisible(m)
+                        && (m.getSpawnEffect() == 0 || m.getHp() < m.getMaxHp())) {     // avoid effect-spawning mobs
                     m.sendSpawnData(c);
+                    chr.addVisibleMapObject(m);
                 }
             }
 
