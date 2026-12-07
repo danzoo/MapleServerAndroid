@@ -4,8 +4,9 @@ setlocal enabledelayedexpansion
 rem ============================================================
 rem  Android server build script
 rem  Output: app\build\outputs\apk\debug\app-debug.apk
-rem  Core source in server-core\ is shared with the Windows build,
-rem  so a single edit feeds both the APK and the desktop dist.
+rem  Single Gradle build at the repo root: core source in
+rem  server-core\ and assets in assets\ are shared with the
+rem  Windows build, so one edit feeds both the APK and the dist.
 rem ============================================================
 
 set "ROOT=%~dp0"

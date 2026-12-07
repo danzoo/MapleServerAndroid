@@ -13,12 +13,16 @@ android {
     compileSdk 35
 
     // The pure-Java server core lives in ../server-core and is shared verbatim with the Windows
-    // desktop build (MapleServerDesktop). This module only adds the Android shell (com/mapleserver
+    // desktop build (:desktop). This module only adds the Android shell (com/mapleserver
     // Kotlin/Compose) and the platform-specific config/LogBackConfig (logback-android version).
+    // The wz/scripts/sql/config asset tree is the single platform-neutral copy in root assets/.
     sourceSets {
         main {
             java {
                 srcDirs += '../server-core'
+            }
+            assets {
+                srcDirs = ['../assets']
             }
         }
     }

@@ -16,4 +16,8 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MapleServer"
+// One build, two shells around the shared ../server-core sources and ../assets resources:
+//   :app     -> Android APK (gradlew :app:assembleDebug)
+//   :desktop -> Windows/console distribution (gradlew :desktop:installDist)
 include ':app'
+include ':desktop'

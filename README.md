@@ -11,12 +11,28 @@ A one-click Maplestory GMS 083 server on Android based on Cosmic project.
 
 ## Important
 1. Server Startup Time: Please allow approximately 1 minute for the server to start after clicking the Start button.
-2. Server Configuration: The server config file is located in assets/config.yaml and is copied to internal app storage during APK installation. You can modify the server config by clicking on Menu->ServerConfig, similar to Cosmic/HeavenMS.  
+2. Server Configuration: The server config file is located in assets/config.yaml (repo-root assets/, shared by the Android and Windows builds) and is copied to internal app storage during APK installation. You can modify the server config by clicking on Menu->ServerConfig, similar to Cosmic/HeavenMS.  
 3. Database Performance: For optimal performance, MySQL has been replaced with SQLite. While I've made efforts to adapt the SQL queries using ChatGPT, there might be some errors. If you encounter any bugs, please report them so we can address them promptly.
 
 Beware - ***This server emulator is not production ready.***
 It can be useful for testing things locally or for trying out ideas, but launching a new private server based on this and opening it up to the public
 without knowing what you're doing is not recommended.
+
+## Repository layout (single source of truth)
+One Gradle build produces both the Android APK and the Windows desktop server:
+
+| Path | Content |
+|------|---------|
+| `server-core/` | The one copy of the pure-Java server code, compiled into both targets |
+| `assets/` | The one copy of wz / scripts / sql / config.yaml, packaged into the APK and referenced in place by the desktop server |
+| `app/` | Android shell only (Kotlin/Compose UI + logback-android config) |
+| `desktop/` | Windows shell only (entry point, stdin admin console, android.* shims, logback-classic config) |
+
+Build commands (JDK 21, single wrapper at the repo root):
+- Android APK: `gradlew :app:assembleDebug` (or `build-android.bat`)
+- Windows distribution: `gradlew :desktop:installDist` (or `build-windows.bat`, run with `run-windows.bat`)
+
+See `WINDOWS_CONSOLE.md` for the desktop admin console manual.
 
 ### Ways to contribute
 

@@ -1,6 +1,6 @@
 # Windows 服务端管理终端使用手册
 
-Windows 桌面服务端（`MapleServerDesktop`）内置了一个 **stdin 管理终端**：服务启动后，直接在运行窗口里敲命令即可对在线服务做管理操作。
+Windows 桌面服务端（`:desktop` 模块，目录 `desktop/`）内置了一个 **stdin 管理终端**：服务启动后，直接在运行窗口里敲命令即可对在线服务做管理操作。
 
 命令分两层：
 
@@ -10,8 +10,8 @@ Windows 桌面服务端（`MapleServerDesktop`）内置了一个 **stdin 管理�
 | 迁移过来的 GM 命令 | 174 条 | 游戏内聊天框 `@`/`!` 那套 GM 命令的**免玩家版**，主体一律显式写成 地图id / 角色名 / 世界id |
 
 - 实现文件：
-  - 内置层：`MapleServerDesktop/src/main/java/desktop/console/ConsoleManager.java`
-  - GM 层：`MapleServerDesktop/src/main/java/desktop/console/gm/`（`GmCommands` 聚合 → `GmCommandsLv0..Lv6` 按游戏内注册档位分档，`GmRegistry` / `GmCmd` / `GmContext` 是框架）
+  - 内置层：`desktop/src/main/java/desktop/console/ConsoleManager.java`
+  - GM 层：`desktop/src/main/java/desktop/console/gm/`（`GmCommands` 聚合 → `GmCommandsLv0..Lv6` 按游戏内注册档位分档，`GmRegistry` / `GmCmd` / `GmContext` 是框架）
 - 仅存在于 Windows 桌面端；安卓服务端没有控制台，不受影响。
 - 两层都**复用 server-core 的核心 API**，不改动共享源码。
 - 游戏内 `@`/`!` 入口**原样保留**，双入口并存：手机上照样能用 `@command`，控制台这一份只是把「以谁的身份执行」换成了「显式指定主体」。
@@ -26,7 +26,7 @@ Windows 桌面服务端（`MapleServerDesktop`）内置了一个 **stdin 管理�
    build-windows.bat
    ```
 
-   产出：`MapleServerDesktop\build\install\MapleServerDesktop\`。
+   产出：`desktop\build\install\desktop\`。
 
 2. `data\files\config.yaml` 里的 `HOST` / `LANHOST` 已改成本机局域网 IPv4 地址（手机从局域网连入时必须；`LOCALHOST` 保持 `127.0.0.1`），不要附加端口。服务端默认双栈监听（IPv4 + IPv6），不要用 `-Djava.net.preferIPv4Stack=true` 启动。
 
@@ -336,14 +336,14 @@ Gave 100000 exp to Dan (now Lv31)
 cd /f/Code/MapleAndroid/MapleServerAndroid
 export JAVA_HOME="D:/AndroidDependency/.jdks/jdk-21.0.12.1+1"
 "$JAVA_HOME/bin/javac.exe" -nowarn -encoding UTF-8 -d F:/tmp/gmout \
-  -cp "MapleServerDesktop/build/install/MapleServerDesktop/lib/*" \
+  -cp "desktop/build/install/desktop/lib/*" \
   $(cat /f/tmp/srcs_all.txt)
 ```
 
 跑探针要补上分发包启动脚本里那条 `--add-exports`（打包进来的 pre-JPMS `RhinoScriptEngine` 需要它，漏了会在 `reloadportals` 处抛 `IllegalAccessError`）：
 
 ```bash
-"$JAVA_HOME/bin/java.exe" -cp "F:/tmp/gmout;MapleServerDesktop/build/install/MapleServerDesktop/lib/*" \
+"$JAVA_HOME/bin/java.exe" -cp "F:/tmp/gmout;desktop/build/install/desktop/lib/*" \
   --add-exports=java.base/sun.security.action=ALL-UNNAMED ConsoleGmProbe --coverage
 ```
 

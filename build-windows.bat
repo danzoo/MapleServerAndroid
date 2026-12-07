@@ -3,19 +3,15 @@ setlocal enabledelayedexpansion
 
 rem ============================================================
 rem  Windows server build script
-rem  Output: MapleServerDesktop\build\install\MapleServerDesktop\
-rem          bin\MapleServerDesktop.bat (runnable distribution)
-rem  Core source in server-core\ is shared with the Android build,
-rem  so a single edit feeds both the desktop dist and the APK.
+rem  Output: desktop\build\install\desktop\
+rem          bin\desktop.bat (runnable distribution)
+rem  Single Gradle build at the repo root: core source in
+rem  server-core\ and assets in assets\ are shared with the
+rem  Android build, so one edit feeds both the dist and the APK.
 rem ============================================================
 
 set "ROOT=%~dp0"
-set "DESKTOP=%ROOT%MapleServerDesktop"
-if not exist "%DESKTOP%\gradlew.bat" (
-    echo [ERROR] Desktop project not found: %DESKTOP%
-    exit /b 1
-)
-cd /d "%DESKTOP%"
+cd /d "%ROOT%"
 
 rem --- JDK 21 (desktop sourceCompatibility = 21) ---
 set "JAVA_HOME=D:\AndroidDependency\.jdks\jdk-21.0.12.1+1"
@@ -26,10 +22,10 @@ if not exist "%JAVA_HOME%\bin\java.exe" (
 set "PATH=%JAVA_HOME%\bin;%PATH%"
 
 echo [INFO] JAVA_HOME = %JAVA_HOME%
-echo [INFO] Building Windows server (installDist) ...
+echo [INFO] Building Windows server (:desktop:installDist) ...
 echo.
 
-call gradlew.bat installDist %*
+call gradlew.bat :desktop:installDist %*
 if errorlevel 1 (
     echo.
     echo [FAIL] Windows server build did not succeed.
@@ -37,8 +33,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo [OK] Distribution generated: %DESKTOP%\build\install\MapleServerDesktop\
+echo [OK] Distribution generated: %ROOT%desktop\build\install\desktop\
 echo [RUN] Set the asset/data dirs before launching, for example:
-echo     set "MAPLE_SERVER_DESKTOP_OPTS=-Dmaple.assets=%ROOT%app\src\main\assets -Dmaple.data=%DESKTOP%\data"
-echo     "%DESKTOP%\build\install\MapleServerDesktop\bin\MapleServerDesktop.bat"
+echo     set "DESKTOP_OPTS=-Dmaple.assets=%ROOT%assets -Dmaple.data=%ROOT%desktop\data"
+echo     "%ROOT%desktop\build\install\desktop\bin\desktop.bat"
 endlocal
