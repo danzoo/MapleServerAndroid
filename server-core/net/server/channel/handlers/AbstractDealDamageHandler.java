@@ -162,9 +162,12 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         } else {
                             attackEffect.applyTo(player);
 
+                            // Arrow Bomb's WZ mobCount is 6, but its lt/rb blast can legitimately
+                            // cover more mobs; the client now sends every mob in the rectangle.
                             if (attack.skill == Page.FINAL_ATTACK_BW || attack.skill == Page.FINAL_ATTACK_SWORD || attack.skill == Fighter.FINAL_ATTACK_SWORD
                                     || attack.skill == Fighter.FINAL_ATTACK_AXE || attack.skill == Spearman.FINAL_ATTACK_SPEAR || attack.skill == Spearman.FINAL_ATTACK_POLEARM
-                                    || attack.skill == Hunter.FINAL_ATTACK || attack.skill == Crossbowman.FINAL_ATTACK) {
+                                    || attack.skill == Hunter.FINAL_ATTACK || attack.skill == Crossbowman.FINAL_ATTACK
+                                    || attack.skill == Hunter.ARROW_BOMB) {
 
                                 mobCount = 15;//:(
                             }
@@ -445,7 +448,10 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                             Map<MonsterStatus, Integer> attackEffectStati = attackEffect.getMonsterStati();
                             if (!attackEffectStati.isEmpty()) {
                                 if (attackEffect.makeChanceResult()) {
-                                    monster.applyStatus(player, new MonsterStatusEffect(attackEffectStati, theSkill, null, false), attackEffect.isPoison(), attackEffect.getDuration());
+                                    // WZ `time` is in seconds, but Monster.applyStatus schedules the
+                                    // cancel against the millisecond server clock. Without this
+                                    // conversion a 2/4/6s stun expires in a few milliseconds.
+                                    monster.applyStatus(player, new MonsterStatusEffect(attackEffectStati, theSkill, null, false), attackEffect.isPoison(), SECONDS.toMillis(attackEffect.getDuration()));
                                 }
                             }
                         }
