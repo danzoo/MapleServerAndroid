@@ -2860,7 +2860,6 @@ public class Character extends AbstractCharacterObject {
             case Bishop.BAHAMUT:
             case Ranger.PUPPET:
             case Ranger.SILVER_HAWK:
-            case Sniper.PUPPET:
             case Sniper.GOLDEN_EAGLE:
             case Hermit.SHADOW_PARTNER:
                 return true;
@@ -6687,7 +6686,7 @@ public class Character extends AbstractCharacterObject {
         } else if (job.isA(Job.WARRIOR)) {
             improvingMaxHP = SkillFactory.getSkill(Warrior.IMPROVED_MAXHP);
             if (job.isA(Job.CRUSADER)) {
-                improvingMaxMP = SkillFactory.getSkill(1210000);
+                improvingMaxMP = SkillFactory.getSkill(10001);
             }
             improvingMaxHPLevel = getSkillLevel(improvingMaxHP);
             addhp += Randomizer.rand(24, 28);

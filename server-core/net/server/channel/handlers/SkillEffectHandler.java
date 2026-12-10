@@ -42,8 +42,6 @@ public final class SkillEffectHandler extends AbstractPacketHandler {
         switch (skillId) {
             case FPMage.EXPLOSION:
             case FPArchMage.BIG_BANG:
-            case ILArchMage.BIG_BANG:
-            case Bishop.BIG_BANG:
             case Bowmaster.HURRICANE:
             case Marksman.PIERCING_ARROW:
             case ChiefBandit.CHAKRA:
@@ -51,8 +49,6 @@ public final class SkillEffectHandler extends AbstractPacketHandler {
             case Gunslinger.GRENADE:
             case Corsair.RAPID_FIRE:
             case Paladin.MONSTER_MAGNET:
-            case DarkKnight.MONSTER_MAGNET:
-            case Hero.MONSTER_MAGNET:
                 c.getPlayer().getMap().broadcastMessage(c.getPlayer(), PacketCreator.skillEffect(c.getPlayer(), skillId, level, flags, speed, aids), false);
                 return;
             default:

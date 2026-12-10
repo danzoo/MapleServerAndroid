@@ -459,7 +459,6 @@ public class StatEffect {
                     statups.add(new Pair<>(BuffStat.DIVINE_BODY, 1));
                     break;
                 case Fighter.POWER_GUARD:
-                case Page.POWER_GUARD:
                     statups.add(new Pair<>(BuffStat.POWERGUARD, x));
                     break;
                 case Spearman.HYPER_BODY:
@@ -485,8 +484,6 @@ public class StatEffect {
                     statups.add(new Pair<>(BuffStat.DRAGONBLOOD, ret.x));
                     break;
                 case Hero.STANCE:
-                case Paladin.STANCE:
-                case DarkKnight.STANCE:
                     statups.add(new Pair<>(BuffStat.STANCE, iprop));
                     break;
                     // MAGICIAN
@@ -501,13 +498,9 @@ public class StatEffect {
                     statups.add(new Pair<>(BuffStat.HOLY_SYMBOL, x));
                     break;
                 case FPArchMage.INFINITY:
-                case ILArchMage.INFINITY:
-                case Bishop.INFINITY:
                     statups.add(new Pair<>(BuffStat.INFINITY, x));
                     break;
                 case FPArchMage.MANA_REFLECTION:
-                case ILArchMage.MANA_REFLECTION:
-                case Bishop.MANA_REFLECTION:
                     statups.add(new Pair<>(BuffStat.MANA_REFLECTION, 1));
                     break;
                 case Bishop.HOLY_SHIELD:
@@ -516,11 +509,9 @@ public class StatEffect {
                     // BOWMAN
                 case Priest.MYSTIC_DOOR:
                 case Hunter.SOUL_ARROW:
-                case Crossbowman.SOUL_ARROW:
                     statups.add(new Pair<>(BuffStat.SOULARROW, x));
                     break;
                 case Ranger.PUPPET:
-                case Sniper.PUPPET:
                 case Outlaw.OCTOPUS:
                 case Corsair.WRATH_OF_THE_OCTOPI:
                     statups.add(new Pair<>(BuffStat.PUPPET, 1));
@@ -537,7 +528,6 @@ public class StatEffect {
                     monsterStatus.put(MonsterStatus.ACC, x);
                     break;
                 case Bowmaster.SHARP_EYES:
-                case Marksman.SHARP_EYES:
                     statups.add(new Pair<>(BuffStat.SHARP_EYES, ret.x << 8 | ret.y));
                     break;
                 case Rogue.DARK_SIGHT:
@@ -576,7 +566,6 @@ public class StatEffect {
                 case Fighter.AXE_BOOSTER:
                 case Fighter.SWORD_BOOSTER:
                 case Page.BW_BOOSTER:
-                case Page.SWORD_BOOSTER:
                 case Spearman.POLEARM_BOOSTER:
                 case Spearman.SPEAR_BOOSTER:
                 case Hunter.BOW_BOOSTER:
@@ -584,24 +573,12 @@ public class StatEffect {
                 case Assassin.CLAW_BOOSTER:
                 case Bandit.DAGGER_BOOSTER:
                 case FPMage.SPELL_BOOSTER:
-                case ILMage.SPELL_BOOSTER:
                 case Brawler.KNUCKLER_BOOSTER:
                 case Gunslinger.GUN_BOOSTER:
                 case Beginner.POWER_EXPLOSION:
                     statups.add(new Pair<>(BuffStat.BOOSTER, x));
                     break;
                 case Hero.MAPLE_WARRIOR:
-                case Paladin.MAPLE_WARRIOR:
-                case DarkKnight.MAPLE_WARRIOR:
-                case FPArchMage.MAPLE_WARRIOR:
-                case ILArchMage.MAPLE_WARRIOR:
-                case Bishop.MAPLE_WARRIOR:
-                case Bowmaster.MAPLE_WARRIOR:
-                case Marksman.MAPLE_WARRIOR:
-                case NightLord.MAPLE_WARRIOR:
-                case Shadower.MAPLE_WARRIOR:
-                case Corsair.MAPLE_WARRIOR:
-                case Buccaneer.MAPLE_WARRIOR:
                     statups.add(new Pair<>(BuffStat.MAPLE_WARRIOR, ret.x));
                     break;
                 // SUMMON
@@ -625,8 +602,6 @@ public class StatEffect {
                     break;
                 // ----------------------------- MONSTER STATUS ---------------------------------- //
                 case Crusader.ARMOR_CRASH:
-                case DragonKnight.POWER_CRASH:
-                case WhiteKnight.MAGIC_CRASH:
                     monsterStatus.put(MonsterStatus.SEAL_SKILL, 1);
                     break;
                 case Rogue.DISORDER:
@@ -637,7 +612,6 @@ public class StatEffect {
                     monsterStatus.put(MonsterStatus.INERTMOB, 1);
                     break;
                 case NightLord.NINJA_AMBUSH:
-                case Shadower.NINJA_AMBUSH:
                     monsterStatus.put(MonsterStatus.NINJA_AMBUSH, ret.damage);
                     break;
                 case Page.THREATEN:
@@ -664,7 +638,6 @@ public class StatEffect {
                     monsterStatus.put(MonsterStatus.STUN, 1);
                     break;
                 case NightLord.TAUNT:
-                case Shadower.TAUNT:
                     monsterStatus.put(MonsterStatus.SHOWDOWN, ret.x);
                     monsterStatus.put(MonsterStatus.MDEF, ret.x);
                     monsterStatus.put(MonsterStatus.WDEF, ret.x);
@@ -680,7 +653,6 @@ public class StatEffect {
                     ret.duration *= 2; // freezing skills are a little strange
                     break;
                 case FPWizard.SLOW:
-                case ILWizard.SLOW:
                     monsterStatus.put(MonsterStatus.SPEED, ret.x);
                     break;
                 case FPWizard.POISON_BREATH:
@@ -691,7 +663,6 @@ public class StatEffect {
                     monsterStatus.put(MonsterStatus.DOOM, 1);
                     break;
                 case ILMage.SEAL:
-                case FPMage.SEAL:
                     monsterStatus.put(MonsterStatus.SEAL, 1);
                     break;
                 case Hermit.SHADOW_WEB: // shadow web
@@ -727,8 +698,6 @@ public class StatEffect {
         if (makeChanceResult()) {
             switch (sourceid) { // MP eater
                 case FPWizard.MP_EATER:
-                case ILWizard.MP_EATER:
-                case Cleric.MP_EATER:
                     if (obj == null || obj.getType() != MapObjectType.MONSTER) {
                         return;
                     }
@@ -1382,16 +1351,11 @@ public class StatEffect {
         switch (sourceid) {
             case Page.THREATEN:
             case FPWizard.SLOW:
-            case ILWizard.SLOW:
             case FPMage.SEAL:
-            case ILMage.SEAL:
             case Priest.DOOM:
             case Hermit.SHADOW_WEB:
             case NightLord.NINJA_AMBUSH:
-            case Shadower.NINJA_AMBUSH:
             case Crusader.ARMOR_CRASH:
-            case DragonKnight.POWER_CRASH:
-            case WhiteKnight.MAGIC_CRASH:
             case Priest.DISPEL:
             case SuperGM.HEAL_PLUS_DISPEL:
                 return true;
@@ -1544,16 +1508,6 @@ public class StatEffect {
     public static boolean isHerosWill(int skillid) {
         switch (skillid) {
             case Hero.HEROS_WILL:
-            case Paladin.HEROS_WILL:
-            case DarkKnight.HEROS_WILL:
-            case FPArchMage.HEROS_WILL:
-            case ILArchMage.HEROS_WILL:
-            case Bishop.HEROS_WILL:
-            case Bowmaster.HEROS_WILL:
-            case Marksman.HEROS_WILL:
-            case NightLord.HEROS_WILL:
-            case Shadower.HEROS_WILL:
-            case Buccaneer.PIRATES_RAGE:
                 return true;
 
             default:
@@ -1620,7 +1574,6 @@ public class StatEffect {
         }
         switch (sourceid) {
             case Ranger.PUPPET:
-            case Sniper.PUPPET:
             case Outlaw.OCTOPUS:
             case Corsair.WRATH_OF_THE_OCTOPI:
                 return SummonMovementType.STATIONARY;

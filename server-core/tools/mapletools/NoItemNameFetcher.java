@@ -107,7 +107,7 @@ public class NoItemNameFetcher {
     }
 
     private static boolean isAccessory(int itemId) {
-        return itemId >= 1110000 && itemId < 1140000;
+        return itemId >= 10001 && itemId < 1140000;
     }
 
     private static ItemType getItemTypeFromDirectoryName(String dirName) {

@@ -35384,7 +35384,7 @@
       <int name="exp" value="2700000"/>
       <imgdir name="skill">
         <imgdir name="0">
-          <int name="id" value="4221004"/>
+          <int name="id" value="41004"/>
           <imgdir name="job">
             <int name="0" value="422"/>
             <int name="1" value="0"/>
@@ -35392,7 +35392,7 @@
           <int name="masterLevel" value="10"/>
         </imgdir>
         <imgdir name="1">
-          <int name="id" value="4121004"/>
+          <int name="id" value="41004"/>
           <imgdir name="job">
             <int name="0" value="412"/>
             <int name="1" value="0"/>
@@ -35650,14 +35650,14 @@
       </imgdir>
       <imgdir name="skill">
         <imgdir name="0">
-          <int name="id" value="1120005"/>
+          <int name="id" value="10005"/>
           <imgdir name="job">
             <int name="0" value="112"/>
           </imgdir>
           <int name="masterLevel" value="10"/>
         </imgdir>
         <imgdir name="1">
-          <int name="id" value="1220006"/>
+          <int name="id" value="10005"/>
           <imgdir name="job">
             <int name="0" value="122"/>
           </imgdir>
@@ -35730,21 +35730,21 @@
       </imgdir>
       <imgdir name="skill">
         <imgdir name="0">
-          <int name="id" value="1121002"/>
+          <int name="id" value="11002"/>
           <imgdir name="job">
             <int name="0" value="112"/>
           </imgdir>
           <int name="masterLevel" value="10"/>
         </imgdir>
         <imgdir name="1">
-          <int name="id" value="1221002"/>
+          <int name="id" value="11002"/>
           <imgdir name="job">
             <int name="0" value="122"/>
           </imgdir>
           <int name="masterLevel" value="10"/>
         </imgdir>
         <imgdir name="2">
-          <int name="id" value="1321002"/>
+          <int name="id" value="11002"/>
           <imgdir name="job">
             <int name="0" value="132"/>
           </imgdir>
@@ -36156,7 +36156,7 @@
       </imgdir>
       <imgdir name="skill">
         <imgdir name="0">
-          <int name="id" value="3221001"/>
+          <int name="id" value="31006"/>
           <imgdir name="job">
             <int name="0" value="322"/>
           </imgdir>

@@ -36,8 +36,6 @@ public final class CancelBuffHandler extends AbstractPacketHandler implements Pa
 
         switch (sourceid) {
             case FPArchMage.BIG_BANG:
-            case ILArchMage.BIG_BANG:
-            case Bishop.BIG_BANG:
             case Bowmaster.HURRICANE:
             case Marksman.PIERCING_ARROW:
             case Corsair.RAPID_FIRE:

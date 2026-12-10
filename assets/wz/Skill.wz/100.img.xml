@@ -673,17 +673,13 @@
         </canvas>
       </imgdir>
       <imgdir name="finalAttack">
-        <imgdir name="1100002">
+        <imgdir name="10003">
           <int name="0" value="30"/>
           <int name="1" value="40"/>
         </imgdir>
         <imgdir name="1100003">
           <int name="0" value="31"/>
           <int name="1" value="41"/>
-        </imgdir>
-        <imgdir name="1200002">
-          <int name="0" value="30"/>
-          <int name="1" value="40"/>
         </imgdir>
         <imgdir name="1200003">
           <int name="0" value="32"/>
@@ -1176,17 +1172,13 @@
         </canvas>
       </imgdir>
       <imgdir name="finalAttack">
-        <imgdir name="1100002">
+        <imgdir name="10003">
           <int name="0" value="30"/>
           <int name="1" value="40"/>
         </imgdir>
         <imgdir name="1100003">
           <int name="0" value="31"/>
           <int name="1" value="41"/>
-        </imgdir>
-        <imgdir name="1200002">
-          <int name="0" value="30"/>
-          <int name="1" value="40"/>
         </imgdir>
         <imgdir name="1200003">
           <int name="0" value="32"/>

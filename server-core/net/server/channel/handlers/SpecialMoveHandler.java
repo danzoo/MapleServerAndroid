@@ -50,8 +50,7 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
      */
     private static int[] boosterWeaponCategories(int skillid) {
         switch (skillid) {
-            case Fighter.SWORD_BOOSTER:   // 1101004
-            case Page.SWORD_BOOSTER:      // 1201004
+            case Fighter.SWORD_BOOSTER:   // 11004
                 return new int[] { 30, 40 };   // sword 1H / 2H
             case Fighter.AXE_BOOSTER:     // 1101005
                 return new int[] { 31, 41 };   // axe 1H / 2H
@@ -61,8 +60,7 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
                 return new int[] { 43 };       // spear
             case Spearman.POLEARM_BOOSTER:// 1301005
                 return new int[] { 44 };       // polearm
-            case FPMage.SPELL_BOOSTER:    // 2111005
-            case ILMage.SPELL_BOOSTER:    // 2211005
+            case FPMage.SPELL_BOOSTER:    // 21008
                 return new int[] { 37, 38 };   // wand / staff
             case Hunter.BOW_BOOSTER:      // 3101002
                 return new int[] { 45 };       // bow

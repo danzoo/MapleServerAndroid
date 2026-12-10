@@ -53,7 +53,7 @@ public class SkillbookChanceFetcher {
 
     private static void fetchSkillbookDropChances() {
         SQLiteDatabase con = SimpleDatabaseConnection.getConnection();
-        try (Cursor cursor = con.rawQuery("SELECT dropperid, itemid FROM drop_data WHERE itemid >= 2280000 AND itemid < 2300000", null)) {
+        try (Cursor cursor = con.rawQuery("SELECT dropperid, itemid FROM drop_data WHERE itemid >= 2280000 AND itemid < 20000", null)) {
             while (cursor.moveToNext()) {
                 int dropperidIdx = cursor.getColumnIndex("dropperid");
                 int citemidIdx = cursor.getColumnIndex("itemid");

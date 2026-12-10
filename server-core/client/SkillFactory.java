@@ -147,22 +147,17 @@ public class SkillFactory {
             isBuff |= action_ != null && DataTool.getString("0", action_, "").equals("alert2");
             switch (id) {
                 case Hero.RUSH:
-                case Paladin.RUSH:
-                case DarkKnight.RUSH:
                 case DragonKnight.SACRIFICE:
                 case FPMage.EXPLOSION:
                 case FPMage.POISON_MIST:
                 case Cleric.HEAL:
                 case Ranger.MORTAL_BLOW:
-                case Sniper.MORTAL_BLOW:
                 case Assassin.DRAIN:
                 case Hermit.SHADOW_WEB:
                 case Bandit.STEAL:
                 case Shadower.SMOKE_SCREEN:
                 case SuperGM.HEAL_PLUS_DISPEL:
                 case Hero.MONSTER_MAGNET:
-                case Paladin.MONSTER_MAGNET:
-                case DarkKnight.MONSTER_MAGNET:
                 case Gunslinger.RECOIL_SHOT:
                 case Marauder.ENERGY_DRAIN:
                 case ChiefBandit.CHAKRA:
@@ -185,94 +180,58 @@ public class SkillFactory {
                 case Hero.MAPLE_WARRIOR:
                 case Hero.STANCE:
                 case Page.BW_BOOSTER:
-                case Page.POWER_GUARD:
-                case Page.SWORD_BOOSTER:
                 case Page.THREATEN:
                 case WhiteKnight.BW_FIRE_CHARGE:
                 case WhiteKnight.BW_ICE_CHARGE:
                 case WhiteKnight.BW_LIT_CHARGE:
-                case WhiteKnight.MAGIC_CRASH:
                 case WhiteKnight.SWORD_FIRE_CHARGE:
                 case WhiteKnight.SWORD_ICE_CHARGE:
                 case WhiteKnight.SWORD_LIT_CHARGE:
                 case Paladin.BW_HOLY_CHARGE:
-                case Paladin.HEROS_WILL:
-                case Paladin.MAPLE_WARRIOR:
-                case Paladin.STANCE:
                 case Paladin.SWORD_HOLY_CHARGE:
                 case Spearman.HYPER_BODY:
                 case Spearman.IRON_WILL:
                 case Spearman.POLEARM_BOOSTER:
                 case Spearman.SPEAR_BOOSTER:
                 case DragonKnight.DRAGON_BLOOD:
-                case DragonKnight.POWER_CRASH:
                 case DarkKnight.AURA_OF_BEHOLDER:
                 case DarkKnight.BEHOLDER:
-                case DarkKnight.HEROS_WILL:
                 case DarkKnight.HEX_OF_BEHOLDER:
-                case DarkKnight.MAPLE_WARRIOR:
-                case DarkKnight.STANCE:
                 case Magician.MAGIC_GUARD:
                 case Magician.MAGIC_ARMOR:
                 case FPWizard.MEDITATION:
                 case FPWizard.SLOW:
                 case FPMage.SEAL:
                 case FPMage.SPELL_BOOSTER:
-                case FPArchMage.HEROS_WILL:
                 case FPArchMage.INFINITY:
                 case FPArchMage.MANA_REFLECTION:
-                case FPArchMage.MAPLE_WARRIOR:
-                case ILWizard.MEDITATION:
-                case ILMage.SEAL:
-                case ILWizard.SLOW:
-                case ILMage.SPELL_BOOSTER:
-                case ILArchMage.HEROS_WILL:
-                case ILArchMage.INFINITY:
-                case ILArchMage.MANA_REFLECTION:
-                case ILArchMage.MAPLE_WARRIOR:
                 case Cleric.INVINCIBLE:
                 case Cleric.BLESS:
                 case Priest.DISPEL:
                 case Priest.DOOM:
                 case Priest.HOLY_SYMBOL:
                 case Priest.MYSTIC_DOOR:
-                case Bishop.HEROS_WILL:
                 case Bishop.HOLY_SHIELD:
-                case Bishop.INFINITY:
-                case Bishop.MANA_REFLECTION:
-                case Bishop.MAPLE_WARRIOR:
                 case Archer.FOCUS:
                 case Hunter.BOW_BOOSTER:
                 case Hunter.SOUL_ARROW:
                 case Ranger.PUPPET:
                 case Bowmaster.CONCENTRATE:
-                case Bowmaster.HEROS_WILL:
-                case Bowmaster.MAPLE_WARRIOR:
                 case Bowmaster.SHARP_EYES:
                 case Crossbowman.CROSSBOW_BOOSTER:
-                case Crossbowman.SOUL_ARROW:
-                case Sniper.PUPPET:
                 case Marksman.BLIND:
-                case Marksman.HEROS_WILL:
-                case Marksman.MAPLE_WARRIOR:
-                case Marksman.SHARP_EYES:
                 case Rogue.DARK_SIGHT:
                 case Assassin.CLAW_BOOSTER:
                 case Assassin.HASTE:
                 case Hermit.MESO_UP:
                 case Hermit.SHADOW_PARTNER:
-                case NightLord.HEROS_WILL:
-                case NightLord.MAPLE_WARRIOR:
                 case NightLord.NINJA_AMBUSH:
                 case NightLord.SHADOW_STARS:
                 case Bandit.DAGGER_BOOSTER:
-                // Bandit.HASTE now resolves to Assassin.HASTE (4101004) after the canonical-skill
+                // Bandit.HASTE now resolves to Assassin.HASTE (41005) after the canonical-skill
                 // merge; a second case label with the same value would not compile.
                 case ChiefBandit.MESO_GUARD:
                 case ChiefBandit.PICKPOCKET:
-                case Shadower.HEROS_WILL:
-                case Shadower.MAPLE_WARRIOR:
-                case Shadower.NINJA_AMBUSH:
                 case Pirate.DASH:
                 case Marauder.TRANSFORMATION:
                 case Buccaneer.SUPER_TRANSFORMATION:

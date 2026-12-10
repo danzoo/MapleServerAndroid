@@ -162,12 +162,14 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         } else {
                             attackEffect.applyTo(player);
 
-                            // Arrow Bomb's WZ mobCount is 6, but its lt/rb blast can legitimately
+                            // The impact-centred lt/rb skills (Arrow Bomb / Inferno / Blizzard)
+                            // have WZ mobCount 6, but their blast rectangle can legitimately
                             // cover more mobs; the client now sends every mob in the rectangle.
                             if (attack.skill == Page.FINAL_ATTACK_BW || attack.skill == Page.FINAL_ATTACK_SWORD || attack.skill == Fighter.FINAL_ATTACK_SWORD
                                     || attack.skill == Fighter.FINAL_ATTACK_AXE || attack.skill == Spearman.FINAL_ATTACK_SPEAR || attack.skill == Spearman.FINAL_ATTACK_POLEARM
                                     || attack.skill == Hunter.FINAL_ATTACK || attack.skill == Crossbowman.FINAL_ATTACK
-                                    || attack.skill == Hunter.ARROW_BOMB) {
+                                    || attack.skill == Hunter.ARROW_BOMB || attack.skill == Ranger.INFERNO
+                                    || attack.skill == Sniper.BLIZZARD) {
 
                                 mobCount = 15;//:(
                             }
@@ -378,7 +380,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                             player.addHP(((totDamage * skill.getEffect(player.getSkillLevel(skill)).getX()) / 100));
                         }
                     } else if (job == 412 || job == 422 || job == 1411) {
-                        Skill type = SkillFactory.getSkill(player.getJob().getId() == 412 ? 4120005 : (player.getJob().getId() == 1411 ? 14110004 : 4220005));
+                        Skill type = SkillFactory.getSkill(player.getJob().getId() == 412 ? 40005 : (player.getJob().getId() == 1411 ? 14110004 : 40005));
                         if (player.getSkillLevel(type) > 0) {
                             StatEffect venomEffect = type.getEffect(player.getSkillLevel(type));
                             for (int i = 0; i < attackCount; i++) {

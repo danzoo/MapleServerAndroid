@@ -83,7 +83,7 @@ public class Summon extends AbstractAnimatedMapObject {
     }
 
     public boolean isStationary() {
-        return (skill == 3111002 || skill == 3211002 || skill == 5211001 || skill == 13111004);
+        return (skill == 31002 || skill == 31002 || skill == 5211001 || skill == 13111004);
     }
 
     public byte getSkillLevel() {
@@ -97,8 +97,7 @@ public class Summon extends AbstractAnimatedMapObject {
 
     public final boolean isPuppet() {
         switch (skill) {
-            case 3111002:
-            case 3211002:
+            case 31002:
             case 13111004:
                 return true;
         }

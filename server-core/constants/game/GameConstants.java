@@ -4,6 +4,7 @@ import client.Disease;
 import client.Job;
 import config.YamlConfig;
 import constants.id.MapId;
+import constants.skills.SharedSkillIds;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import provider.*;
@@ -516,6 +517,13 @@ public class GameConstants {
             return true;
         }
 
+        // Shared skills were migrated to 1.img..5.img / 666.img with short IDs.
+        // Their owning job IDs are kept in the generated table so skill books,
+        // skill-book information and SP checks agree with the original jobs.
+        if (SharedSkillIds.isShared(skillId)) {
+            return SharedSkillIds.canUse(skillId, jobId);
+        }
+
         int skillJob = skillId / 10000;
 
         if (!isInBranchJobTree(skillJob, jobId, 0)) {
@@ -577,7 +585,7 @@ public class GameConstants {
     }
 
     public static boolean isFinisherSkill(int skillId) {
-        return skillId > 1111002 && skillId < 1111007 || skillId == 11111002 || skillId == 11111003;
+        return skillId > 1111002 && skillId < 11008 || skillId == 11111002 || skillId == 11111003;
     }
 
     public static boolean isMedalQuest(short questid) {

@@ -26,9 +26,9 @@ package constants.skills;
  */
 public class Bandit {
     public static final int DAGGER_MASTERY = 4200000;
-    public static final int ENDURE = 4200001;
+    public static final int ENDURE = 40003;
     public static final int DAGGER_BOOSTER = 4201002;
-    public static final int HASTE = 4101004; // canonical 轻功 id, shared with Assassin after skill merge (was 4201003)
+    public static final int HASTE = 41005; // canonical 轻功 id, shared with Assassin after skill merge (was 41005)
     public static final int STEAL = 4201004;
     public static final int SAVAGE_BLOW = 4201005;
 }

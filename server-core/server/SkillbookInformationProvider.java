@@ -31,6 +31,7 @@ import provider.Data;
 import provider.DataProvider;
 import provider.DataProviderFactory;
 import provider.DataTool;
+import constants.skills.SharedSkillIds;
 import provider.wz.WZFiles;
 import provider.wz.XMLWZFile;
 import tools.DatabaseConnection;
@@ -62,7 +63,7 @@ public class SkillbookInformationProvider {
     }
 
     private static final int SKILLBOOK_MIN_ITEMID = 2280000;
-    private static final int SKILLBOOK_MAX_ITEMID = 2300000;  // exclusively
+    private static final int SKILLBOOK_MAX_ITEMID = 20000;  // exclusively
 
     public static void loadAllSkillbookInformation() {
         Map<Integer, SkillBookEntry> loadedSkillbooks = new HashMap<>();
@@ -73,6 +74,9 @@ public class SkillbookInformationProvider {
     }
 
     private static boolean is4thJobSkill(int itemid) {
+        if (SharedSkillIds.isShared(itemid)) {
+            return SharedSkillIds.isFourthJob(itemid);
+        }
         return itemid / 10000 % 10 == 2;
     }
 
@@ -281,7 +285,7 @@ public class SkillbookInformationProvider {
             }
 
             int skillid = -book;
-            if (skillid / 10000 == chr.getJob().getId()) {
+            if (SharedSkillIds.canUse(skillid, chr.getJob().getId())) {
                 if (chr.getMasterLevel(skillid) == 0) {
                     list.add(-skillid);
                 }

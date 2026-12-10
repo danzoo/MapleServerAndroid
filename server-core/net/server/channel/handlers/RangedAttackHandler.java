@@ -183,7 +183,7 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
                 final Packet packet;
                 switch (attack.skill) {
                     case 3121004: // Hurricane
-                    case 3221001: // Pierce
+                    case 31006: // Pierce
                     case 5221004: // Rapid Fire
                     case 13111002: // KoC Hurricane
                         packet = PacketCreator.rangedAttack(chr, attack.skill, attack.skilllevel, attack.rangedirection,

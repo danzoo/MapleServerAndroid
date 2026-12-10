@@ -41,6 +41,7 @@ import constants.inventory.EquipSlot;
 import constants.inventory.ItemConstants;
 import constants.skills.Assassin;
 import constants.skills.Gunslinger;
+import constants.skills.SharedSkillIds;
 import net.server.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -248,7 +249,7 @@ public class ItemInformationProvider {
         } else if (itemId >= 1112000 && itemId < 1120000) {
             theData = eqpStringData;
             cat = "Eqp/Ring";
-        } else if (itemId >= 1092000 && itemId < 1100000) {
+        } else if (itemId >= 1092000 && itemId < 10000) {
             theData = eqpStringData;
             cat = "Eqp/Shield";
         } else if (itemId >= 1070000 && itemId < 1080000) {
@@ -1506,7 +1507,7 @@ public class ItemInformationProvider {
             if (curskill == 0) {
                 break;
             }
-            if (curskill / 10000 == playerJob) {
+            if (SharedSkillIds.canUse(curskill, (int) playerJob)) {
                 ret.put("skillid", curskill);
                 break;
             }

@@ -20,7 +20,7 @@ public class NautilusHarbor extends GachaponItems {
                 2044005, 2043705, 2044901,
 
                 /* Useable drop */
-                2012000, 2000004, 2020008, 2000005, 2012002, 2101004, 2101005, 2101002, 2101003, 4006000,
+                2012000, 2000004, 2020008, 2000005, 2012002, 2101004, 2101005, 21003, 21005, 4006000,
 
                 /* Warrior equipment */
                 1092014, 1402017,
@@ -54,7 +54,7 @@ public class NautilusHarbor extends GachaponItems {
 
     @Override
     public int[] getUncommonItems() {
-        return new int[]{2040811, 2040815, 2101001};
+        return new int[]{2040811, 2040815, 21002};
     }
 
     @Override

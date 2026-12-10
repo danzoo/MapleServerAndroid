@@ -21,6 +21,7 @@
 */
 package client;
 
+import constants.skills.SharedSkillIds;
 import server.StatEffect;
 import server.life.Element;
 
@@ -37,7 +38,10 @@ public class Skill {
 
     public Skill(int id) {
         this.id = id;
-        this.job = id / 10000;
+        // Migrated shared skills carry a 5-digit ID whose prefix is a job group,
+        // not a job. Use the original job they came from so 4th-job rules (SP
+        // master-level caps, packet flags) still apply to them.
+        this.job = SharedSkillIds.isShared(id) ? SharedSkillIds.representativeJob(id) : id / 10000;
     }
 
     public int getId() {

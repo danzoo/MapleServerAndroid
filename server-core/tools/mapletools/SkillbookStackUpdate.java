@@ -30,7 +30,7 @@ public class SkillbookStackUpdate {
     private static int status = 0;
 
     private static boolean isSkillMasteryBook(int itemid) {
-        return itemid >= 2280000 && itemid < 2300000;
+        return itemid >= 2280000 && itemid < 20000;
     }
 
     private static String getName(String token) {
