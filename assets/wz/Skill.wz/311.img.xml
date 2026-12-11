@@ -413,6 +413,7 @@
             <int name="delay" value="100"/>
             <vector name="origin" x="42" y="58"/>
           </canvas>
+          <int name="speed" value="650"/>
         </imgdir>
         <imgdir name="1">
           <canvas name="0" width="53" height="70">
@@ -427,6 +428,7 @@
             <int name="delay" value="100"/>
             <vector name="origin" x="26" y="28"/>
           </canvas>
+          <int name="speed" value="420"/>
         </imgdir>
         <imgdir name="2">
           <canvas name="0" width="59" height="68">
@@ -441,14 +443,18 @@
             <int name="delay" value="100"/>
             <vector name="origin" x="29" y="26"/>
           </canvas>
+          <int name="speed" value="260"/>
         </imgdir>
         <int name="count" value="5"/>
-        <int name="duration" value="500"/>
+        <int name="duration" value="2000"/>
         <int name="fall" value="400"/>
         <int name="interval" value="90"/>
         <int name="start" value="150"/>
         <int name="x" value="105"/>
         <int name="y" value="130"/>
+        <int name="spawn_above" value="60"/>
+        <int name="fade" value="600"/>
+        <int name="fade_in" value="200"/>
       </imgdir>
       <imgdir name="tile">
         <imgdir name="0">

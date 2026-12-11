@@ -46,18 +46,17 @@
         </canvas>
       </imgdir>
       <imgdir name="effect0">
-        <canvas name="0" width="1" height="1">
+        <canvas name="0" width="75" height="81">
           <int name="a0" value="0"/>
-          <int name="delay" value="200"/>
-          <vector name="origin" x="0" y="0"/>
+          <int name="a1" value="255"/>
+          <int name="delay" value="120"/>
+          <vector name="origin" x="37" y="65"/>
         </canvas>
         <canvas name="1" width="75" height="81">
-          <int name="a0" value="212"/>
-          <int name="a1" value="64"/>
-          <int name="delay" value="200"/>
-          <vector name="origin" x="41" y="75"/>
-          <int name="z0" value="100"/>
-          <int name="z1" value="200"/>
+          <int name="a0" value="255"/>
+          <int name="a1" value="0"/>
+          <int name="delay" value="160"/>
+          <vector name="origin" x="37" y="65"/>
         </canvas>
       </imgdir>
       <string name="elemAttr" value="i"/>
@@ -418,6 +417,7 @@
             <int name="delay" value="100"/>
             <vector name="origin" x="47" y="54"/>
           </canvas>
+          <int name="speed" value="650"/>
         </imgdir>
         <imgdir name="1">
           <canvas name="0" width="57" height="75">
@@ -432,6 +432,7 @@
             <int name="delay" value="100"/>
             <vector name="origin" x="26" y="37"/>
           </canvas>
+          <int name="speed" value="420"/>
         </imgdir>
         <imgdir name="2">
           <canvas name="0" width="53" height="66">
@@ -446,6 +447,7 @@
             <int name="delay" value="100"/>
             <vector name="origin" x="26" y="34"/>
           </canvas>
+          <int name="speed" value="260"/>
         </imgdir>
         <int name="count" value="5"/>
         <int name="duration" value="500"/>
@@ -454,8 +456,11 @@
         <int name="start" value="150"/>
         <int name="x" value="105"/>
         <int name="y" value="130"/>
+        <int name="spawn_above" value="60"/>
+        <int name="noTile" value="1"/>
       </imgdir>
       <int name="weapon" value="46"/>
+      <int name="hitOnMob" value="1"/>
     </imgdir>
     <imgdir name="3211004">
       <imgdir name="effect">
