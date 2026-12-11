@@ -1328,6 +1328,7 @@
         </imgdir>
       </imgdir>
       <int name="weapon" value="45"/>
+      <int name="weapon2" value="46"/>
     </imgdir>
     <imgdir name="31005">
       <imgdir name="action">
@@ -1537,6 +1538,7 @@
         <int name="3101002" value="5"/>
       </imgdir>
       <int name="weapon" value="45"/>
+      <int name="weapon2" value="46"/>
     </imgdir>
     <imgdir name="31006">
       <imgdir name="ball">
@@ -1789,7 +1791,8 @@
           <int name="mpCon" value="24"/>
         </imgdir>
       </imgdir>
-      <int name="weapon" value="46"/>
+      <int name="weapon" value="45"/>
+      <int name="weapon2" value="46"/>
     </imgdir>
     <imgdir name="31007">
       <imgdir name="ball">
