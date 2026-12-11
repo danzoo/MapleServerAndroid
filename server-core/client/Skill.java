@@ -57,6 +57,14 @@ public class Skill {
     }
 
     public boolean isFourthJob() {
+        // Shared skills keep only one representative job in `job` for book/SP rules,
+        // but a migrated skill can belong to both a 3rd-job and a 4th-job branch
+        // (e.g. 31006 comes from 320/322). The packet's masterlevel flag must follow
+        // every original job, matching the client's shared table, or the stream
+        // desynchronizes for every skill after it.
+        if (SharedSkillIds.isShared(id)) {
+            return SharedSkillIds.isFourthJob(id);
+        }
         if (job == 2212) {
             return false;
         }
