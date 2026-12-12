@@ -592,9 +592,13 @@ public class StatEffect {
                     statups.add(new Pair<>(BuffStat.SUMMON, 1));
                     monsterStatus.put(MonsterStatus.FREEZE, 1);
                     break;
-                case Priest.SUMMON_DRAGON:
                 case Bowmaster.PHOENIX:
                 case ILArchMage.IFRIT:
+                    statups.add(new Pair<>(BuffStat.SUMMON, 1));
+                    // Fire summons burn on every attack (SummonDamageHandler), like Fire Demon.
+                    monsterStatus.put(MonsterStatus.POISON, 1);
+                    break;
+                case Priest.SUMMON_DRAGON:
                 case Bishop.BAHAMUT:
                 case DarkKnight.BEHOLDER:
                 case Outlaw.GAVIOTA:
@@ -668,7 +672,17 @@ public class StatEffect {
                 case Hermit.SHADOW_WEB: // shadow web
                     monsterStatus.put(MonsterStatus.SHADOW_WEB, 1);
                     break;
+                // Fire Demon only burns (the poison DoT); freezing belongs to Ice Demon.
                 case FPArchMage.FIRE_DEMON:
+                    monsterStatus.put(MonsterStatus.POISON, 1);
+                    break;
+                // Other fire skills burn the same way: the client tints the mob red for the
+                // status duration and shows the per-second drain.
+                case FPWizard.FIRE_ARROW:
+                case FPArchMage.METEOR_SHOWER:
+                case Ranger.INFERNO:
+                    monsterStatus.put(MonsterStatus.POISON, 1);
+                    break;
                 case ILArchMage.ICE_DEMON:
                     monsterStatus.put(MonsterStatus.POISON, 1);
                     monsterStatus.put(MonsterStatus.FREEZE, 1);
