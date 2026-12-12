@@ -897,7 +897,12 @@ public class StatEffect {
                 applyto.cancelBuffStats(BuffStat.SOULARROW);  // cancel door buff
             }
         } else if (isMist()) {
-            Rect bounds = calculateBoundingBox(applyfrom.getPosition(), applyfrom.isFacingLeft());
+            Rect encoded = calculateBoundingBox(applyfrom.getPosition(), applyfrom.isFacingLeft());
+            // calculateBoundingBox() stores the box's width/height in the right/bottom
+            // fields for the other AoE callers. Rect edges are absolute, so rebuild them
+            // here to cover exactly the skill's lt/rb box without changing those ranges.
+            Rect bounds = new Rect(encoded.left, encoded.top,
+                    encoded.left + encoded.right, encoded.top + encoded.bottom);
             Mist mist = new Mist(bounds, applyfrom, this);
             applyfrom.getMap().spawnMist(mist, getDuration(), mist.isPoisonMist(), false, mist.isRecoveryMist());
         } else if (isTimeLeap()) {

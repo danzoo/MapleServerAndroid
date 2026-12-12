@@ -2301,13 +2301,30 @@ public class MapleMap {
             Runnable poisonTask = () -> {
                 List<MapObject> affectedMonsters = getMapObjectsInBox(mist.getBox(), Collections.singletonList(MapObjectType.MONSTER));
                 for (MapObject mo : affectedMonsters) {
+                    Monster monster = (Monster) mo;
+                    // Poison can never take the last point: applyStatus refuses at 1 HP, so the
+                    // monster sits in the fog untouchable and invisible. Show its name tag and
+                    // HP bar while it stays in the box; the client keeps them up for 2s after
+                    // each packet, and this task runs every 500ms, so the display stays on.
+                    if (monster.getHp() <= 1) {
+                        int remainingHP = (int) Math.max(1, monster.getHp() * 100f / monster.getMaxHp());
+                        broadcastMessage(PacketCreator.showMonsterHP(monster.getObjectId(), remainingHP), monster.getPosition());
+                        continue;
+                    }
+                    // Already poisoned (by this mist or anything else): re-applying would only
+                    // restart the client's status bubbles and spam status packets.
+                    if (monster.isBuffed(MonsterStatus.POISON)) {
+                        continue;
+                    }
                     if (mist.makeChanceResult()) {
                         MonsterStatusEffect poisonEffect = new MonsterStatusEffect(Collections.singletonMap(MonsterStatus.POISON, 1), mist.getSourceSkill(), null, false);
-                        ((Monster) mo).applyStatus(mist.getOwner(), poisonEffect, true, duration);
+                        monster.applyStatus(mist.getOwner(), poisonEffect, true, duration);
                     }
                 }
             };
-            poisonSchedule = tMan.register(poisonTask, 2000, 2500);
+            // Poll fast enough that a monster walking into the fog is poisoned promptly
+            // instead of waiting for the old first-check 2.5s / 2s cadence.
+            poisonSchedule = tMan.register(poisonTask, 500, 200);
         } else if (recovery) {
             Runnable poisonTask = () -> {
                 List<MapObject> players = getMapObjectsInBox(mist.getBox(), Collections.singletonList(MapObjectType.PLAYER));

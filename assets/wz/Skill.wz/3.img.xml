@@ -1092,7 +1092,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="10">
           <int name="damage" value="60"/>
@@ -1100,7 +1101,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="11">
           <int name="damage" value="62"/>
@@ -1108,7 +1110,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="12">
           <int name="damage" value="64"/>
@@ -1116,7 +1119,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="13">
           <int name="damage" value="66"/>
@@ -1124,7 +1128,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="14">
           <int name="damage" value="68"/>
@@ -1132,7 +1137,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="15">
           <int name="damage" value="70"/>
@@ -1140,7 +1146,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="16">
           <int name="damage" value="72"/>
@@ -1148,7 +1155,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="17">
           <int name="damage" value="74"/>
@@ -1156,7 +1164,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="18">
           <int name="damage" value="76"/>
@@ -1164,7 +1173,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="19">
           <int name="damage" value="78"/>
@@ -1172,7 +1182,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="2">
           <int name="damage" value="44"/>
@@ -1180,7 +1191,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="20">
           <int name="damage" value="80"/>
@@ -1188,7 +1200,8 @@
           <int name="mobCount" value="5"/>
           <int name="mpCon" value="30"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="21">
           <int name="damage" value="82"/>
@@ -1196,7 +1209,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="22">
           <int name="damage" value="84"/>
@@ -1204,7 +1218,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="23">
           <int name="damage" value="86"/>
@@ -1212,7 +1227,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="24">
           <int name="damage" value="88"/>
@@ -1220,7 +1236,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="25">
           <int name="damage" value="90"/>
@@ -1228,7 +1245,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="26">
           <int name="damage" value="92"/>
@@ -1236,7 +1254,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="27">
           <int name="damage" value="94"/>
@@ -1244,7 +1263,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="28">
           <int name="damage" value="96"/>
@@ -1252,7 +1272,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="29">
           <int name="damage" value="98"/>
@@ -1260,7 +1281,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="3">
           <int name="damage" value="46"/>
@@ -1268,7 +1290,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="30">
           <int name="damage" value="100"/>
@@ -1276,7 +1299,8 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="4">
           <int name="damage" value="48"/>
@@ -1284,7 +1308,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="5">
           <int name="damage" value="50"/>
@@ -1292,7 +1317,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="6">
           <int name="damage" value="52"/>
@@ -1300,7 +1326,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="7">
           <int name="damage" value="54"/>
@@ -1308,7 +1335,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="8">
           <int name="damage" value="56"/>
@@ -1316,7 +1344,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
         <imgdir name="9">
           <int name="damage" value="58"/>
@@ -1324,7 +1353,8 @@
           <int name="mobCount" value="4"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="100"/>
-          <int name="range" value="440"/>
+          <vector name="lt" x="-370" y="-70"/>
+          <vector name="rb" x="-30" y="18"/>
         </imgdir>
       </imgdir>
       <int name="weapon" value="45"/>
@@ -1615,180 +1645,240 @@
           <string name="hs" value="h1"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="23"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="10">
           <int name="damage" value="140"/>
           <string name="hs" value="h10"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="24"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="11">
           <int name="damage" value="142"/>
           <string name="hs" value="h11"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="25"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="12">
           <int name="damage" value="144"/>
           <string name="hs" value="h12"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="25"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="13">
           <int name="damage" value="146"/>
           <string name="hs" value="h13"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="25"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="14">
           <int name="damage" value="148"/>
           <string name="hs" value="h14"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="25"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="15">
           <int name="damage" value="150"/>
           <string name="hs" value="h15"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="25"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="16">
           <int name="damage" value="152"/>
           <string name="hs" value="h16"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="26"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="17">
           <int name="damage" value="154"/>
           <string name="hs" value="h17"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="26"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="18">
           <int name="damage" value="156"/>
           <string name="hs" value="h18"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="26"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="19">
           <int name="damage" value="158"/>
           <string name="hs" value="h19"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="26"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="2">
           <int name="damage" value="124"/>
           <string name="hs" value="h2"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="23"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="20">
           <int name="damage" value="160"/>
           <string name="hs" value="h20"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="21">
           <int name="damage" value="162"/>
           <string name="hs" value="h21"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="22">
           <int name="damage" value="164"/>
           <string name="hs" value="h22"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="23">
           <int name="damage" value="166"/>
           <string name="hs" value="h23"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="24">
           <int name="damage" value="168"/>
           <string name="hs" value="h24"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="25">
           <int name="damage" value="170"/>
           <string name="hs" value="h25"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="26">
           <int name="damage" value="172"/>
           <string name="hs" value="h26"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="28"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="27">
           <int name="damage" value="174"/>
           <string name="hs" value="h27"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="28"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="28">
           <int name="damage" value="176"/>
           <string name="hs" value="h28"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="28"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="29">
           <int name="damage" value="178"/>
           <string name="hs" value="h29"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="28"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="3">
           <int name="damage" value="126"/>
           <string name="hs" value="h3"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="23"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="30">
           <int name="damage" value="180"/>
           <string name="hs" value="h30"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="28"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="4">
           <int name="damage" value="128"/>
           <string name="hs" value="h4"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="23"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="5">
           <int name="damage" value="130"/>
           <string name="hs" value="h5"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="23"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="6">
           <int name="damage" value="132"/>
           <string name="hs" value="h6"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="24"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="7">
           <int name="damage" value="134"/>
           <string name="hs" value="h7"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="24"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="8">
           <int name="damage" value="136"/>
           <string name="hs" value="h8"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="24"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
         <imgdir name="9">
           <int name="damage" value="138"/>
           <string name="hs" value="h9"/>
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="24"/>
+          <vector name="lt" x="-370" y="-39"/>
+          <vector name="rb" x="-30" y="-13"/>
         </imgdir>
       </imgdir>
       <int name="weapon" value="45"/>
