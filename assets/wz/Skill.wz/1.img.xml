@@ -609,7 +609,7 @@
         </imgdir>
         <imgdir name="30">
           <string name="hs" value="h30"/>
-          <int name="x" value="850"/>
+          <int name="x" value="800"/>
         </imgdir>
         <imgdir name="4">
           <string name="hs" value="h4"/>

@@ -180,6 +180,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="21"/>
           <vector name="rb" x="110" y="83"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="10">
           <string name="hs" value="h10"/>
@@ -189,6 +190,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="30"/>
           <vector name="rb" x="140" y="105"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="11">
           <string name="hs" value="h11"/>
@@ -198,6 +200,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="31"/>
           <vector name="rb" x="140" y="105"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="12">
           <string name="hs" value="h12"/>
@@ -207,6 +210,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="32"/>
           <vector name="rb" x="140" y="105"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="13">
           <string name="hs" value="h13"/>
@@ -216,6 +220,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="33"/>
           <vector name="rb" x="150" y="113"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="14">
           <string name="hs" value="h14"/>
@@ -225,6 +230,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="34"/>
           <vector name="rb" x="150" y="113"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="15">
           <string name="hs" value="h15"/>
@@ -234,6 +240,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="35"/>
           <vector name="rb" x="150" y="113"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="16">
           <string name="hs" value="h16"/>
@@ -243,6 +250,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="36"/>
           <vector name="rb" x="160" y="120"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="17">
           <string name="hs" value="h17"/>
@@ -252,6 +260,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="37"/>
           <vector name="rb" x="160" y="120"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="18">
           <string name="hs" value="h18"/>
@@ -261,6 +270,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="38"/>
           <vector name="rb" x="160" y="120"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="19">
           <string name="hs" value="h19"/>
@@ -270,6 +280,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="39"/>
           <vector name="rb" x="170" y="128"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="2">
           <string name="hs" value="h2"/>
@@ -279,6 +290,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="22"/>
           <vector name="rb" x="110" y="83"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="20">
           <string name="hs" value="h20"/>
@@ -288,6 +300,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="40"/>
           <vector name="rb" x="170" y="128"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="21">
           <string name="hs" value="h21"/>
@@ -297,6 +310,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="41"/>
           <vector name="rb" x="170" y="128"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="22">
           <string name="hs" value="h22"/>
@@ -306,6 +320,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="42"/>
           <vector name="rb" x="180" y="135"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="23">
           <string name="hs" value="h23"/>
@@ -315,6 +330,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="43"/>
           <vector name="rb" x="180" y="135"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="24">
           <string name="hs" value="h24"/>
@@ -324,6 +340,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="44"/>
           <vector name="rb" x="180" y="135"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="25">
           <string name="hs" value="h25"/>
@@ -333,6 +350,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="45"/>
           <vector name="rb" x="190" y="143"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="26">
           <string name="hs" value="h26"/>
@@ -342,6 +360,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="46"/>
           <vector name="rb" x="190" y="143"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="27">
           <string name="hs" value="h27"/>
@@ -351,6 +370,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="47"/>
           <vector name="rb" x="190" y="143"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="28">
           <string name="hs" value="h28"/>
@@ -360,6 +380,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="48"/>
           <vector name="rb" x="200" y="150"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="29">
           <string name="hs" value="h29"/>
@@ -369,6 +390,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="49"/>
           <vector name="rb" x="200" y="150"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="3">
           <string name="hs" value="h3"/>
@@ -378,6 +400,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="23"/>
           <vector name="rb" x="110" y="83"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="30">
           <string name="hs" value="h30"/>
@@ -387,6 +410,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="50"/>
           <vector name="rb" x="200" y="150"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="4">
           <string name="hs" value="h4"/>
@@ -396,6 +420,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="24"/>
           <vector name="rb" x="120" y="90"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="5">
           <string name="hs" value="h5"/>
@@ -405,6 +430,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="25"/>
           <vector name="rb" x="120" y="90"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="6">
           <string name="hs" value="h6"/>
@@ -414,6 +440,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="26"/>
           <vector name="rb" x="120" y="90"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="7">
           <string name="hs" value="h7"/>
@@ -423,6 +450,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="27"/>
           <vector name="rb" x="130" y="98"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="8">
           <string name="hs" value="h8"/>
@@ -432,6 +460,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="28"/>
           <vector name="rb" x="130" y="98"/>
+          <int name="time" value="5"/>
         </imgdir>
         <imgdir name="9">
           <string name="hs" value="h9"/>
@@ -441,6 +470,7 @@
           <int name="mobCount" value="6"/>
           <int name="mpCon" value="29"/>
           <vector name="rb" x="130" y="98"/>
+          <int name="time" value="5"/>
         </imgdir>
       </imgdir>
       <imgdir name="prepare">
@@ -565,10 +595,10 @@
             <vector name="origin" x="8" y="12"/>
           </canvas>
         </imgdir>
-        <int name="count" value="6"/>
         <int name="duration" value="900"/>
-        <int name="interval" value="60"/>
         <int name="start" value="150"/>
+        <int name="count" value="35"/>
+        <int name="interval" value="15"/>
       </imgdir>
     </imgdir>
     <imgdir name="2111003">

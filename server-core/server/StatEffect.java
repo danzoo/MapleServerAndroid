@@ -679,6 +679,7 @@ public class StatEffect {
                 // Other fire skills burn the same way: the client tints the mob red for the
                 // status duration and shows the per-second drain.
                 case FPWizard.FIRE_ARROW:
+                case FPMage.EXPLOSION:
                 case FPArchMage.METEOR_SHOWER:
                 case Ranger.INFERNO:
                     monsterStatus.put(MonsterStatus.POISON, 1);
@@ -911,12 +912,7 @@ public class StatEffect {
                 applyto.cancelBuffStats(BuffStat.SOULARROW);  // cancel door buff
             }
         } else if (isMist()) {
-            Rect encoded = calculateBoundingBox(applyfrom.getPosition(), applyfrom.isFacingLeft());
-            // calculateBoundingBox() stores the box's width/height in the right/bottom
-            // fields for the other AoE callers. Rect edges are absolute, so rebuild them
-            // here to cover exactly the skill's lt/rb box without changing those ranges.
-            Rect bounds = new Rect(encoded.left, encoded.top,
-                    encoded.left + encoded.right, encoded.top + encoded.bottom);
+            Rect bounds = calculateBoundingBox(applyfrom.getPosition(), applyfrom.isFacingLeft());
             Mist mist = new Mist(bounds, applyfrom, this);
             applyfrom.getMap().spawnMist(mist, getDuration(), mist.isPoisonMist(), false, mist.isRecoveryMist());
         } else if (isTimeLeap()) {
@@ -1050,7 +1046,10 @@ public class StatEffect {
             myrb = new Point(-lt.x + posFrom.x, rb.y + posFrom.y);  // thanks Conrad, April for noticing a disturbance in AoE skill behavior after a hitched refactor here
             mylt = new Point(-rb.x + posFrom.x, lt.y + posFrom.y);
         }
-        Rect bounds = new Rect(mylt.x, mylt.y, myrb.x - mylt.x, myrb.y - mylt.y);
+        // android.graphics.Rect edges are absolute: right/bottom are coordinates, unlike the
+        // old java.awt.Rectangle(x, y, width, height) this method was ported from. Passing
+        // width/height here made every "mobs inside the box" check miss the drawn lt/rb area.
+        Rect bounds = new Rect(mylt.x, mylt.y, myrb.x, myrb.y);
         return bounds;
     }
 
