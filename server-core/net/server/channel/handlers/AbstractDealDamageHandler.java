@@ -311,10 +311,10 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                             }
                         }
                     } else if (attack.skill == FPArchMage.FIRE_DEMON) {
-                        long duration = SECONDS.toMillis(SkillFactory.getSkill(FPArchMage.FIRE_DEMON).getEffect(player.getSkillLevel(SkillFactory.getSkill(FPArchMage.FIRE_DEMON))).getDuration());
+                        long duration = SkillFactory.getSkill(FPArchMage.FIRE_DEMON).getEffect(player.getSkillLevel(SkillFactory.getSkill(FPArchMage.FIRE_DEMON))).getDuration();
                         monster.setTempEffectiveness(Element.ICE, ElementalEffectiveness.WEAK, duration);
                     } else if (attack.skill == ILArchMage.ICE_DEMON) {
-                        long duration = SECONDS.toMillis(SkillFactory.getSkill(ILArchMage.ICE_DEMON).getEffect(player.getSkillLevel(SkillFactory.getSkill(ILArchMage.ICE_DEMON))).getDuration());
+                        long duration = SkillFactory.getSkill(ILArchMage.ICE_DEMON).getEffect(player.getSkillLevel(SkillFactory.getSkill(ILArchMage.ICE_DEMON))).getDuration();
                         monster.setTempEffectiveness(Element.FIRE, ElementalEffectiveness.WEAK, duration);
                     } else if (attack.skill == Outlaw.HOMING_BEACON || attack.skill == Corsair.BULLSEYE) {
                         StatEffect beacon = SkillFactory.getSkill(attack.skill).getEffect(player.getSkillLevel(attack.skill));
@@ -446,14 +446,14 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                                 }
                             }
                         }
-                        if (totDamageToOneMonster > 0 && attackEffect != null) {
+                        // 挑衅 hits for 0: the blow only carries the targets, so its SHOWDOWN
+                        // status must land even though there is no damage to gate on.
+                        if ((totDamageToOneMonster > 0 || attack.skill == NightLord.TAUNT) && attackEffect != null) {
                             Map<MonsterStatus, Integer> attackEffectStati = attackEffect.getMonsterStati();
                             if (!attackEffectStati.isEmpty()) {
                                 if (attackEffect.makeChanceResult()) {
-                                    // WZ `time` is in seconds, but Monster.applyStatus schedules the
-                                    // cancel against the millisecond server clock. Without this
-                                    // conversion a 2/4/6s stun expires in a few milliseconds.
-                                    monster.applyStatus(player, new MonsterStatusEffect(attackEffectStati, theSkill, null, false), attackEffect.isPoison(), SECONDS.toMillis(attackEffect.getDuration()));
+                                    // StatEffect already converted WZ `time` (seconds) to millis.
+                                    monster.applyStatus(player, new MonsterStatusEffect(attackEffectStati, theSkill, null, false), attackEffect.isPoison(), attackEffect.getDuration());
                                 }
                             }
                         }

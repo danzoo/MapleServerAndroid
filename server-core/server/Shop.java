@@ -224,7 +224,8 @@ public class Shop {
             return;
         }
         if (item.getQuantity() < slotMax) {
-            int price = (int) Math.ceil(ii.getUnitPrice(item.getItemId()) * (slotMax - item.getQuantity()));
+            // One meso per point of the projectile's attack, for every dart put back.
+            int price = ii.getWatkForProjectile(item.getItemId()) * (slotMax - item.getQuantity());
             if (c.getPlayer().getMeso() >= price) {
                 item.setQuantity(slotMax);
                 c.getPlayer().forceUpdateItem(item);

@@ -149,6 +149,19 @@ public abstract class BaseScheduler {
         dispatchRemovedEntries(Collections.singletonList(key), false);
     }
 
+    // Drops a scheduled entry without running its removal action (used when the same
+    // status is refreshed in place and its cancel packet must not be broadcast).
+    protected void discardEntry(Object key) {
+        lockScheduler();
+        try {
+            registeredEntries.remove(key);
+        } finally {
+            unlockScheduler();
+        }
+
+        dispatchRemovedEntries(Collections.singletonList(key), false);
+    }
+
     private void dispatchRemovedEntries(List<Object> toRemove, boolean fromUpdate) {
         for (SchedulerListener listener : listeners.toArray(new SchedulerListener[listeners.size()])) {
             listener.removedScheduledEntries(toRemove, fromUpdate);

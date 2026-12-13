@@ -66,6 +66,10 @@ public class MobStatusService extends BaseService {
         mobStatusSchedulers[getChannelSchedulerIndex(mapid)].interruptMobStatus(mse);
     }
 
+    public void discardMobStatus(int mapid, MonsterStatusEffect mse) {
+        mobStatusSchedulers[getChannelSchedulerIndex(mapid)].discardMobStatus(mse);
+    }
+
     private class MobStatusScheduler extends BaseScheduler {
 
         private final Map<MonsterStatusEffect, MobStatusOvertimeEntry> registeredMobStatusOvertime = new HashMap<>();
@@ -136,6 +140,10 @@ public class MobStatusService extends BaseService {
 
         public void interruptMobStatus(MonsterStatusEffect mse) {
             interruptEntry(mse);
+        }
+
+        public void discardMobStatus(MonsterStatusEffect mse) {
+            discardEntry(mse);
         }
 
         @Override

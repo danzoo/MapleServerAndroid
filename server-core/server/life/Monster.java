@@ -1185,7 +1185,15 @@ public class Monster extends AbstractLoadedLife {
                         oldEffect.removeActiveStatus(stat);
                         if (oldEffect.getStati().isEmpty()) {
                             MobStatusService service = (MobStatusService) map.getChannelServer().getServiceAccess(ChannelServices.MOB_STATUS);
-                            service.interruptMobStatus(mapid, oldEffect);
+                            // Re-casting the same skill refreshes its status. Interrupting the old
+                            // one would broadcast a cancel first, making clients blink the marker
+                            // away and back, so only drop its schedule entry.
+                            if (status.getSkill() != null && oldEffect.getSkill() != null
+                                    && status.getSkill().getId() == oldEffect.getSkill().getId()) {
+                                service.discardMobStatus(mapid, oldEffect);
+                            } else {
+                                service.interruptMobStatus(mapid, oldEffect);
+                            }
                         }
                     }
                 }
