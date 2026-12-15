@@ -6088,7 +6088,7 @@
     <string name="name" value="快枪手"/>
   </imgdir>
   <imgdir name="5201002">
-    <string name="desc" value="[最高等级 : 20]\n扔炸弹攻击敌人，根据按键时间决定射程。"/>
+    <string name="desc" value="[最高等级 : 20]\n在脚下放置炸弹，3秒后爆炸，对范围内的怪物造成伤害。"/>
     <string name="h1" value="消耗MP 15 , 伤害 45%, 攻击3只                    "/>
     <string name="h10" value="消耗MP 19 , 伤害 90%, 攻击4只                    "/>
     <string name="h11" value="消耗MP 23 , 伤害 95%, 攻击5只                    "/>
