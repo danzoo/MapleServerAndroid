@@ -558,6 +558,11 @@ public class StatEffect {
                 case Buccaneer.SPEED_INFUSION:
                     statups.add(new Pair<>(BuffStat.SPEED_INFUSION, x));
                     break;
+                // 轻羽鞋: x is the reduced falling speed (px/s); the client glides with it
+                // and plays the skill's special/finish art while the buff lasts.
+                case Gunslinger.WINGS:
+                    statups.add(new Pair<>(BuffStat.WINGS, x));
+                    break;
                 case Outlaw.HOMING_BEACON:
                 case Corsair.BULLSEYE:
                     statups.add(new Pair<>(BuffStat.HOMING_BEACON, x));

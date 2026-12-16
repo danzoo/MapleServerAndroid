@@ -1274,61 +1274,61 @@
         <imgdir name="1">
           <string name="hs" value="h1"/>
           <int name="mpCon" value="50"/>
-          <int name="time" value="5"/>
+          <int name="time" value="10"/>
           <int name="x" value="280"/>
         </imgdir>
         <imgdir name="10">
           <string name="hs" value="h10"/>
           <int name="mpCon" value="14"/>
-          <int name="time" value="5"/>
+          <int name="time" value="100"/>
           <int name="x" value="100"/>
         </imgdir>
         <imgdir name="2">
           <string name="hs" value="h2"/>
           <int name="mpCon" value="46"/>
-          <int name="time" value="5"/>
+          <int name="time" value="20"/>
           <int name="x" value="260"/>
         </imgdir>
         <imgdir name="3">
           <string name="hs" value="h3"/>
           <int name="mpCon" value="42"/>
-          <int name="time" value="5"/>
+          <int name="time" value="30"/>
           <int name="x" value="240"/>
         </imgdir>
         <imgdir name="4">
           <string name="hs" value="h4"/>
           <int name="mpCon" value="38"/>
-          <int name="time" value="5"/>
+          <int name="time" value="40"/>
           <int name="x" value="220"/>
         </imgdir>
         <imgdir name="5">
           <string name="hs" value="h5"/>
           <int name="mpCon" value="34"/>
-          <int name="time" value="5"/>
+          <int name="time" value="50"/>
           <int name="x" value="200"/>
         </imgdir>
         <imgdir name="6">
           <string name="hs" value="h6"/>
           <int name="mpCon" value="30"/>
-          <int name="time" value="5"/>
+          <int name="time" value="60"/>
           <int name="x" value="180"/>
         </imgdir>
         <imgdir name="7">
           <string name="hs" value="h7"/>
           <int name="mpCon" value="26"/>
-          <int name="time" value="5"/>
+          <int name="time" value="70"/>
           <int name="x" value="160"/>
         </imgdir>
         <imgdir name="8">
           <string name="hs" value="h8"/>
           <int name="mpCon" value="22"/>
-          <int name="time" value="5"/>
+          <int name="time" value="80"/>
           <int name="x" value="140"/>
         </imgdir>
         <imgdir name="9">
           <string name="hs" value="h9"/>
           <int name="mpCon" value="18"/>
-          <int name="time" value="5"/>
+          <int name="time" value="90"/>
           <int name="x" value="120"/>
         </imgdir>
       </imgdir>

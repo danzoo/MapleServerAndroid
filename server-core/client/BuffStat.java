@@ -107,6 +107,8 @@ public enum BuffStat {
     //end incorrect buffstats
 
     WIND_WALK(0x400000000L, true),
+    // 轻羽鞋 (5201005): value is the reduced terminal falling speed in px/s.
+    WINGS(0x100000000000L, true),
     ARAN_COMBO(0x1000000000L, true),
     COMBO_DRAIN(0x2000000000L, true),
     COMBO_BARRIER(0x4000000000L, true),

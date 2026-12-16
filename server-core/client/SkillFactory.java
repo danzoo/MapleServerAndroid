@@ -236,6 +236,7 @@ public class SkillFactory {
                 case Marauder.TRANSFORMATION:
                 case Buccaneer.SUPER_TRANSFORMATION:
                 case Corsair.BATTLE_SHIP:
+                case Gunslinger.WINGS:
                 case GM.HIDE:
                 case SuperGM.HASTE:
                 case SuperGM.HOLY_SYMBOL:
