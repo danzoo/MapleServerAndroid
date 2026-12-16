@@ -385,180 +385,240 @@
           <string name="hs" value="h1"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="11"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="10">
           <int name="damage" value="60"/>
           <string name="hs" value="h10"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="20"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="11">
           <int name="damage" value="62"/>
           <string name="hs" value="h11"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="21"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="12">
           <int name="damage" value="64"/>
           <string name="hs" value="h12"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="22"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="13">
           <int name="damage" value="66"/>
           <string name="hs" value="h13"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="23"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="14">
           <int name="damage" value="68"/>
           <string name="hs" value="h14"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="24"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="15">
           <int name="damage" value="70"/>
           <string name="hs" value="h15"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="25"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="16">
           <int name="damage" value="72"/>
           <string name="hs" value="h16"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="26"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="17">
           <int name="damage" value="74"/>
           <string name="hs" value="h17"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="27"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="18">
           <int name="damage" value="76"/>
           <string name="hs" value="h18"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="28"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="19">
           <int name="damage" value="78"/>
           <string name="hs" value="h19"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="29"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="2">
           <int name="damage" value="44"/>
           <string name="hs" value="h2"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="12"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="20">
           <int name="damage" value="80"/>
           <string name="hs" value="h20"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="30"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="21">
           <int name="damage" value="82"/>
           <string name="hs" value="h21"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="31"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="22">
           <int name="damage" value="84"/>
           <string name="hs" value="h22"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="32"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="23">
           <int name="damage" value="86"/>
           <string name="hs" value="h23"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="33"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="24">
           <int name="damage" value="88"/>
           <string name="hs" value="h24"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="34"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="25">
           <int name="damage" value="90"/>
           <string name="hs" value="h25"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="35"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="26">
           <int name="damage" value="92"/>
           <string name="hs" value="h26"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="36"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="27">
           <int name="damage" value="94"/>
           <string name="hs" value="h27"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="37"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="28">
           <int name="damage" value="96"/>
           <string name="hs" value="h28"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="38"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="29">
           <int name="damage" value="98"/>
           <string name="hs" value="h29"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="39"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="3">
           <int name="damage" value="46"/>
           <string name="hs" value="h3"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="13"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="30">
           <int name="damage" value="100"/>
           <string name="hs" value="h30"/>
           <int name="mpCon" value="24"/>
           <int name="prop" value="40"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="4">
           <int name="damage" value="48"/>
           <string name="hs" value="h4"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="14"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="5">
           <int name="damage" value="50"/>
           <string name="hs" value="h5"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="15"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="6">
           <int name="damage" value="52"/>
           <string name="hs" value="h6"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="16"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="7">
           <int name="damage" value="54"/>
           <string name="hs" value="h7"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="17"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="8">
           <int name="damage" value="56"/>
           <string name="hs" value="h8"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="18"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
         <imgdir name="9">
           <int name="damage" value="58"/>
           <string name="hs" value="h9"/>
           <int name="mpCon" value="12"/>
           <int name="prop" value="19"/>
+          <vector name="lt" x="-188" y="-65"/>
+          <vector name="rb" x="26" y="0"/>
         </imgdir>
       </imgdir>
       <imgdir name="req">
