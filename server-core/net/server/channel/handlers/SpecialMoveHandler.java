@@ -102,6 +102,37 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
         return false;
     }
 
+    /**
+     * 急速射 (5221007) and 重量炮击 (5221008) only exist while riding the battleship.
+     */
+    private static boolean requiresBattleship(int skillid) {
+        return skillid == Corsair.BATTLESHIP_CANNON || skillid == Corsair.BATTLESHIP_TORPEDO;
+    }
+
+    /**
+     * Skills usable while riding the battleship, matching the 武装 (5221006) description:
+     * 武装, 投弹攻击, 速射, 烈焰喷射, 寒冰喷射, 海鸥空袭, 章鱼炮台, 冒险岛勇士, 勇士的意志,
+     * plus 急速射/重量炮击 whose own descriptions require the battleship state.
+     */
+    private static boolean isAllowedWhileRidingBattleship(int skillid) {
+        switch (skillid) {
+            case Corsair.BATTLE_SHIP:        // 5221006 武装
+            case Gunslinger.GRENADE:         // 5201002 投弹攻击
+            case Gunslinger.GUN_BOOSTER:     // 5201003 速射
+            case Corsair.BATTLESHIP_CANNON:  // 5221007 急速射
+            case Corsair.BATTLESHIP_TORPEDO: // 5221008 重量炮击
+            case Outlaw.FLAME_THROWER:       // 5211004 烈焰喷射
+            case Outlaw.ICE_SPLITTER:        // 5211005 寒冰喷射
+            case Outlaw.GAVIOTA:             // 5211002 海鸥空袭
+            case Outlaw.OCTOPUS:             // 5211001 章鱼炮台
+            case Corsair.MAPLE_WARRIOR:      // 66601 冒险岛勇士
+            case 66602:                      // 勇士的意志
+                return true;
+            default:
+                return false;
+        }
+    }
+
     @Override
     public final void handlePacket(InPacket p, Client c) {
         Character chr = c.getPlayer();
@@ -132,6 +163,16 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
             c.sendPacket(PacketCreator.serverNotice(5, "As you used the secret skill, your energy bar has been reset."));
         }
         if (skillLevel == 0 || skillLevel != __skillLevel) {
+            return;
+        }
+
+        boolean ridingBattleship = chr.isRidingBattleship();
+        if (requiresBattleship(skillid) && !ridingBattleship) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+        if (ridingBattleship && !isAllowedWhileRidingBattleship(skillid)) {
+            c.sendPacket(PacketCreator.enableActions());
             return;
         }
 
