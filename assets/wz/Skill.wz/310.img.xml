@@ -758,6 +758,7 @@
         </imgdir>
       </imgdir>
       <int name="weapon" value="45"/>
+      <int name="knockback" value="3"/>
     </imgdir>
     <imgdir name="3101005">
       <imgdir name="ball">

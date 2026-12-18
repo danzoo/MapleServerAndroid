@@ -43,7 +43,11 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
     @Override
     public final void handlePacket(InPacket p, Client c) {
         Character chr = c.getPlayer();
-        
+        if (chr.getBuffedValue(BuffStat.DARKSIGHT) != null) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+
         /*long timeElapsed = currentServerTime() - chr.getAutobanManager().getLastSpam(8);
         if(timeElapsed < 300) {
                 AutobanFactory.FAST_ATTACK.alert(chr, "Time: " + timeElapsed);
@@ -164,11 +168,6 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
                 }
             }
         }
-        if ((chr.getSkillLevel(SkillFactory.getSkill(Rogue.DARK_SIGHT)) > 0) && chr.getBuffedValue(BuffStat.DARKSIGHT) != null) {// && chr.getBuffSource(BuffStat.DARKSIGHT) != 9101004
-            chr.cancelEffectFromBuffStat(BuffStat.DARKSIGHT);
-            chr.cancelBuffStats(BuffStat.DARKSIGHT);
-        }
-
         applyAttack(attack, chr, attackCount);
     }
 }

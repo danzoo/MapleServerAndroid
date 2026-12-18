@@ -27,6 +27,7 @@ import constants.skills.Bandit;
 import constants.skills.Beginner;
 import constants.skills.Bishop;
 import constants.skills.Bowmaster;
+import constants.skills.Brawler;
 import constants.skills.Buccaneer;
 import constants.skills.ChiefBandit;
 import constants.skills.Cleric;
@@ -221,6 +222,7 @@ public class SkillFactory {
                 case Crossbowman.CROSSBOW_BOOSTER:
                 case Marksman.BLIND:
                 case Rogue.DARK_SIGHT:
+                case Brawler.OAK_BARREL:
                 case Assassin.CLAW_BOOSTER:
                 case Assassin.HASTE:
                 case Hermit.MESO_UP:

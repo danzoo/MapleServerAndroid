@@ -201,14 +201,49 @@ public class ConsoleManager {
             System.out.println("没有匹配的命令。");
             return;
         }
+        java.util.List<desktop.console.gm.GmCmd> sorted = new java.util.ArrayList<>(list);
+        sorted.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
+        int headWidth = 0;
+        for (desktop.console.gm.GmCmd c : sorted) {
+            headWidth = Math.max(headWidth, displayWidth(gmHead(c)));
+        }
         System.out.println("GM 命令（迁移自游戏内 @/!，参数里的角色名要在线，地图id 直接给数字）:");
-        for (desktop.console.gm.GmCmd c : list) {
-            String head = c.name() + (c.usage().isEmpty() ? "" : " " + c.usage());
-            System.out.printf("  %-34s %s%n", head, c.description());
+        for (desktop.console.gm.GmCmd c : sorted) {
+            String head = gmHead(c);
+            int pad = headWidth - displayWidth(head) + 2;
+            System.out.println("  " + head + " ".repeat(pad) + c.description());
             if (c.aliases().length > 0) {
                 System.out.println("        别名: " + String.join(", ", c.aliases()));
             }
         }
+    }
+
+    private static String gmHead(desktop.console.gm.GmCmd c) {
+        return c.name() + (c.usage().isEmpty() ? "" : " " + c.usage());
+    }
+
+    // CJK characters occupy two terminal columns, so padding by String length misaligns the
+    // description column whenever a usage string contains Chinese text.
+    private static int displayWidth(String s) {
+        int width = 0;
+        for (int i = 0; i < s.length(); ) {
+            int cp = s.codePointAt(i);
+            i += java.lang.Character.charCount(cp);
+            width += isWide(cp) ? 2 : 1;
+        }
+        return width;
+    }
+
+    private static boolean isWide(int cp) {
+        return cp >= 0x1100 && (cp <= 0x115F
+                || cp == 0x2329 || cp == 0x232A
+                || (cp >= 0x2E80 && cp <= 0xA4CF && cp != 0x303F)
+                || (cp >= 0xAC00 && cp <= 0xD7A3)
+                || (cp >= 0xF900 && cp <= 0xFAFF)
+                || (cp >= 0xFE30 && cp <= 0xFE6F)
+                || (cp >= 0xFF00 && cp <= 0xFF60)
+                || (cp >= 0xFFE0 && cp <= 0xFFE6)
+                || (cp >= 0x20000 && cp <= 0x3FFFD));
     }
 
     private void cmdSaveAll(String[] args) {

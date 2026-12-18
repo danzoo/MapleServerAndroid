@@ -778,6 +778,7 @@
         </imgdir>
       </imgdir>
       <int name="weapon" value="46"/>
+      <int name="knockback" value="3"/>
     </imgdir>
   </imgdir>
 </imgdir>

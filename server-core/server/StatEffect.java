@@ -533,6 +533,11 @@ public class StatEffect {
                 case Rogue.DARK_SIGHT:
                     statups.add(new Pair<>(BuffStat.DARKSIGHT, x));
                     break;
+                case Brawler.OAK_BARREL:
+                    // 橡木伪装 grants the same stealth buff as Dark Sight. Its level data has no
+                    // `x`, and the client treats value 0 as buff absent, so send 1.
+                    statups.add(new Pair<>(BuffStat.DARKSIGHT, 1));
+                    break;
                 case Hermit.MESO_UP:
                     statups.add(new Pair<>(BuffStat.MESOUP, x));
                     break;

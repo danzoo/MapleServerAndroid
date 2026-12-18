@@ -21,6 +21,7 @@
 */
 package net.server.channel.handlers;
 
+import client.BuffStat;
 import client.Character;
 import client.Client;
 import client.Skill;
@@ -163,6 +164,12 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
             c.sendPacket(PacketCreator.serverNotice(5, "As you used the secret skill, your energy bar has been reset."));
         }
         if (skillLevel == 0 || skillLevel != __skillLevel) {
+            return;
+        }
+
+        if (chr.getBuffedValue(BuffStat.DARKSIGHT) != null
+                && skillid != Rogue.DARK_SIGHT && skillid != Brawler.OAK_BARREL) {
+            c.sendPacket(PacketCreator.enableActions());
             return;
         }
 

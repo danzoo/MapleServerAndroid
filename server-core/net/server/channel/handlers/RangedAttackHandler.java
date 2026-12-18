@@ -51,7 +51,11 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
     @Override
     public void handlePacket(InPacket p, Client c) {
         Character chr = c.getPlayer();
-        
+        if (chr.getBuffedValue(BuffStat.DARKSIGHT) != null) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+
         /*long timeElapsed = currentServerTime() - chr.getAutobanManager().getLastSpam(8);
         if(timeElapsed < 300) {
             AutobanFactory.FAST_ATTACK.alert(chr, "Time: " + timeElapsed);
