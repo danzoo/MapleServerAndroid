@@ -31,7 +31,6 @@ import client.inventory.InventoryType;
 import client.inventory.Item;
 import client.inventory.WeaponType;
 import client.status.MonsterStatusEffect;
-import constants.skills.Outlaw;
 import net.packet.InPacket;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -112,10 +111,6 @@ public final class SummonDamageHandler extends AbstractDealDamageHandler {
                 }
             }
             player.getMap().damageMonster(player, mob, damage, target.delay());
-        }
-
-        if (summon.getSkill() == Outlaw.GAVIOTA) {  // thanks Periwinks for noticing Gaviota not cancelling after grenade toss
-            player.cancelEffect(summonEffect, false, -1);
         }
     }
 
