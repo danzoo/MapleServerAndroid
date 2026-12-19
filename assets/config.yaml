@@ -207,13 +207,14 @@ server:
     #    This is what makes one deployment serve IPv4 and IPv6 clients at the same time.
     #Within each set the client's source address decides which key is used: loopback -> LOCALHOST*,
     #LAN (10/8, 172.16/12, 192.168/16, fc00::/7, fe80::/10) -> LANHOST*, otherwise -> HOST*.
-    #Leave the *6 keys empty for IPv4-only deployments. An IPv6-only client needs a real IPv6
-    #literal here; a dual-stack hostname is resolved to its AAAA record for IPv6 clients.
+    #Leave the *6 keys empty for IPv4-only deployments. Set them to "auto" to detect this machine's
+    #current global IPv6 address on every startup (prefers the stable address over temporary ones),
+    #or fill in a real IPv6 literal; a dual-stack hostname is resolved to its AAAA record for IPv6 clients.
     HOST: 127.0.0.1                 #WAN address for IPv4 clients
     LANHOST: 127.0.0.1              #LAN address for IPv4 clients
     LOCALHOST: 127.0.0.1            #Loopback address for IPv4 clients
-    HOST6:                           #WAN address for IPv6 clients, e.g. 2001:db8::1
-    LANHOST6:                        #LAN address for IPv6 clients, e.g. fd00::1:2:3:4
+    HOST6:                           #WAN address for IPv6 clients, e.g. 2001:db8::1 or auto
+    LANHOST6:                        #LAN address for IPv6 clients, e.g. fd00::1:2:3:4 or auto
     LOCALHOST6: ::1                  #Loopback address for IPv6 clients
     GMSERVER: false
 

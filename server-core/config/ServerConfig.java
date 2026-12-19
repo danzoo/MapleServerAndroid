@@ -48,7 +48,9 @@ public class ServerConfig {
     //HOST/LANHOST/LOCALHOST are used for IPv4 clients (and as the fallback for IPv6 clients when the
     //matching *6 key is empty). Keep them IPv4 literals to preserve the original four-byte packet.
     //The *6 keys are used only when the client connected over IPv6. Leave them empty to keep the
-    //historical IPv4-only behaviour. A port must NOT be appended to any of these values.
+    //historical IPv4-only behaviour; set them to "auto" to detect this machine's current global
+    //IPv6 address on every startup (the ISP prefix changes when the lease renews). A port must
+    //NOT be appended to any of these values.
     public String HOST;
     public String LANHOST;
     public String LOCALHOST;

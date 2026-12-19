@@ -38,6 +38,7 @@ import client.inventory.manipulator.CashIdGenerator;
 import client.newyear.NewYearCardRecord;
 import client.processor.npc.FredrickProcessor;
 import config.LogBackConfig;
+import config.ServerConfig;
 import config.YamlConfig;
 import constants.game.GameConstants;
 import constants.inventory.ItemConstants;
@@ -958,12 +959,45 @@ public class Server {
         return rankSystem;
     }
 
+    /**
+     * Replace "auto" HOST6/LANHOST6 values with this machine's current global IPv6 address.
+     * Runs once per startup because a new DHCPv6 lease can change the delegated /64 prefix.
+     */
+    private void resolveAutoIpv6() {
+        ServerConfig server = YamlConfig.config.server;
+        boolean host6Auto = Ipv6Detector.isAuto(server.HOST6);
+        boolean lanhost6Auto = Ipv6Detector.isAuto(server.LANHOST6);
+        if (!host6Auto && !lanhost6Auto) {
+            return;
+        }
+        String detected = Ipv6Detector.detect();
+        if (detected == null) {
+            log.warn("HOST6/LANHOST6 is set to auto but no global IPv6 address was found; "
+                    + "IPv6 clients will fall back to the IPv4 redirect address");
+            if (host6Auto) {
+                server.HOST6 = null;
+            }
+            if (lanhost6Auto) {
+                server.LANHOST6 = null;
+            }
+            return;
+        }
+        if (host6Auto) {
+            server.HOST6 = detected;
+        }
+        if (lanhost6Auto) {
+            server.LANHOST6 = detected;
+        }
+        log.info("Auto-detected global IPv6 address: {}", detected);
+    }
+
     public void init() {
         Instant beforeInit = Instant.now();
         log.info("Cosmic v" + ServerConstants.VERSION + " starting up. ");
         if (this.context != null) {
             YamlConfig.config = YamlConfig.loadConfig(this.context);
         }
+        resolveAutoIpv6();
         if (YamlConfig.config.server.SHUTDOWNHOOK) {
             Runtime.getRuntime().addShutdownHook(new Thread(shutdown(false)));
         }
