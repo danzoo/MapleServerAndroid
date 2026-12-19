@@ -3575,9 +3575,11 @@ public class PacketCreator {
     public static Packet getKeymap(Map<Integer, KeyBinding> keybindings) {
         final OutPacket p = OutPacket.create(SendOpcode.KEYMAP);
         p.writeByte(0);
-        // 160, not the original 90: ids 100-131 carry the client's 32 virtual quick-slot cells, and
-        // the packet is positional, so this has to reach as far as the client's read loop.
-        for (int x = 0; x < 160; x++) {
+        // 198, not the original 90: ids 100-131 carry the client's 32 virtual quick-slot cells,
+        // ids 132-155 the controller's 24 slots and ids 160-197 the on-screen pad's 19 layout and
+        // 19 style rows, all stored per character. The packet is positional, so this has to reach
+        // as far as the client's read loop.
+        for (int x = 0; x < 198; x++) {
             KeyBinding binding = keybindings.get(x);
             if (binding != null) {
                 p.writeByte(binding.getType());

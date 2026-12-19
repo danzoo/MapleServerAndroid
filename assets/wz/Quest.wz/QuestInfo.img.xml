@@ -4576,6 +4576,14 @@
     <int name="order" value="2"/>
     <string name="parent" value="A Spell that Seals Up a Critical Danger"/>
   </imgdir>
+  <imgdir name="2098">
+    <string name="0" value="蘑菇村的#b叁#k好像有事想拜托我……"/>
+    <string name="1" value="听#p2005#说，他需要#r10个#k#i4000019##t4000019#来做点东西。绿色蜗牛身上应该能找到这种壳。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;#i4000019##t4000019# #b#c4000019# / 10#k"/>
+    <string name="2" value="我把#b10个#t4000019##k交给了#p2005#，作为回报，他送了我#b50瓶#t2002031##k。"/>
+    <int name="area" value="20"/>
+    <string name="name" value="叁的委托"/>
+    <int name="npcIcon" value="1"/>
+  </imgdir>
   <imgdir name="2099">
     <string name="0" value="Apparently, Camila of Henesys lost something..."/>
     <string name="1" value="She was devastated that her friend, who lives far from here, sent her a letter, only to be stolen by the notorious Curse Eye&apos;s. She was crying as she asked me for help. I may have to find the letter for the sake of Camila, but where is that girl?\n\n#t4031239# #b#c4031239##k/1"/>

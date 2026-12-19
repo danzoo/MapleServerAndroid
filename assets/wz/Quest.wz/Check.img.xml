@@ -18604,6 +18604,20 @@
       <int name="npc" value="1061012"/>
     </imgdir>
   </imgdir>
+  <imgdir name="2098">
+    <imgdir name="0">
+      <int name="npc" value="2005"/>
+    </imgdir>
+    <imgdir name="1">
+      <imgdir name="item">
+        <imgdir name="0">
+          <int name="count" value="10"/>
+          <int name="id" value="4000019"/>
+        </imgdir>
+      </imgdir>
+      <int name="npc" value="2005"/>
+    </imgdir>
+  </imgdir>
   <imgdir name="2099">
     <imgdir name="0">
       <int name="lvmin" value="35"/>

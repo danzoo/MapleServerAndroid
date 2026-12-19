@@ -9079,6 +9079,22 @@
       </imgdir>
     </imgdir>
   </imgdir>
+  <imgdir name="2098">
+    <imgdir name="0">
+    </imgdir>
+    <imgdir name="1">
+      <imgdir name="item">
+        <imgdir name="0">
+          <int name="count" value="-10"/>
+          <int name="id" value="4000019"/>
+        </imgdir>
+        <imgdir name="1">
+          <int name="count" value="50"/>
+          <int name="id" value="2002031"/>
+        </imgdir>
+      </imgdir>
+    </imgdir>
+  </imgdir>
   <imgdir name="2099">
     <imgdir name="0">
       <string name="0" value="어쩌면 좋지? 중요한 편지를 잃어버렸어요. 숲에 사는 심술궂은 커즈아이들이 내 편지를 가져가버렸어. 그 편지는 먼 마을에 사는 펜팔친구가 보내 준 소중한 편지인데.. 이젠 어쩌지? 커즈아이들이 가져 간 제 편지를 찾아와 주세요. 흑흑.."/>
