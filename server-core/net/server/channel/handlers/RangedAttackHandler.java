@@ -64,6 +64,11 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
 
         AttackInfo attack = parseDamage(p, chr, true, false);
 
+        if (chr.isSkillBlockedByTransformation(attack.skill)) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+
         if (chr.getBuffEffect(BuffStat.MORPH) != null) {
             if (chr.getBuffEffect(BuffStat.MORPH).isMorphWithoutAttack()) {
                 // How are they attacking when the client won't let them?

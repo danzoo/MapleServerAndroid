@@ -167,8 +167,7 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
             return;
         }
 
-        if (chr.getBuffedValue(BuffStat.DARKSIGHT) != null
-                && skillid != Rogue.DARK_SIGHT && skillid != Brawler.OAK_BARREL) {
+        if (chr.getBuffedValue(BuffStat.DARKSIGHT) != null) {
             c.sendPacket(PacketCreator.enableActions());
             return;
         }
@@ -179,6 +178,14 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
             return;
         }
         if (ridingBattleship && !isAllowedWhileRidingBattleship(skillid)) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+        if (skillid == Marauder.SHOCKWAVE && !chr.isSkillMorphed()) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+        if (chr.isSkillBlockedByTransformation(skillid)) {
             c.sendPacket(PacketCreator.enableActions());
             return;
         }

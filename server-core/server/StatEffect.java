@@ -1684,6 +1684,11 @@ public class StatEffect {
             return false;
         }
 
+        // Dark Sight and Oak Barrel are transient stealth states; logout must not persist them.
+        if (skill && (sourceid == Rogue.DARK_SIGHT || sourceid == Brawler.OAK_BARREL)) {
+            return false;
+        }
+
         for (Pair<BuffStat, Integer> statup : statups) {
             switch (statup.getLeft()) {
                 case ARAN_COMBO:

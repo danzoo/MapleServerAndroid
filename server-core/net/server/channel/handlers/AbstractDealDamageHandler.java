@@ -150,6 +150,15 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     return;
                 }
 
+                if (attack.skill == Marauder.SHOCKWAVE && !player.isSkillMorphed()) {
+                    player.sendPacket(PacketCreator.enableActions());
+                    return;
+                }
+                if (player.isSkillBlockedByTransformation(attack.skill)) {
+                    player.sendPacket(PacketCreator.enableActions());
+                    return;
+                }
+
                 if (player.getMp() < attackEffect.getMpCon()) {
                     AutobanFactory.MPCON.addPoint(player.getAutobanManager(), "Skill: " + attack.skill + "; Player MP: " + player.getMp() + "; MP Needed: " + attackEffect.getMpCon());
                 }

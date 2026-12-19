@@ -23,6 +23,8 @@ package net.server.channel.handlers;
 
 import client.Character;
 import client.*;
+import client.inventory.InventoryType;
+import client.inventory.Item;
 import config.YamlConfig;
 import constants.game.GameConstants;
 import constants.id.MapId;
@@ -40,6 +42,12 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 
 public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
 
+    // 拳套类武器使用 148xxxx 物品编号（类别 48）。
+    private static boolean isWieldingKnuckle(Character chr) {
+        Item weapon = chr.getInventory(InventoryType.EQUIPPED).getItem((short) -11);
+        return weapon != null && ((weapon.getItemId() / 10000) % 100) == 48;
+    }
+
     @Override
     public final void handlePacket(InPacket p, Client c) {
         Character chr = c.getPlayer();
@@ -55,6 +63,14 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
         chr.getAutobanManager().spam(8);*/
 
         AttackInfo attack = parseDamage(p, chr, false, false);
+        if (attack.skill == Marauder.SHOCKWAVE && !chr.isSkillMorphed()) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+        if (chr.isSkillBlockedByTransformation(attack.skill)) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
         if (chr.getBuffEffect(BuffStat.MORPH) != null) {
             if (chr.getBuffEffect(BuffStat.MORPH).isMorphWithoutAttack()) {
                 // How are they attacking when the client won't let them?
@@ -116,7 +132,9 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
                         chr.updateComboOrbs(neworbcount);
                     }
                 }
-            } else if (chr.getSkillLevel(SkillFactory.getSkill(5110001)) > 0 && (chr.getJob().isA(Job.MARAUDER))) {
+            } else if (chr.getSkillLevel(SkillFactory.getSkill(5110001)) > 0 && isWieldingKnuckle(chr)) {
+                // 能量获得 only charges while attacking with a knuckle: normal Marauders
+                // learn it through their job, GOD/GM test characters receive it via commands.
                 for (int i = 0; i < attack.numAttacked; i++) {
                     chr.handleEnergyChargeGain();
                 }

@@ -138,6 +138,12 @@ public class Character extends AbstractCharacterObject {
     private int messengerposition = 4;
     private int slots = 0;
     private int energybar;
+    private static final long ENERGY_DECAY_IDLE_MS = 30000;
+    private static final long ENERGY_DECAY_INTERVAL_MS = 1000;
+    private static final int ENERGY_DECAY_STEP = 50;
+    private final Object energyLock = new Object();
+    private ScheduledFuture<?> energyDecayTask;
+    private long energyLastGainMs;
     private int gmLevel;
     private int ci = 0;
     private FamilyEntry familyEntry;
@@ -2094,6 +2100,36 @@ public class Character extends AbstractCharacterObject {
     public boolean isRidingBattleship() {
         Integer bv = getBuffedValue(BuffStat.MONSTER_RIDING);
         return bv != null && bv.equals(Corsair.BATTLE_SHIP);
+    }
+
+    // 超人变形 is the MORPH buff granted by Transformation / Super Transformation.
+    public boolean isSkillMorphed() {
+        int source = getBuffSource(BuffStat.MORPH);
+        return source == Marauder.TRANSFORMATION || source == Buccaneer.SUPER_TRANSFORMATION;
+    }
+
+    // 超人变身 (Transformation) locks out 双弹射击/三连射杀/橡木伪装/金手指/索命/超级变身;
+    // 超级变身 (Super Transformation) lifts that lock (and blocks 超人变身), while 金手指
+    // and 索命 exist only in it.
+    public boolean isSkillBlockedByTransformation(int skillid) {
+        int source = getBuffSource(BuffStat.MORPH);
+        if (source == Marauder.TRANSFORMATION) {
+            switch (skillid) {
+                case Pirate.DOUBLE_SHOT:
+                case Outlaw.BURST_FIRE:
+                case Brawler.OAK_BARREL:
+                case Buccaneer.SUPER_TRANSFORMATION:
+                case Buccaneer.DEMOLITION:
+                case Buccaneer.SNATCH:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        if (source == Buccaneer.SUPER_TRANSFORMATION) {
+            return skillid == Marauder.TRANSFORMATION;
+        }
+        return skillid == Buccaneer.DEMOLITION || skillid == Buccaneer.SNATCH;
     }
 
     public void announceBattleshipHp() {
@@ -6364,35 +6400,82 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void handleEnergyChargeGain() { // to get here energychargelevel has to be > 0
-        Skill energycharge = SkillFactory.getSkill(Marauder.ENERGY_CHARGE);
-        StatEffect ceffect;
-        ceffect = energycharge.getEffect(getSkillLevel(energycharge));
-        TimerManager tMan = TimerManager.getInstance();
-        if (energybar < 10000) {
-            energybar += 102;
-            if (energybar > 10000) {
-                energybar = 10000;
-            }
-            List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.ENERGY_CHARGE, energybar));
-            setBuffedValue(BuffStat.ENERGY_CHARGE, energybar);
-            sendPacket(PacketCreator.giveBuff(energybar, 0, stat));
-            sendPacket(PacketCreator.showOwnBuffEffect(energycharge.getId(), 2));
-            getMap().broadcastPacket(this, PacketCreator.showBuffEffect(id, energycharge.getId(), 2));
-            getMap().broadcastPacket(this, PacketCreator.giveForeignBuff(energybar, stat));
-        }
-        if (energybar >= 10000 && energybar < 11000) {
-            energybar = 15000;
-            final Character chr = this;
-            tMan.schedule(new Runnable() {
-                @Override
-                public void run() {
-                    energybar = 0;
-                    List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.ENERGY_CHARGE, energybar));
-                    setBuffedValue(BuffStat.ENERGY_CHARGE, energybar);
-                    sendPacket(PacketCreator.giveBuff(energybar, 0, stat));
-                    getMap().broadcastPacket(chr, PacketCreator.cancelForeignFirstDebuff(id, ((long) 1) << 50));
+        synchronized (energyLock) {
+            // Every attacked target refreshes the idle timer, including hits while
+            // already full: a full gauge stays full as long as attacks keep landing.
+            energyLastGainMs = System.currentTimeMillis();
+
+            if (energybar < 10000) {
+                energybar += 102;
+                if (energybar > 10000) {
+                    energybar = 10000;
                 }
-            }, ceffect.getDuration());
+                int sent = energybar;
+                List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.ENERGY_CHARGE, sent));
+                setBuffedValue(BuffStat.ENERGY_CHARGE, sent);
+                sendPacket(PacketCreator.giveBuff(sent, 0, stat));
+                Skill energycharge = SkillFactory.getSkill(Marauder.ENERGY_CHARGE);
+                sendPacket(PacketCreator.showOwnBuffEffect(energycharge.getId(), 2));
+                if (getMap() != null) {
+                    getMap().broadcastPacket(this, PacketCreator.showBuffEffect(id, energycharge.getId(), 2));
+                    getMap().broadcastPacket(this, PacketCreator.giveForeignBuff(id, stat));
+                }
+                if (energybar >= 10000) {
+                    energybar = 15000;
+                }
+            }
+
+            if (energybar > 0) {
+                ensureEnergyDecayTask();
+            }
+        }
+    }
+
+    private void ensureEnergyDecayTask() {
+        if (energyDecayTask != null && !energyDecayTask.isDone()) {
+            return;
+        }
+        energyDecayTask = TimerManager.getInstance().register(this::decayEnergyCharge,
+                ENERGY_DECAY_INTERVAL_MS, ENERGY_DECAY_INTERVAL_MS);
+    }
+
+    private void stopEnergyDecayTask() {
+        if (energyDecayTask != null) {
+            energyDecayTask.cancel(false);
+            energyDecayTask = null;
+        }
+    }
+
+    private void decayEnergyCharge() {
+        synchronized (energyLock) {
+            if (energybar <= 0) {
+                stopEnergyDecayTask();
+                return;
+            }
+            if (System.currentTimeMillis() - energyLastGainMs < ENERGY_DECAY_IDLE_MS) {
+                return;
+            }
+
+            if (energybar == 15000) {
+                energybar = 10000 - ENERGY_DECAY_STEP;
+            } else {
+                energybar = Math.max(0, energybar - ENERGY_DECAY_STEP);
+            }
+
+            int sent = energybar;
+            List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.ENERGY_CHARGE, sent));
+            setBuffedValue(BuffStat.ENERGY_CHARGE, sent);
+            sendPacket(PacketCreator.giveBuff(sent, 0, stat));
+            if (getMap() != null) {
+                if (sent <= 0) {
+                    getMap().broadcastPacket(this, PacketCreator.cancelForeignFirstDebuff(id, ((long) 1) << 50));
+                } else {
+                    getMap().broadcastPacket(this, PacketCreator.giveForeignBuff(id, stat));
+                }
+            }
+            if (sent <= 0) {
+                stopEnergyDecayTask();
+            }
         }
     }
 
@@ -9555,7 +9638,15 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void setEnergyBar(int set) {
-        energybar = set;
+        synchronized (energyLock) {
+            energybar = set;
+            energyLastGainMs = System.currentTimeMillis();
+            if (energybar > 0) {
+                ensureEnergyDecayTask();
+            } else {
+                stopEnergyDecayTask();
+            }
+        }
     }
 
     public void setEventInstance(EventInstanceManager eventInstance) {
