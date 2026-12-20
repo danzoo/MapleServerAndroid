@@ -8964,6 +8964,10 @@ public class Character extends AbstractCharacterObject {
                 values.put("maxmp", maxmp);
                 values.put("level", level);
                 values.put("ap", remainingAp);
+                values.put("equipslots", getSlots(1));
+                values.put("useslots", getSlots(2));
+                values.put("setupslots", getSlots(3));
+                values.put("etcslots", getSlots(4));
 
                 StringBuilder sps = new StringBuilder();
                 for (int j : remainingSp) {
