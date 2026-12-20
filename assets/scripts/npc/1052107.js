@@ -46,10 +46,10 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            cm.sendAcceptDecline("This is a small lamp with a switch. Would you like to turn it on?");
+            cm.sendAcceptDecline("深沉的黑暗中，有一处微弱的亮光闪烁着。");
             return;
         } else if (status == 1) {
-            cm.weakenAreaBoss(5090000, "You have turned the lamp on. Shade's strength will rapidly weaken due to the light.");
+            cm.weakenAreaBoss(5090000, "你已经点着了灯。在灯光下，谢尔德的力量会迅速减弱。");
         }
 
         cm.dispose();

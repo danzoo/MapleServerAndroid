@@ -21,7 +21,7 @@
 */
 status = -1;
 //Need more questions.
-quest = ["Which of these NPC's will you NOT see at Ellinia of Victoria Island#b\r\n#L0#Shane\r\n#L1#Francois\r\n#L2#Grendel the Really Old\r\n#L3#Arwen the Fairy\r\n#L4#Roel", "Which of these monsters will you NOT be facing at Ossyria...?#b\r\n#L0#White Fang\r\n#L1#Croco\r\n#L2#Yeti\r\n#L3#Lycanthrope\r\n#L4#Luster Pixie", "Which of these monsters have the highest level...?#b\r\n#L0#Octopus\r\n#L1#Ribbon Pig\r\n#L2#Green Mushroom\r\n#L3#Axe Stump\r\n#L4#Bubbling", "In MapleStory, which of these pairings of potion/results doesn't match...?#b\r\n#L0#Holy Water - Recover from the state of being cursed or sealed up.\r\n#L1#Sunrise Dew - Recover MP 3000\r\n#L2#Hamburger - Recover HP 400\r\n#L3#Salad - Recover MP 200\r\n#L4#Blue Potion - Recover MP 100", "Which of these NPC's have NOTHING to do with pets...?#b\r\n#L0#Cloy\r\n#L1#Mar the Fairy\r\n#L2#Trainer Frod\r\n#L3#Vicious\r\n#L4#Doofus"];
+quest = ["以下哪位NPC不会出现在金银岛的魔法密林？#b\r\n#L0#赛恩\r\n#L1#弗兰索瓦\r\n#L2#老汉斯\r\n#L3#妖精艾温\r\n#L4#露尔", "在神秘岛你遇不到以下哪种怪物……？#b\r\n#L0#白牙怪\r\n#L1#鳄鱼\r\n#L2#雪人\r\n#L3#狼人\r\n#L4#星光精灵", "以下哪种怪物等级最高……？#b\r\n#L0#章鱼\r\n#L1#漂漂猪\r\n#L2#绿蘑菇\r\n#L3#斧木妖\r\n#L4#绿水灵", "在冒险岛中，以下哪组药水与效果不匹配……？#b\r\n#L0#圣水 - 解除诅咒或封印状态。\r\n#L1#清晨之露 - 恢复3000 MP\r\n#L2#汉堡包 - 恢复400 HP\r\n#L3#沙拉 - 恢复200 MP\r\n#L4#蓝色药水 - 恢复100 MP", "以下哪个NPC与宠物毫无关系……？#b\r\n#L0#科洛伊\r\n#L1#妖精玛丽\r\n#L2#驯兽师弗罗德\r\n#L3#比休斯\r\n#L4#杜弗斯"];
 ans = [4, 1, 3, 1, 3];
 rand = parseInt(Math.random() * quest.length);
 
@@ -29,13 +29,13 @@ function start() {
     if (cm.getPlayer().gotPartyQuestItem("JBQ") && !cm.haveItem(4031058)) {
         if (cm.haveItem(4005004)) {
             if (!cm.canHold(4031058)) {
-                cm.sendNext("Have a free ETC slot available before accepting this trial.");
+                cm.sendNext("在接受这个试炼之前，请确保背包的其他栏拥有一个空位。");
             } else {
-                cm.sendNext("Alright... I'll be testing out your wisdom here. Answer all the questions correctly, and you will pass the test BUT, if you even lie to me once, then you'll have to start over again ok, here we go.");
+                cm.sendNext("好的...我将会在这里测试你的智慧。正确地回答所有问题，你就可以通过测试。但只要你答错一回，就必须从头来过。好的，让我们开始吧。");
                 return;
             }
         } else {
-            cm.sendNext("Bring me a #b#t4005004##k to proceed with the questions.");
+            cm.sendNext("带一个#b#t4005004##k来，我才能继续提问。");
         }
     }
     cm.dispose();
@@ -52,7 +52,7 @@ function action(mode, type, selection) {
     }
     if (status > 0) {
         if (selection != ans[rand]) {
-            cm.sendNext("You have failed the question.");
+            cm.sendNext("这道题答错了。");
             cm.dispose();
             return;
         }
@@ -61,10 +61,10 @@ function action(mode, type, selection) {
         rand = parseInt(Math.random() * quest.length);
     }
     if (status <= 4) {
-        cm.sendSimple("Here's the " + (status + 1) + (status == 0 ? "st" : status == 1 ? "nd" : status == 2 ? "rd" : "th") + " question. " + quest[rand]);
+        cm.sendSimple("这是第 " + (status + 1) + (status == 0 ? "" : status == 1 ? "" : status == 2 ? "" : "") + " 题。" + quest[rand]);
         quest[rand] = "";
     } else {
-        cm.sendOk("Alright. All your answers have been proven as the truth. Your wisdom has been proven.\r\nTake this necklace and go back.");
+        cm.sendOk("好的，你答对了所有问题。你的智慧得到了证实。\r\n带着这串项链回去吧。");
         cm.gainItem(4031058, 1);
         cm.dispose();
     }

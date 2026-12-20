@@ -27,12 +27,12 @@ var rolled = 0;
 
 function start(mode, type, selection) {
     if (!cm.isQuestStarted(2186)) {
-        cm.sendOk("Just a pile of boxes, nothing special...");
+        cm.sendOk("一堆木箱而已，没什么特别的...");
         cm.dispose();
         return;
     }
 
-    cm.sendNext("Do you want to obtain a glasses?");
+    cm.sendNext("想捡起这副眼镜吗？");
 }
 
 function action(mode, type, selection) {
@@ -47,7 +47,7 @@ function action(mode, type, selection) {
             cm.gainItem(4031855, 1);
         }
     } else {
-        cm.sendOk("You #balready have#k the glasses that was here!");
+        cm.sendOk("你已经找到一副眼镜了。");
     }
 
     cm.dispose();

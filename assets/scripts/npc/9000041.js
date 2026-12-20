@@ -64,7 +64,7 @@ function action(mode, type, selection) {
         if (res > -1) {
             cm.sendOk("交易完成！这次你收到#r" + cm.numberWithCommas(res) + "金币#k。");
         } else {
-            cm.sendOk("你的道具栏里没有名叫‘" + name + "’的#b" + options[selectedType] + "#k！");
+            cm.sendOk("你的道具栏里没有名叫‘" + name + "’的#b" + options[selectedType] + "#k栏里没有#b'");
         }
 
         cm.dispose();

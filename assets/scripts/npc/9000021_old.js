@@ -5,12 +5,12 @@
  */
 
 var status = -1;
-var ask = "Oh, I see you've grown stronger! Do you wish to job advance?";
+var ask = "哦，我看你变强了！想要转职吗？";
 var job;
 var koc = [];
 
 function start() {
-    cm.sendNext("Hey #e#h ##n, I'm the Aran & Cygnus Job Advancer.");
+    cm.sendNext("嘿 #e#h ##n，我是战神与冒险骑士团转职教官。");
 }
 
 function action(m, t, s) {
@@ -29,7 +29,7 @@ function action(m, t, s) {
                 for (var i = 1; i < 6; i++) {
                     koc.push(cm.getJobId() + 100 * i);
                 }
-                var list = "What class of Cygnus Knight do you wish to advance to?";
+                var list = "你想转职成哪一种冒险骑士团职业？";
                 for (var k = 0; k < koc.length; k++) {
                     list += "\r\n#L" + k + "#" + cm.getJobName(koc[k]) + "#l";
                 }

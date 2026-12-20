@@ -41,7 +41,7 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            cm.sendOk("I'm bored! Someone come play with me!");
+            cm.sendOk("好无聊，有人陪我玩一会儿吗？");
             cm.dispose();
         }
     }

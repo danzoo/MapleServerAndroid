@@ -36,7 +36,7 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("Did you know, they say someone from the sewers has been trying to #rdevelop a magic powder that let's one to grow#k, isn't that nice?");
+            qm.sendNext("你知道吗,我听说下水道里有人正在研究一种 #r促进生长的神奇粉末#k,好像很厉害的样子?");
         } else if (status == 1) {
             qm.forceCompleteQuest();
             qm.gainExp(7000);

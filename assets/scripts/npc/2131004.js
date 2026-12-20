@@ -3,6 +3,6 @@ function start() {
 }
 
 function action(mode, type, selection) {
-    cm.sendNext("Zzzzz...");
+    cm.sendNext("呼噜噜……");
     cm.dispose();
 }

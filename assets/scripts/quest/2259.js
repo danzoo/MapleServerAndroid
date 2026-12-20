@@ -36,7 +36,7 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("Ok, meet me at #b#m260020700##k for your information. To reach there, follow #reast#k from here until you reach #rMagatia#k, I will be there. Now go.");
+            qm.sendNext("好的，我们在#b#m260020700##k见面吧. 要到达那里, 请跟从#雷斯特#k到达#r玛加提亚#k,我会在那里等你，现在出发吧.");
         } else {
             qm.forceStartQuest();
             qm.dispose();
@@ -61,11 +61,11 @@ function end(mode, type, selection) {
 
         if (status == 0) {
             if (qm.getMapId() == 260020000) {
-                qm.sendNext("Eh you're still here? To reach #b#m260020700##k, follow #reast#k from here until you reach #rMagatia#k, I will be there. Now go.");
+                qm.sendNext("好的，我们在#b#m260020700##k见面吧. 要到达那里, 请跟从#雷斯特#k到达#r玛加提亚#k,我会在那里等你，现在出发吧.");
                 return;
             }
 
-            qm.sendNext("Oh there you are. There're no Meerkat's nearby, so there probably is no eavesdropping around here. Very well, you must be fit to go to the #rMushroom Castle#k. Talk to me once you've got #blevel 30#k.");
+            qm.sendNext("哦，给你。这附近应该没有狸猫偷听了。对了，如果你要去#r蘑菇城堡#k的话.起码要达到#b30级#k.");
             qm.forceCompleteQuest();
         } else if (status == 1) {
             qm.dispose();

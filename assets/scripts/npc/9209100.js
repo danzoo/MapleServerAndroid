@@ -29,9 +29,9 @@ function action(mode, type, selection) {
 
         if (status == 0) {
             if (playerNearby(cm.getPlayer().getPosition(), cm.getMap().getPortal("chimney01").getPosition())) {
-                cm.sendOk("Hey, hey~~ Please don't go sneaking into someone else's house without permission, you don't want to get a naughty remark on Santa's list this year, do you?");
+                cm.sendOk("吼吼吼~~祝你度过一个健康、充实、幸福的新年！");
             } else {
-                cm.sendOk("Hohoho~~ have you a Great Year full of health, realization and happiness!");
+                cm.sendOk("呵呵呵~~ 祝你新的一年身体健康、梦想成真、幸福快乐！");
             }
         } else {
             cm.dispose();

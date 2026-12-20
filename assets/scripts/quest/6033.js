@@ -40,12 +40,12 @@ function end(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("Hm, so you claim to have brought the #b#t4260003##k? Ok, let's take a look into it.");
+            qm.sendNext("嗯，所以你想制作#b#t4260003##k吗?好吧，我们来看看。");
         } else if (status == 1) {
             if (qm.getQuestProgressInt(6033) == 1 && qm.haveItem(4260003, 1)) {
-                qm.sendNextPrev("You indeed have crafted a fine piece of Monster Crystal, I see. You passed! Now, I shall teach you the next steps of the Maker skill. Keep the monster crystal with you as well, it's your work.");
+                qm.sendNextPrev("我明白了，你真的做了一块很好的怪物水晶。你通过了！现在，我将教你创造技能的下一步。请把怪物水晶随身带着。");
             } else {
-                qm.sendNext("Hey, what's wrong? I did tell you to make a monster crystal to pass my test, didn't I? Buying one or crafting before the start of the test is NOT part of the deal. Go craft me an #b#t4260003##k.");
+                qm.sendNext("嘿，怎么了？我告诉过你做一个怪物水晶来通过我的测试，不是吗？在测试开始前去购买一个或手工制作一个。去弄一个#b#t4260003##k.");
                 qm.dispose();
 
             }

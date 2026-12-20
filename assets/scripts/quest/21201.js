@@ -24,11 +24,11 @@ var status = -1;
 
 function end(mode, type, selection) {
     if (mode == -1) {
-        qm.sendNext("Hey! At least say you tried!");
+        qm.sendNext("至少你尝试过了...");
         qm.dispose();
     } else {
         if (mode == 0 && type > 0) {
-            qm.sendNext("Hey! At least say you tried!");
+            qm.sendNext("喂！至少要说你尝试过啊！");
             qm.dispose();
             return;
         }
@@ -40,26 +40,26 @@ function end(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("First you promise to defeat the Black Mage and make me a famous weapon, then you abandon me for hundreds of years, and now you're telling me you don't remember who I am? What the...?! Do you think I will let you get away with that? You're the one who begged and pined for me!");
+            qm.sendNext("当初你说要打败黑法师，让我成为最强的矛。在那之后又抛弃了我数百年，现在却说不记得我了？！你以为我会放过你吗？我一定要宰了你！");
         }//Giant Polearm
         else if (status == 1) {
-            qm.sendNextPrev("I did tell #p1203000# to make a pole arm for me if I could prove my worth.", 2);
+            qm.sendNextPrev("我确实告诉 #p1203000# ，如果我能证明自己的价值，就给我做一个长矛。", 2);
         } else if (status == 2) {
-            qm.sendNextPrev("After all that begging, shouldn't you treat me with a little more love and respect? Ya know, a weapon like me's a rare and wonderful thing. I am the ultimate #p1201001# that can help you defeat the Black Mage. How could you ditch me for hundreds of years?");
+            qm.sendNextPrev("我帮你搞定了黑法师，你就不该对我多一点爱与尊重吗？像我这样的稀世武器 #p1201001# 还救过你的命。你却扔下我几百年？");
         } else if (status == 3) {
-            qm.sendNextPrev("Hey, I never begged for you.", 2);
+            qm.sendNextPrev("我可没求过你", 2);
         } else if (status == 4) {
-            qm.sendNextPrev("What? You never begged for me? Ha! #p1203000# told me you got on your knees, begged for me in tears, and... Wait a sec. Aran! Did you just remember who I am?");
+            qm.sendNextPrev("什么？你没求过我？#p1203000# 告诉我当时你跪下来，流着泪向我乞求……战神，我的好伙计！你好好想一想，行吗？");
         } else if (status == 5) {
-            qm.sendNextPrev("Maybe a little bit...", 2);
+            qm.sendNextPrev("欸！？等等...你是天地间最吊的武器，你是吊矛！！", 2);
         } else if (status == 6) {
-            qm.sendNextPrev("Aran, it is you! *Sniff sniff* Wait, *ahem* I didn't get emotional, it's just allergies. I know the Black Mage has stripped you of your abilities so you probably don't even have the strength to lift me... but at least you remember me! I'm glad that your memory's starting to return.");
+            qm.sendNextPrev("对对！终于！！太好了……！等等……我知道了，黑法师的诅咒对你影响太大了，让你现在这副样子……而且脑子也不好使了，不过你还记得我！说明记忆开始慢慢恢复了，酷！");
         } else if (status == 7) {
-            qm.sendAcceptDecline("Even though you've lost your memory, you're still my master. You endured some very tough training in the past, and I'm sure your body still remembers the skills you got through those hard times. Alright, I'll restore your abilities!");
+            qm.sendAcceptDecline("兄弟，就算你失去了记忆，既然你能认出我来，那你就还是我的好兄弟。我们可以进行艰苦的训练，找回你当年的男子气概。你兄弟战神在此！");
         } else if (status == 8) {
             if (!qm.isQuestCompleted(21201)) {
                 if (!qm.canHold(1142130)) {
-                    qm.sendOk("Wow, your #bequip#k inventory is full. I need you to make at least 1 empty slot to complete this quest.");   // thanks MedicOP for finding an issue here
+                    qm.sendOk("你的#b背包#k满了。至少需要一个空位来完成这个任务。");   // thanks MedicOP for finding an issue here
                     return;
                 }
 
@@ -77,7 +77,7 @@ function end(mode, type, selection) {
                 qm.completeQuest();
             }
 
-            qm.sendNext("Your level isn't what it used to be back in your glory days, so I can't restore all of your old abilities. But the few I can restore should help you level up faster. Now hurry up and train so you can return to the old you.");
+            qm.sendNext("恢复需要过程，一步一步来。坚持住，重振雄风！");
         } else if (status == 9) {
             qm.dispose();
         }

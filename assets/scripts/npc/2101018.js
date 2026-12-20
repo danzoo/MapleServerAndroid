@@ -31,7 +31,7 @@ status = -1;
 
 function start() {
     if ((cm.getPlayer().getLevel() < 19 || cm.getPlayer().getLevel() > 30) && !cm.getPlayer().isGM()) {
-        cm.sendNext("You're not between level 20 and 30. Sorry, you may not participate.");
+        cm.sendNext("很抱歉。你的等级不在20~30之间，无法参加。");
         cm.dispose();
         return;
     }
@@ -54,12 +54,12 @@ function action(mode, type, selection) {
         }
     }
     if (status == 0) {
-        cm.sendNext("I have prepared a huge festival here at Ariant for the great fighters of MapleStory. It's called #bThe Ariant Coliseum Challenge#k.");
+        cm.sendNext("好，我现在就送你去竞技场。希望看到你在赛场上无往不利！");
     } else if (status == 1) {
-        cm.sendNextPrev("The Ariant Coliseum Challenge is a competition that matches the skills of monster combat against others. In this competition, your object isn't to hunt the monster;  rather, you need to #beliminate a set amount of HP from the monster, followed by absorbing it with a jewel#k. #bThe fighter that ends up with the most jewels will win the competition.#k");
+        cm.sendNextPrev("阿里安特角斗场挑战赛是一项比拼怪物战斗技巧的竞赛。比赛中你的目标不是猎杀怪物，而是要#b从怪物身上削减一定量的 HP，再用宝石吸收它#k。#b最终拥有最多宝石的斗士将赢得比赛。#k");
     } else if (status == 2) {
-        cm.sendSimple("If you are a strong and brave warrior from #bPerion#k, training under Dances With Balrogs, then are you interested in participating in The Ariant Coliseum Challenge?!\r\n#b#L0# I'd love to participate in this great competition.#l");
+        cm.sendSimple("如果你是来自#b勇士部落#k、在武术教练门下修炼的强壮勇敢的战士，那么你有没有兴趣参加阿里安特角斗场挑战赛？！\r\n#b#L0# 我很想参加这场精彩的比赛。#l");
     } else if (status == 3) {
-        cm.sendNext("Okay, now I'll send you to the battle arena. I'd like to see you emerge victorious!");
+        cm.sendNext("好的，我现在就送你去竞技场。希望看到你凯旋而归！");
     }
 }

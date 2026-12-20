@@ -54,32 +54,32 @@ function action(mode, type, selection) {
         if (status == 0) {
             if ((cm.getPlayer().getLevel() < minLevel)) {
                 cm.warp(211042300);
-                cm.sendOk("Please come back when you're prepared for the battle. You should not be here yet.");
+                cm.sendOk("等你准备好挑战时再来吧。你现在还不该来这里。");
                 cm.dispose();
                 return;
             }
-            cm.sendSimple("The battle to defeat Zakum begins here. What would you like to do? #b\r\n#L0#Start a new Zakum Battle#l\r\n#L1#Join your group's Zakum Battle#l");
+            cm.sendSimple("讨伐扎昆的战斗从这里开始。有什么事要做？#b\r\n#L0#开始新的扎昆战斗#l\r\n#L1#加入队伍正在进行的扎昆战斗#l");
         } else if (status == 1) {
             state = selection;
             if (selection == 0) {
-                cm.sendGetText("In order to start the Zakum Battle, you need to choose a name for your instance.  This is the password that lets your members join, so tell it to everybody who wants to participate in the battle.");
+                cm.sendGetText("要开始扎昆之战，你需要为这次远征起个名字。这就是让队员加入的密码，请告诉所有想参战的人。");
             } else if (selection == 1) {
-                cm.sendGetText("In order to join a Zakum Battle, you need to enter the password.  If you don't know what it is, please ask the person leading the battle.");
+                cm.sendGetText("要加入扎昆之战，你需要输入密码。如果不知道密码，请询问发起战斗的人。");
             }
 
         } else if (status == 2) {
             var em = cm.getEventManager("ZakumBattle");
             var passwd = cm.getText();
             if (em == null) {
-                cm.sendOk("This trial is currently under construction.");
+                cm.sendOk("这个试炼目前还在建设中。");
             } else {
                 if (state == 0) { // Leader
                     if (getEimForString(em, passwd) != null) {
-                        cm.sendOk("You may not use that password.");
+                        cm.sendOk("不能使用这个密码。");
                     } else { // start Zakum Battle
                         //var em = cm.getEventManager("Zakum" + passwd);
                         if (!em.startInstance(cm.getPlayer())) {
-                            cm.sendOk("A party is already registered in this instance.");
+                            cm.sendOk("这个副本中已经登记了一支队伍。");
                         }
 
                         cm.dispose();
@@ -89,16 +89,16 @@ function action(mode, type, selection) {
                 if (state == 1) { // Member
                     var eim = getEimForString(em, passwd);
                     if (eim == null) {
-                        cm.sendOk("There is currently no battle registered under that name.");
+                        cm.sendOk("目前没有以该名称登记的战斗。");
                     } else {
                         if (eim.getProperty("canEnter").toLowerCase() == "true") {
                             if (eim.getPlayers().size() < maxPlayers) {
                                 eim.registerPlayer(cm.getPlayer());
                             } else {
-                                cm.sendOk("I'm sorry, but that battle is currently full.  Please wait to join another one.");
+                                cm.sendOk("抱歉，这场战斗目前人数已满。请等待加入其他战斗。");
                             }
                         } else {
-                            cm.sendOk("I'm sorry, but that battle is currently in progress.  Please return later.");
+                            cm.sendOk("抱歉，这场战斗目前正在进行中。请稍后再来。");
                         }
                     }
                 }

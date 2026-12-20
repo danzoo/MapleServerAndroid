@@ -6,7 +6,7 @@ function end(mode, type, selection) {
         qm.dispose();
     } else {
         if (status == 0) {
-            qm.sendOk("Great! You managed to get the herb I need. As a #btoken of gratitude#k, take this item to help on your journey.");
+            qm.sendOk("太好了！你弄到了我需要的药草。为了#b表示感谢#k,送给你这个吧。");
         } else if (status == 1) {
             importPackage(Packages.client.inventory);
             if (qm.getPlayer().getInventory(InventoryType.USE).getNumFreeSlot() >= 2) {
@@ -43,7 +43,7 @@ function end(mode, type, selection) {
 
                 qm.dispose();
             } else {
-                qm.sendOk("Could you make #b2 slots available#k on your USE inventory before receiving your reward?");
+                qm.sendOk("需要提供#b2个#k消耗栏空间来按接收奖励。");
             }
         } else if (status == 2) {
             qm.dispose();

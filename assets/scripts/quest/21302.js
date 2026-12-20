@@ -26,19 +26,19 @@ function end(mode, type, selection) {
     status++;
     if (mode != 1) {
         if (mode == 0 && type == 1) {
-            qm.sendNext("Hey! At least say you tried!");
+            qm.sendNext("嘿！至少你试过了!");
         }
         qm.dispose();
         return;
     }
     if (status == 0) {
-        qm.sendNext("Wait.. Isn't that.. Did you remember how to make Red Jade?\r\nWow... you may be stupid and prone to amnesia, but this is why I can't abandon you. Now give me the jade!"); //Giant Polearm
+        qm.sendNext("（要不要再组织一下去冰里重新挖一个战神呢...？）\r\n啊，怎么样了。。。我的好伙计，红玉的事情搞定了吗？"); //Giant Polearm
     } else if (status == 1) {
-        qm.sendNextPrev("Okay, now that I have the Red Jade back on, let me work on reawakening more of your abilities. I mean, your level's gone much higher since the last time we met, so I am sure I can work my magic a bit more this time!");
+        qm.sendNextPrev("终于！好！现在我重新安上红玉了，让我来唤醒你更多的能力。自从我们上次见面以来，你的水平提高了不少，所以我相信这次还能有提升的空间！");
     } else if (status == 2) {
         if (!qm.isQuestCompleted(21302)) {
             if (!qm.canHold(1142131)) {
-                qm.sendOk("Wow, your #bequip#k inventory is full. I need you to make at least 1 empty slot to complete this quest.");
+                qm.sendOk("哇，您的 #b装备#k 背包满了。我需要至少1个空位.");
                 qm.dispose();
                 return;
             }
@@ -58,7 +58,7 @@ function end(mode, type, selection) {
             qm.completeQuest();
         }
 
-        qm.sendNext("Come on, keep training so you can get all your abilities back, and that way we can explore together once more!");
+        qm.sendNext("来吧，继续训练，这样就能解锁你自己的全部能力，回头见，兄弟！");
     } else if (status == 3) {
         qm.dispose();
     }

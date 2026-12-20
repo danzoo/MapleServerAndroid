@@ -25,6 +25,6 @@
     @author wejrox
 */
 function start() {
-    cm.sendOk("... I came from distant planes to assist the fight against the #rBlack Magician#k. Right now I search my master, have you seen him?");
+    cm.sendOk("GM未开启转生功能");
     cm.dispose();
 }

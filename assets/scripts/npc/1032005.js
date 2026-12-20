@@ -33,7 +33,7 @@ var status = 0;
 var cost = 10000;
 
 function start() {
-    cm.sendNext("Hi there! This cab is for VIP customers only. Instead of just taking you to different towns like the regular cabs, we offer a much better service worthy of VIP class. It's a bit pricey, but... for only 10,000 mesos, we'll take you safely to the \r\n#bAnt Tunnel#k.");
+    cm.sendNext("你好！本出租车仅供贵宾乘坐。与搭载客人往来于城镇间的普通出租车不同，我们会提供贵宾级的服务。虽然有些昂贵，但...只要10,000金币，我们就可以安全地将您送到 \r\n蚂蚁广场#k。");
 }
 
 function action(mode, type, selection) {
@@ -42,16 +42,16 @@ function action(mode, type, selection) {
         cm.dispose();
         return;
     } else if (mode == 0) {
-        cm.sendOk("This town also has a lot to offer. Find us if and when you feel the need to go to the Ant Tunnel Park.");
+        cm.sendOk("这个城镇也有很多可以游览的去处。如果您有前往蚂蚁洞广场的想法，请联系我们。");
         cm.dispose();
         return;
     }
     if (status == 1) {
-        cm.sendYesNo(cm.getJobId() == 0 ? "We have a special 90% discount for beginners. The Ant Tunnel is located deep inside in the dungeon that's placed at the center of the Victoria Island, where the 24 Hr Mobile Store is. Would you like to go there for #b1,000 mesos#k?" : "The regular fee applies for all non-beginners. The Ant Tunnel is located deep inside in the dungeon that's placed at the center of the Victoria Island, where 24 Hr Mobile Store is. Would you like to go there for #b10,000 mesos#k?");
+        cm.sendYesNo(cm.getJobId() == 0 ? "我们对新人提供 1折 的特别优惠。蚂蚁洞广场位于金银岛幽深的地下洞穴中，有间24小时便利店在那里常年开张。想要支付 #b1,000 金币#k 前往那里吗？" : "新手之外的职业将适用正常费用。蚂蚁洞广场位于金银岛幽深的地下洞穴中，有间24小时便利店在那里常年开张。想要支付 #b1,000 金币#k 前往那里吗？");
         cost /= ((cm.getJobId() == 0) ? 10 : 1);
     } else if (status == 2) {
         if (cm.getMeso() < cost) {
-            cm.sendNext("It looks like you don't have enough mesos. Sorry but you won't be able to use this without it.")
+            cm.sendNext("看起来您没有足够的金币。这样的话，我们无法为您提供服务。")
         } else {
             cm.gainMeso(-cost);
             cm.warp(105070001);

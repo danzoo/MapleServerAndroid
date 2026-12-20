@@ -10,10 +10,10 @@ function start(mode, type, selection) {
         status++;
     }
     if (status == 0) {
-        qm.sendAcceptDecline("Your #bDad#k forgot his Lunch Box when he left for the farm this morning. Will you #bdeliver this Lunch Box#k to your Dad in #b#m100030300##k, honey?");
+        qm.sendAcceptDecline("你 #b爸爸#k 他早上去农场的时候忘记带午餐盒了.你帮忙把 #b午餐盒#k 带过去 #b#m100030300##k 给他吧！");
     } else if (status == 1) {
         if (mode == 0 && type == 15) {//decline
-            qm.sendNext("Good kids listen to their mothers. Now, Evan, be a good kid and talk to me again.");
+            qm.sendNext("好孩子要听妈妈的话. 三明治不是白白给你吃的,你最好再问我一次然后点接受.");
             qm.dispose();
         } else {
             if (!qm.isQuestStarted(22003)) {
@@ -22,10 +22,10 @@ function start(mode, type, selection) {
                 }
                 qm.forceStartQuest();
             }
-            qm.sendNext("Heehee, my Evan is such a good kid! Head #bleft after you exit the house#k. Rush over to your dad. I'm sure he's starving.");
+            qm.sendNext("嗯嗯, 真是我的好孩子! 快拿着这个 #b午餐盒#k 去给你爸爸吧.我在这都能听到他肚子叫的声音.");
         }
     } else if (status == 2) {
-        qm.sendNextPrev("Come back to me if you happen to lose the Lunch Box. I'll make his lunch again.");
+        qm.sendNextPrev("如果你不小心弄丢了饭盒，请回来找我。我再给他做份午饭.");
     } else if (status == 3) {
         qm.sendImage("UI/tutorial/evan/5/0");
         qm.dispose();

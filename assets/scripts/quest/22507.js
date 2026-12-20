@@ -10,49 +10,49 @@ function start(mode, type, selection) {
         status++;
     }
     if (status == 0) {
-        qm.sendNext("I knew it! I knew we were connected, master! When you get stronger, I get stronger, too. And when I get stronger, you can use my strength! That's our pact. I knew I picked a good master!");
+        qm.sendNext("我就知道!我们之间肯定是有某种联系的! 当你变强的时候,我也会跟着变强.而当我变强的同时也会增强你的力量! 这是我们的某种契约. 我就知道我选对了大佬!");
     } else if (status == 1) {
-        qm.sendNextPrev("#bI see. How did we end up in this pact anyway?", 2);
+        qm.sendNextPrev("#b原来如此!那我们是怎么达成契约的?", 2);
     } else if (status == 2) {
-        qm.sendNextPrev("I don't know. I was just an egg. I can't really remember...though I faintly recall you, master, walking toward me in a foggy forest. I remember your surprise upon seeing me. And I was calling out to you in return.");
+        qm.sendNextPrev("我也不知道. 我真的想不起来了...我只是隐隐约约记得, 当时你在迷雾森林里看到我时很惊讶. 紧接着我对你呼喊...");
     } else if (status == 3) {
-        qm.sendNextPrev("#b#b(Wait! That sounds just like that one dream you had... Did the two of you meet in a dream? Is it possible that the giant Dragon you saw in that dream was...#p1013000#?)", 2);
+        qm.sendNextPrev("#b#b(等等! 这听起来像你曾经做过的一个梦... 难道你们曾经在梦中相遇? 有没有可能当时你看到的那条巨龙就是...#p1013000#?)", 2);
     } else if (status == 4) {
-        qm.sendNextPrev("Master, you and I are one in spirit. I knew it the moment I saw you. That's why I wanted to make the pact with you. No one else. You had to pay the price I set, of course.");
+        qm.sendNextPrev("大佬, 你和我之间是有着命运的羁绊的. 我们命中注定相遇并彼此吸引. 所以当时才会有那种奇怪的感觉。");
     } else if (status == 5) {
-        qm.sendNextPrev("#bI paid a price?", 2);
+        qm.sendNextPrev("#b奇怪的感觉?", 2);
     } else if (status == 6) {
-        qm.sendNextPrev("Don't you remember? When you recognized me and touched me? That was the one condition I set. The moment you touched my egg, you and I became one in spirit.");
+        qm.sendNextPrev("你不记得了吗? 当时你看到我然后碰了我一下, 就是那一瞬间我们在精神上融为了一体.");
     } else if (status == 7) {
-        qm.sendNextPrev("#bOne in...spirit?", 2);
+        qm.sendNextPrev("#b融为了...一体?", 2);
     } else if (status == 8) {
-        qm.sendNextPrev("Yes! The Spirit Pact! You and I have seperate bodies, but we share one spirit. That's why you get stronger when I get stronger, and vice versa! Awesome, right? At least, I think so.");
+        qm.sendNextPrev("是的! 精神契约! 你和我有着不同的身体,但精神上却是一体的.这就是为什么我变强的同时你也会变强, 反过来也一样! 这很酷, 不是吗?");
     } else if (status == 9) {
-        qm.sendNextPrev("#bI have no idea what you're talking about, but it sounds like a pretty big deal.", 2);
+        qm.sendNextPrev("#b我不懂你在说些什么, 但这听起来很哇噻.", 2);
     } else if (status == 10) {
-        qm.sendNextPrev("Of course it's a big deal, silly master! You never have to worry about monsters again. You have me to protect you now! Go ahead and test me. In fact, let's go right now!");
+        qm.sendNextPrev("这当然很哇噻了我的傻大哥! 从今以后就由我来罩着你! 我们现在就去冒险吧!");
     } else if (status == 11) {
-        qm.sendNextPrev("#bBut it's peaceful here. There are no dangerous monsters around.", 2);
+        qm.sendNextPrev("#b但是这周围很平静,不像有怪物的样子.", 2);
     } else if (status == 12) {
-        qm.sendNextPrev("WHAT?! That's no fun! Don't you like adventuring, master? Fighting monsters on behalf of your people, defeating evil, rescuing the innocent, and all that? You're not into that kind of thing?");
+        qm.sendNextPrev("啊?! 那可太没劲儿了! 以后我们要一起并肩作战, 勇闯天涯!");
     } else if (status == 13) {
-        qm.sendNextPrev("#bIt's not part of my five year plan. I'm just kidding, but seriously, I'm a farmer's kid...", 2);
+        qm.sendNextPrev("#b但这并不是我预想中的人生. 我原本也只是个普普通通的农村小孩...", 2);
     } else if (status == 14) {
-        qm.sendAcceptDecline("Bah, well let me tell you this. It's impossible for a Dragon Master to live a peaceful life. I'll have plenty of chances to prove my skills. Trust me, our life will be one big adventure. Promise me that you'll stick with me, okay?\r\n\r\n#fUI/UIWindow.img/QuestIcon/8/0# 810 exp");
+        qm.sendAcceptDecline("哈, 让我来告诉你吧. 你现在已经不是普普通通的农村小孩了，你是一名普普通通的农村龙神小孩,听起来很棒吧.在以后的征程里我会向你展示我的力量. 相信我, 我们将会度过不平凡的一生. 让我们一起并肩作战吧！\r\n\r\n#fUI/UIWindow.img/QuestIcon/8/0# 810 exp");
     } else if (status == 15) {
         if (mode == 0) {
-            qm.sendNext("Uh, you're kidding me, right? Tell me your finger slipped! Go ahead and accept the quest.");
+            qm.sendNext("呃，你开玩笑吧？告诉我你的手指滑了！点接受啊.");
         } else {
             if (!qm.isQuestCompleted(22507)) {
                 qm.forceCompleteQuest();
                 qm.gainExp(810);
             }
-            qm.sendNext("Hehehe, alrighty then, master. Let's get to it!");
+            qm.sendNext("呵呵，那好吧，走吧我们去打怪吧!");
         }
     } else if (status == 16) {
-        qm.sendNextPrev("#b(You're a bit confused, but you are now traveling with Mir the Dragon. Perhaps you'll go on an adventure together, like he said.)", 2);
+        qm.sendNextPrev("#b(你有点迷茫，但你接下来将和这条龙凑合过了.)", 2);
     } else if (status == 17) {
-        qm.sendPrev("#b#b(You still have an errand to run. Your dad needs to talk to you, so go and see him now.)");
+        qm.sendPrev("#b#b(你还有一件事情要做. 去找你的爸爸谈谈.)");
     } else if (status == 18) {
         qm.dispose();
     }

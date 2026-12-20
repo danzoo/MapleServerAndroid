@@ -20,7 +20,7 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            cm.sendOk("Have you ever come to know about the card game based on MapleStory, the MapleStory iTCG?");
+            cm.sendOk("你有没有听说过一款以冒险岛为背景的卡牌游戏 iTCG？");
             cm.dispose();
         }
     }

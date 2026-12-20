@@ -22,7 +22,7 @@ var status;
 
 function start() {
     if (cm.isQuestStarted(3311)) {
-        cm.sendOk("The diary of Dr. De Lang. A lot of formulas and pompous scientific texts can be found all way through the pages.", 2);
+        cm.sendOk("这是德朗博士的日记。每一页上都写满了大量公式和冗长的科学内容。但值得注意的是，在最后一篇日记 (3周前)里，总结了一种新型洛伊德的设计模型，从而为它的'面世'做好了最后的准备...这之后就没有任何记录了...", 2);
     }
     cm.dispose();
 }

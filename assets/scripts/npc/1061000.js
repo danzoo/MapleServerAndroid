@@ -47,8 +47,8 @@ function action(mode, type, selection) {
         cm.dispose();
     }
     if (status == 0 && mode == 1) {
-        var selStr = "Hello, I live here, but don't underestimate me. How about I help you by making you a new pair of shoes?#b"
-        var options = ["Create a Warrior shoe", "Create a Bowman shoe", "Create a Magician shoe", "Create a Thief shoe"];
+        var selStr = "你好，可别因为我住在这种地方，就低估了我的技艺。让我来帮你制作一双新鞋怎么样？#b"
+        var options = ["制作战士鞋子", "制作弓箭手鞋子", "制作法师鞋子", "制作飞侠鞋子"];
         for (var i = 0; i < options.length; i++) {
             selStr += "\r\n#L" + i + "# " + options[i] + "#l";
         }
@@ -59,39 +59,39 @@ function action(mode, type, selection) {
         var selStr;
         var shoes;
         if (selectedType == 0) { //warrior shoe
-            selStr = "Warrior shoes? Sure thing, which kind?#b";
-            shoes = ["Silver War Boots#k - Warrior Lv. 25#b", "Gold War Boots#k - Warrior Lv. 25#b", "Dark War Boots#k - Warrior Lv. 25#b",
-                "Emerald Battle Grieve#k - Warrior Lv. 30#b", "Mithril Battle Grieve#k - Warrior Lv. 30#b", "Silver Battle Grieve#k - Warrior Lv. 30#b", "Blood Battle Grieve#k - Warrior Lv. 30#b",
-                "Steel Trigger#k - Warrior Lv. 35#b", "Mithril Trigger#k - Warrior Lv. 35#b", "Dark Trigger#k - Warrior Lv. 35#b",
-                "Brown Jangoon Boots#k - Warrior Lv. 40#b", "Maroon Jangoon Boots#k - Warrior Lv. 40#b", "Blue Jangoon Boots#k - Warrior Lv. 40#b",
-                "Emerald Hildon Boots#k - Warrior Lv. 50#b", "Mithril Hildon Boots#k - Warrior Lv. 50#b", "Orihalcon Hildon Boots#k - Warrior Lv. 50#b", "Gold Hildon Boots#k - Warrior Lv. 50#b",
-                "Sapphire Camel Boots#k - Warrior Lv. 60#b", "Orihalcon Camel Boots#k - Warrior Lv. 60#b", "Blood Camel Boots#k - Warrior Lv. 60#b"];
+            selStr = "你想制作哪种战士鞋子？#b";
+            shoes = ["银战斗鞋#k - 剑士 等级. 25#b", "金战斗鞋#k - 剑士 等级. 25#b", "黑战斗鞋#k - 剑士 等级. 25#b",
+                "绿斗士鞋#k - 剑士 等级. 30#b", "蓝斗士鞋#k - 剑士 等级. 30#b", "银斗士鞋#k - 剑士 等级. 30#b", "红斗士鞋#k - 剑士 等级. 30#b",
+                "铁头皮鞋#k - 剑士 等级. 35#b", "蓝铁头鞋#k - 剑士 等级. 35#b", "黑铁头鞋#k - 剑士 等级. 35#b",
+                "黄金月长靴#k - 剑士 等级. 40#b", "紫金月鞋#k - 剑士 等级. 40#b", "蓝金月鞋#k - 剑士 等级. 40#b",
+                "祖母绿将军靴#k - 剑士 等级. 50#b", "锂矿蓝将军靴#k - 剑士 等级. 50#b", "紫矿将军靴#k - 剑士 等级. 50#b", "黄金将军鞋#k - 剑士 等级. 50#b",
+                "蓝十字鞋#k - 剑士 等级. 60#b", "紫十字鞋#k - 剑士 等级. 60#b", "红十字鞋#k - 剑士 等级. 60#b"];
 
         } else if (selectedType == 1) { //bowman shoe
-            selStr = "Bowman shoes? Sure thing, which kind?#b";
-            shoes = ["Brown Jack Boots#k - Bowman Lv. 25#b", "Green Jack Boots#k - Bowman Lv. 25#b", "Red Jack Boots#k - Bowman Lv. 25#b",
-                "Red Hunter Boots#k - Bowman Lv. 30#b", "Blue Hunter Boots#k - Bowman Lv. 30#b", "Green Hunter Boots#k - Bowman Lv. 30#b", "Black Hunter Boots#k - Bowman Lv. 30#b", "Brown Hunter Boots#k - Bowman Lv. 30#b",
-                "Blue Silky Boots#k - Bowman Lv. 35#b", "Green Silky Boots#k - Bowman Lv. 35#b", "Red Silky Boots#k - Bowman Lv. 35#b",
-                "Red Pierre Shoes#k - Bowman Lv. 40#b", "Yellow Pierre Shoes#k - Bowman Lv. 40#b", "Brown Pierre Shoes#k - Bowman Lv. 40#b", "Blue Pierre Shoes#k - Bowman Lv. 40#b",
-                "Brown Steel-Tipped Boots#k - Bowman Lv. 50#b", "Green Steel-Tipped Boots#k - Bowman Lv. 50#b", "Blue Steel-Tipped Boots#k - Bowman Lv. 50#b", "Purple Steel-Tipped Boots#k - Bowman Lv. 50#b",
-                "Red Gore Boots#k - Bowman Lv. 60#b", "Blue Gore Boots#k - Bowman Lv. 60#b", "Green Gore Boots#k - Bowman Lv. 60#b"];
+            selStr = "你想制作哪种弓箭手鞋子？#b";
+            shoes = ["#t1072027##k - 弓箭手 等级. 25#b", "#t1072034##k - 弓箭手 等级. 25#b", "#t1072069##k - 弓箭手 等级. 25#b",
+                "#t1072079##k - 弓箭手 等级. 30#b", "#t1072080##k - 弓箭手 等级. 30#b", "#t1072081##k - 弓箭手 等级. 30#b", "#t1072082##k - 弓箭手 等级. 30#b", "#t1072083##k - 弓箭手 等级. 30#b",
+                "#t1072101##k - 弓箭手 等级. 35#b", "#t1072102##k - 弓箭手 等级. 35#b", "#t1072103##k - 弓箭手 等级. 35#b",
+                "#t1072118##k - 弓箭手 等级. 40#b", "#t1072119##k - 弓箭手 等级. 40#b", "#t1072120##k - 弓箭手 等级. 40#b", "#t1072121##k - 弓箭手 等级. 40#b",
+                "#t1072122##k - 弓箭手 等级. 50#b", "#t1072123##k - 弓箭手 等级. 50#b", "#t1072124##k - 弓箭手 等级. 50#b", "#t1072125##k - 弓箭手 等级. 50#b",
+                "#t1072144##k - 弓箭手 等级. 60#b", "#t1072145##k - 弓箭手 等级. 60#b", "#t1072146##k - 弓箭手 等级. 60#b"];
         } else if (selectedType == 2) { //magician shoe
-            selStr = "Magician shoes? Sure thing, which kind?#b";
-            shoes = ["Blue Jewelery Shoes#k - Magician Lv. 20#b", "Purple Jewelery Shoes#k - Magician Lv. 20#b", "Red Jewelery Shoes#k - Magician Lv. 20#b",
-                "Silver Windshoes#k - Magician Lv. 25#b", "Yellow Windshoes#k - Magician Lv. 25#b", "Black Windshoes#k - Magician Lv. 25#b",
-                "Red Magicshoes#k - Magician Lv. 30#b", "Blue Magicshoes#k - Magician Lv. 30#b", "White Magicshoes#k - Magician Lv. 30#b", "Black Magicshoes#k - Magician Lv. 30#b",
-                "Purple Salt Shoes#k - Magician Lv. 35#b", "Red Salt Shoes#k - Magician Lv. 35#b", "Black Salt Shoes#k - Magician Lv. 35#b",
-                "Red Moon Shoes#k - Magician Lv. 40#b", "Blue Moon Shoes#k - Magician Lv. 40#b", "Gold Moon Shoes#k - Magician Lv. 40#b", "Dark Moon Shoes#k - Magician Lv. 40#b",
-                "Pink Goldwind Shoes#k - Magician Lv. 50#b", "Blue Goldwind Shoes#k - Magician Lv. 50#b", "Purple Goldwind Shoes#k - Magician Lv. 50#b", "Green Goldwind Shoes#k - Magician Lv. 50#b",
-                "Pink Goldrunners#k - Magician Lv. 60#b", "Green Goldrunners#k - Magician Lv. 60#b", "Orange Goldrunners#k - Magician Lv. 60#b", "Blue Goldrunners#k - Magician Lv. 60#b"];
+            selStr = "你想制作哪种魔法师鞋子？#b";
+            shoes = ["#t1072019##k - 法师 等级. 20#b", "#t1072020##k - 法师 等级. 20#b", "#t1072021##k - 法师 等级. 20#b",
+                "#t1072072##k - 法师 等级. 25#b", "#t1072073##k - 法师 等级. 25#b", "#t1072074##k - 法师 等级. 25#b",
+                "#t1072075##k - 法师 等级. 30#b", "#t1072076##k - 法师 等级. 30#b", "#t1072077##k - 法师 等级. 30#b", "#t1072078##k - 法师 等级. 30#b",
+                "#t1072089##k - 法师 等级. 35#b", "#t1072090##k - 法师 等级. 35#b", "#t1072091##k - 法师 等级. 35#b",
+                "#t1072114##k - 法师 等级. 40#b", "#t1072115##k - 法师 等级. 40#b", "#t1072116##k - 法师 等级. 40#b", "#t1072117##k - 法师 等级. 40#b",
+                "#t1072140##k - 法师 等级. 50#b", "#t1072141##k - 法师 等级. 50#b", "#t1072142##k - 法师 等级. 50#b", "#t1072143##k - 法师 等级. 50#b",
+                "#t1072136##k - 法师 等级. 60#b", "#t1072137##k - 法师 等级. 60#b", "#t1072138##k - 法师 等级. 60#b", "#t1072139##k - 法师 等级. 60#b"];
         } else if (selectedType == 3) { //thief shoe
-            selStr = "Thief shoes? Sure thing, which kind?#b";
-            shoes = ["Blue Lappy Shoes#k - Thief Lv. 25#b", "Red Lappy Shoes#k - Thief Lv. 25#b", "Green Lappy Shoes#k - Thief Lv. 25#b", "Black Lappy Shoes#k - Thief Lv. 25#b",
-                "Bronze Chain Boots#k - Thief Lv. 30#b", "Iron Chain Boots#k - Thief Lv. 30#b", "Silver Chain Boots#k - Thief Lv. 30#b", "Gold Chain Boots#k - Thief Lv. 30#b",
-                "Red White-Line Boots#k - Thief Lv. 35#b", "Green White-Line Boots#k - Thief Lv. 35#b", "Blue White-Line Boots#k - Thief Lv. 35#b",
-                "Black Red-Lined Shoes#k - Thief Lv. 40#b", "Black Green-Lined Shoes#k - Thief Lv. 40#b", "Black Yellow-Lined Shoes#k - Thief Lv. 40#b", "Black Blue-Lined Shoes#k - Thief Lv. 40#b",
-                "Blue Goni Shoes#k - Thief Lv. 50#b", "Red Goni Shoes#k - Thief Lv. 50#b", "Green Goni Shoes#k - Thief Lv. 50#b", "Purple Goni Shoes#k - Thief Lv. 50#b",
-                "Blood Moss Boots#k - Thief Lv. 60#b", "Gold Moss Boots#k - Thief Lv. 60#b", "Dark Moss Boots#k - Thief Lv. 60#b"];
+            selStr = "你想制作哪种飞侠鞋子？#b";
+            shoes = ["#t1072084##k - 盗贼 等级. 25#b", "#t1072085##k - 盗贼 等级. 25#b", "#t1072086##k - 盗贼 等级. 25#b", "#t1072087##k - 盗贼 等级. 25#b",
+                "#t1072032##k - 盗贼 等级. 30#b", "#t1072033##k - 盗贼 等级. 30#b", "#t1072035##k - 盗贼 等级. 30#b", "#t1072036##k - 盗贼 等级. 30#b",
+                "#t1072104##k - 盗贼 等级. 35#b", "#t1072105##k - 盗贼 等级. 35#b", "#t1072106##k - 盗贼 等级. 35#b",
+                "#t1072107##k - 盗贼 等级. 40#b", "#t1072108##k - 盗贼 等级. 40#b", "#t1072109##k - 盗贼 等级. 40#b", "#t1072110##k - 盗贼 等级. 40#b",
+                "#t1072128##k - 盗贼 等级. 50#b", "#t1072130##k - 盗贼 等级. 50#b", "#t1072129##k - 盗贼 等级. 50#b", "#t1072131##k - 盗贼 等级. 50#b",
+                "#t1072150##k - 盗贼 等级. 60#b", "#t1072151##k - 盗贼 等级. 60#b", "#t1072152##k - 盗贼 等级. 60#b"];
         }
         for (var i = 0; i < shoes.length; i++) {
             selStr += "\r\n#L" + i + "# " + shoes[i] + "#l";
@@ -154,7 +154,7 @@ function action(mode, type, selection) {
             matQty = matQtySet[selectedItem];
             cost = costSet[selectedItem];
         }
-        var prompt = "You want me to make a #t" + item + "#? In that case, I'm going to need specific items from you in order to make it. Make sure you have room in your inventory, though!#b";
+        var prompt = "你想要做一双 #t" + item + "#? 我建议你确保装备栏空间足够。#b";
         if (mats instanceof Array) {
             for (var i = 0; i < mats.length; i++) {
                 prompt += "\r\n#i" + mats[i] + "# " + matQty[i] + " #t" + mats[i] + "#";
@@ -163,18 +163,18 @@ function action(mode, type, selection) {
             prompt += "\r\n#i" + mats + "# " + matQty + " #t" + mats + "#";
         }
         if (cost > 0) {
-            prompt += "\r\n#i4031138# " + cost + " meso";
+            prompt += "\r\n#i4031138# " + cost + " 金币";
         }
         cm.sendYesNo(prompt);
     } else if (status == 3 && mode == 1) {
         var complete = true;
 
         if (!cm.canHold(item, 1)) {
-            cm.sendOk("Check your inventory for a free slot first.");
+            cm.sendOk("请检查你的物品栏是否有足够空间。");
             cm.dispose();
             return;
         } else if (cm.getMeso() < cost) {
-            cm.sendOk("Sorry, I can only accept meso.");
+            cm.sendOk("金币不够。");
             cm.dispose();
             return;
         } else {
@@ -189,7 +189,7 @@ function action(mode, type, selection) {
             }
         }
         if (!complete) {
-            cm.sendOk("Sorry, but I have to have those items to get this exactly right. Perhaps next time.");
+            cm.sendOk("很抱歉，每一样材料都是制作所必须的。请备齐材料再来。");
         } else {
             if (mats instanceof Array) {
                 for (var i = 0; i < mats.length; i++) {
@@ -200,7 +200,7 @@ function action(mode, type, selection) {
             }
             cm.gainMeso(-cost);
             cm.gainItem(item, 1);
-            cm.sendOk("There, the shoes are ready. Be careful not to trip!");
+            cm.sendOk("拿着，新鞋子做好了。");
         }
         cm.dispose();
     }

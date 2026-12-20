@@ -27,6 +27,6 @@
 
 
 function start() {
-    cm.sendNext("I thought #rAriant#k was amazing, but Valvendale is just SUPERB! There are so many different landscapes and forms of life. Like #b#ethose weird slimes outside of town#n#k... those are just WEIRD!");
+    cm.sendNext("我原以为#r阿里安特#k已经是很神奇的地方了，没想到马莱尼西亚岛要更棒！那里有许多不同的风景和崭新的生命形态。像是#b#e城镇外面那些奇怪的水灵#n#k...它们真是太诡异了！");
     cm.dispose();
 }

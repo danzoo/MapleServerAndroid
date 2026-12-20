@@ -36,7 +36,7 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("The Orbis seal has been stolen by the Black Wings? Hmm, that has gone awry. Go tell #bLilin#k about this, she must have something in mind on this situation.");
+            qm.sendNext("利琳也是事件的相关人，而且对于英雄曾经生活过的那个年代，没有人比利琳更了解，所以应该经常和#b利琳共享情报#k，有事情最好也找她商量。");
         } else {
             qm.forceStartQuest();
             qm.dispose();
@@ -60,9 +60,9 @@ function end(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("Oh, hi #h0#! You won't believe what I just uncovered. It's one of your lost skills... What, the seal of Orbis got stolen by the Black Wings? Oh my...");
+            qm.sendNext("哦，你好 #h0#！你绝对想不到我刚刚发现了什么。这是你失去的技能之一……什么，天空之城的封印被黑色之翼偷走了？哎呀……");
         } else if (status == 1) {
-            qm.sendNext("For now, let me teach you the #bCombo Smash#k, with it you will be able to deal massive amount of damage to many monsters at once. We will need to use it if we want to stand a chance against the Black Wings now, so don't forget it!");
+            qm.sendNext("天空之城封印石啊......原来如此，这下可以肯定黑色之翼的目标果然是封印石，而且封印石不止一个。这是一个很重要的情报。");
         } else if (status == 2) {
             qm.forceCompleteQuest();
             qm.teachSkill(21100004, 0, 20, -1); // combo smash

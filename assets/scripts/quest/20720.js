@@ -16,7 +16,7 @@ function start(mode, type, selection) {
     }
 
     if (status == 0) {
-        qm.sendAcceptDecline("How's the leveling up so far? By this time, you might be able to participate in the Party Quest at #m103000000#. Leveling up is important, yes, but we need you now to take on a mission as a Cygnus Knight. We just received a new information that may help us.");
+        qm.sendAcceptDecline("到目前为止情况如何？现在这个等级的话，你可以考虑一下在 #m103000000# 参加组队任务。作为骑士团的一员，升级是很重要的。这个信息可能会对你有帮助.");
     } else if (status == 1) {
         qm.forceStartQuest();
         qm.dispose();

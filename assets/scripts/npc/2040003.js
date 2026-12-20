@@ -3,7 +3,7 @@ var em;
 var eim;
 
 function sendBaseText() {
-    cm.sendOk("Access is restricted to the public.");
+    cm.sendOk("本区域不对公众开放。");
     cm.dispose();
 }
 
@@ -22,10 +22,10 @@ function start() {
     }
 
     if (eim == null) { // Not in instance
-        cm.sendYesNo("Are you ready to enter #b#m922000000##k?");
+        cm.sendYesNo("你准备好进入#b#m922000000##k了吗？");
     }
     else { // Inside the instance
-        cm.sendYesNo("Are you ready to leave this place?");
+        cm.sendYesNo("#b玩具工厂 <第4地区>#k 不会对无关市民开放。");
     }
 }
 
@@ -38,7 +38,7 @@ function action(mode, type, selection) {
     if (eim == null) { // Not in instance, ready to enter
         cm.removeAll(4031092); // This handling is done in the portal script and in the event end, just for legacy purposes here
         if (!em.startInstance(cm.getPlayer())) {
-            cm.sendOk("Someone else is already gathering some parts for me. Please wait until the area is cleared.");
+            cm.sendOk("其他人已经入场尝试回收零件，请等待他们完成后再尝试进入。");
         }
     }
     else { // Inside the instance, ready to exit

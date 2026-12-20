@@ -62,25 +62,25 @@ function action(mode, type, selection) {
         }
         if (status == 0 && mode == 1) {
             if (cm.getPlayer().getLevel() < 20) {
-                cm.sendOk("Hello, I am the Vote Point exchanger for #rMapleSolaxia#k!\r\n\r\nI am sorry, but I can only exchange Vote Points for players #blevel 20 or over#k.");
+                cm.sendOk("你好，我是#rMapleSolaxia#k的投票点数兑换员！\r\n\r\n很抱歉，我只能为#b20级及以上#k的玩家兑换投票点数。");
                 cm.dispose();
                 return;
             }
-            var outStr = "Hello, I am the Vote Point exchanger for #rMapleSolaxia#k!\r\n";
-            outStr += "You currently have #r#c" + itemToUse + "##k #t" + itemToUse + "# and #r" + vp + "#k Vote Points.#b\r\n\r\n";
-            outStr += "#L0#I would like to exchange my vote points for Maple Leaves#l\r\n";
-            outStr += "#L1#I would like to exchange 1 #t" + itemToUse + "# for " + nxAmount + " NX Cash#l\r\n";
-            outStr += "#L2#I would like to exchange 1 #t" + itemToUse + "# for " + chairAmount + " Random Chair" + (chairAmount > 1 ? "s" : "") + "#l\r\n";
-            outStr += "#L3#I would like to exchange 1 #t" + itemToUse + "# for " + weaponAmount + " Maple Weapons#l\r\n";
-            outStr += "#L4#I would like to exchange 1 #t" + itemToUse + "# for " + buffAmount + " #t" + buff1ID + "#s and " + buffAmount + " #t" + buff2ID + "#s#l\r\n";
-            outStr += "#L5#I would like to exchange 1 #t" + itemToUse + "# for a " + hiredMerchantLength + " Day Hired Merchant#l\r\n";
+            var outStr = "你好，我是#rMapleSolaxia#k的投票点数兑换员！\r\n";
+            outStr += "你目前拥有 #r#c" + itemToUse + "##k #t" + itemToUse + "#，以及 #r" + vp + "#k 点投票点数。#b\r\n\r\n";
+            outStr += "#L0#我想把投票点数兑换成枫叶#l\r\n";
+            outStr += "#L1#我想用 1 个 #t" + itemToUse + "# 兑换 " + nxAmount + " NX 点券#l\r\n";
+            outStr += "#L2#我想用 1 个 #t" + itemToUse + "# 兑换 " + chairAmount + " 个随机椅子" + (chairAmount > 1 ? "" : "") + "#l\r\n";
+            outStr += "#L3#我想用 1 个 #t" + itemToUse + "# 兑换 " + weaponAmount + " 个枫叶武器#l\r\n";
+            outStr += "#L4#我想用 1 个 #t" + itemToUse + "# 兑换 " + buffAmount + " #t" + buff1ID + "# 和 " + buffAmount + " #t" + buff2ID + "#s#l\r\n";
+            outStr += "#L5#我想用 1 个 #t" + itemToUse + "# 兑换 " + hiredMerchantLength + " 天雇佣商人#l\r\n";
             cm.sendSimple(outStr);
         } else if (status == 1) {
             choice = selection;
 
             if (selection > 0) {
                 if (!cm.haveItem(itemToUse) && vp == 0) {
-                    cm.sendOk("I'm sorry, but you don't have any #t" + itemToUse + " or Vote Points.");
+                    cm.sendOk("抱歉，你没有 #t" + itemToUse + " 或投票点数。");
                     cm.dispose();
                     return;
                 }
@@ -89,26 +89,26 @@ function action(mode, type, selection) {
             if (selection == 0) {
                 // Exchange VP for leaves
                 if (vp <= 0) {
-                    cm.sendOk("I'm sorry, but you don't have any Vote Points to exchange!");
+                    cm.sendOk("抱歉，你没有任何可以兑换的投票点数！");
                     cm.dispose();
                     return;
                 }
-                cm.sendYesNo("Would you like to exchange " + vp + " Vote Point" + (vp > 0 ? "s" : "") + " for " + vp + " #t" + itemToUse + "# " + (vp > 0 ? "s" : "") + "?");
+                cm.sendYesNo("你想把 " + vp + " 点投票点数" + (vp > 0 ? "" : "") + " 兑换成 " + vp + " 个 #t" + itemToUse + "#" + (vp > 0 ? "" : "") + "？");
             } else if (selection == 1) {
                 // Exchange 1 Leaf for Cash
-                cm.sendYesNo("Would you like to exchange 1 #t" + itemToUse + "# for " + nxAmount + " NX Cash?");
+                cm.sendYesNo("你想用 1 个 #t" + itemToUse + "# 兑换 " + nxAmount + " NX 点券？");
             } else if (selection == 2) {
                 // Exchange 1 Leaf for Chair
-                cm.sendYesNo("Would you like to exchange 1 #t" + itemToUse + "# for " + chairAmount + " Random Chair" + (chairAmount > 1 ? "s" : "") + "?");
+                cm.sendYesNo("你想用 1 个 #t" + itemToUse + "# 兑换 " + chairAmount + " 个随机椅子" + (chairAmount > 1 ? "" : "") + "?");
             } else if (selection == 3) {
                 // Exchange 1 Leaf for Maple Weapons
-                cm.sendYesNo("Would you like to exchange 1 #t" + itemToUse + "# for " + weaponAmount + " Random Maple Weapons?");
+                cm.sendYesNo("你想用 1 个 #t" + itemToUse + "# 兑换 " + weaponAmount + " 个随机枫叶武器？");
             } else if (selection == 4) {
                 // Exchange 1 Leaf for Apples/Cheese
-                cm.sendYesNo("Would you like to exchange 1 #t" + itemToUse + "# for " + buffAmount + " #t" + buff1ID + "# and #t" + buff2ID + "#?");
+                cm.sendYesNo("你想用 1 个 #t" + itemToUse + "# 兑换 " + buffAmount + " #t" + buff1ID + "# 和 #t" + buff2ID + "#?");
             } else if (selection == 5) {
                 // Echange 1 Leaf for Merchant
-                cm.sendYesNo("Would you like to exchange 1 #t" + itemToUse + "# for a " + hiredMerchantLength + " Day Hired Merchant?");
+                cm.sendYesNo("你想用 1 个 #t" + itemToUse + "# 兑换 " + hiredMerchantLength + " 天雇佣商人？");
             } else {
                 cm.dispose();
             }
@@ -122,7 +122,7 @@ function action(mode, type, selection) {
             if (choice == 0) {
                 // VP Exchange
                 if (!cm.canHold(itemToUse)) {
-                    cm.sendOk("It looks like you don't have enough space in your #rETC#k inventory to hold the #t" + itemToUse + "#" + (vp > 0 ? "s" : "") + ".");
+                    cm.sendOk("看起来你的#r其它栏#k背包空间不足，无法存放 #t" + itemToUse + "#" + (vp > 0 ? "" : "") + ".");
                     cm.dispose();
                     return;
                 }
@@ -140,8 +140,8 @@ function action(mode, type, selection) {
 
                 cm.getPlayer().getCashShop().gainCash(1, nxAmount);
                 importPackage(Packages.tools);
-                cm.getPlayer().sendPacket(PacketCreator.earnTitleMessage("You have earned " + nxAmount + " NX"));
-                cm.logLeaf(nxAmount + " NX");
+                cm.getPlayer().sendPacket(PacketCreator.earnTitleMessage("你获得了 " + nxAmount + " NX 点券"));
+                cm.logLeaf(nxAmount + " NX 点券");
                 cm.dispose();
             } else if (choice == 2) {
                 if (!cm.getPlayer().getInventory(InventoryType.SETUP).isFull(chairAmount)) {
@@ -159,10 +159,10 @@ function action(mode, type, selection) {
                         cm.gainItem(itemToUse, -1);
                     }
 
-                    cm.logLeaf("Chair ID: " + chairStr);
+                    cm.logLeaf("椅子ID：" + chairStr);
                     cm.dispose();
                 } else {
-                    cm.sendOk("Please make sure you have enough space to hold the items!");
+                    cm.sendOk("请确认你的背包有足够空间来存放这些物品！");
                 }
             } else if (choice == 3) {
                 if (!cm.getPlayer().getInventory(InventoryType.EQUIP).isFull(weaponAmount)) {
@@ -180,20 +180,20 @@ function action(mode, type, selection) {
                         cm.gainItem(itemToUse, -1);
                     }
 
-                    cm.logLeaf("Maple Weapon IDs: " + weaponStr);
+                    cm.logLeaf("枫叶武器ID：" + weaponStr);
                     cm.dispose();
                 } else {
-                    cm.sendOk("Please make sure you have enough space to hold the items!");
+                    cm.sendOk("请确认你的背包有足够空间来存放这些物品！");
                 }
             } else if (choice == 4) {
                 if (!cm.getPlayer().getInventory(InventoryType.USE).isFull(2)) {
                     cm.gainItem(buff1ID, buffAmount, true);
                     cm.gainItem(buff2ID, buffAmount, true);
                     cm.gainItem(itemToUse, -1);
-                    cm.logLeaf(buffAmount + " cheeses and apples");
+                    cm.logLeaf(buffAmount + " 个奶酪和苹果");
                     cm.dispose();
                 } else {
-                    cm.sendOk("Please make sure you have enough space to hold the items!");
+                    cm.sendOk("请确认你的背包有足够空间来存放这些物品！");
                 }
             } else if (choice == 5) {
                 if (!cm.haveItem(5030000, 1)) {
@@ -206,13 +206,13 @@ function action(mode, type, selection) {
                             cm.gainItem(itemToUse, -1);
                         }
 
-                        cm.logLeaf(hiredMerchantLength + " day hired merchant");
+                        cm.logLeaf(hiredMerchantLength + " 天雇佣商人");
                         cm.dispose();
                     } else {
-                        cm.sendOk("Please make sure you have enough space to hold these items!");
+                        cm.sendOk("请确认你的背包有足够空间来存放这些物品！");
                     }
                 } else {
-                    cm.sendOk("I can't give you a merchant if you already have one!");
+                    cm.sendOk("如果你已经有雇佣商人了，我就不能再给你一个！");
                 }
             }
         } else {

@@ -8,7 +8,7 @@ function start(mode, type, selection) {
     status++;
 
     if (status == 0) {
-        qm.sendAcceptDecline("#h0#. Have you been slacking off on training since reaching Level 100? We all know how powerful you are, but the training is not complete. Take a look at these Knight Commanders. They train day and night, preparing themselves for the possible encounter with the Black Mage.");
+        qm.sendAcceptDecline("#h0#. 你达到100级后就一直在放松训练吗？虽然取得一定成就，但也不能就此止步。看看这些骑士指挥官。他们日夜训练，为可能遇到黑魔法师而做准备。");
     } else if (status == 1) {
         if (mode == 1) {
             qm.forceStartQuest();

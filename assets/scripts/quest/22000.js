@@ -10,28 +10,28 @@ function start(mode, type, selection) {
         status++;
     }
     if (status == 0) {
-        qm.sendNext("Did you sleep well, Evan?");
+        qm.sendNext("你昨晚睡得好吗, 宝贝儿子?");
     } else if (status == 1) {
-        qm.sendNextPrev("#bYes, what about you, Mom?", 2);
+        qm.sendNextPrev("#b别问, 问就是不好.", 2);
     } else if (status == 2) {
-        qm.sendNextPrev("I did as well, but you seem so tired. Are you sure you slept okay? Did the thunder and lightning last night keep you up?");
+        qm.sendNextPrev("嗯……我猜也是了,昨晚刮风又下雨的,能睡得好就怪了.");
     } else if (status == 3) {
-        qm.sendNextPrev("#bOh, no. It's not that, Mom. I just had a strange dream last night.", 2);
+        qm.sendNextPrev("#b不仅如此. 我还做了个很奇怪的梦.", 2);
     } else if (status == 4) {
-        qm.sendNextPrev("A strange dream? What kind of strange dream?");
+        qm.sendNextPrev("奇怪的梦，梦见什么呢?");
     } else if (status == 5) {
-        qm.sendNextPrev("#bWell...", 2);
+        qm.sendNextPrev("#b如此这般...", 2);
     } else if (status == 6) {
-        qm.sendNextPrev("#b(You explain that you met a dragon in your dream.)", 2);
+        qm.sendNextPrev("#b(说明梦见在迷雾中遇到龙的事情.)", 2);
     } else if (status == 7) {
-        qm.sendAcceptDecline("Hahaha, a dragon? That's incredible. I'm glad he didn't swallow you whole! You should tell #p1013101# about your dream. I'm sure he'll enjoy it.");
+        qm.sendAcceptDecline("哈哈哈,一条龙?我看你像一条龙!你做了个有趣的梦，去跟 #p1013101# 分享一下，让他也开发开发智力.");
     } else if (status == 8) {
         if (mode == 0) {//decline
-            qm.sendNext("Hm? Don't you want to tell #p1013101#? You have to be nice to your brother, dear.");//guess
+            qm.sendNext("嗯？不想告诉 #p1013101#吗? 真是，兄弟之间应该好好相处嘛.");//guess
             qm.dispose();//get the message xd
         } else {//accept
             qm.forceStartQuest();
-            qm.sendNext("#b#p1013101##k went to the #b#m100030102##k to feed the Bull Dog. You'll see him right outside.");
+            qm.sendNext("#b#p1013101##k 去 #b#m100030102##k 给威震天喂饭了。从家里出去就能见到他了.");
         }
     } else if (status == 9) {
         qm.sendImage("UI/tutorial/evan/1/0");
@@ -49,9 +49,9 @@ function end(mode, type, selection) {
         status++;
     }
     if (status == 0) {
-        qm.sendNext("Hey, Evan. You up? What's with the dark circles under your eyes? Didn't sleep well? Huh? A strange dream? What was it about? Whoa? A dream about a dragon?");
+        qm.sendNext("哦，你醒啦？你是挨削了吗黑眼圈这么重？晚上没睡好吗？什么？做了奇怪的梦？什么梦啊？嗯？梦见遇到了龙？");
     } else if (status == 1) {
-        qm.sendNextPrev("Muahahahahaha, a dragon? Are you serious? I don't know how to interpret dreams, but that sounds like a good one! Did you see a dog in your dream, too? Hahaha! \r\n\r\n#fUI/UIWindow.img/QuestIcon/8/0# 20 exp");
+        qm.sendNextPrev("哈哈哈哈～龙？不得了。居然梦到了龙！你以为你是阿凡达？哈哈哈哈～ \r\n\r\n#fUI/UIWindow.img/QuestIcon/8/0# 20 exp");
     } else if (status == 2) {
         qm.forceCompleteQuest();
         qm.gainExp(20);

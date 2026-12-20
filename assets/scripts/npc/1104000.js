@@ -16,7 +16,7 @@ function action(mode, type, selection) {
     }
 
     if (status == 0) {
-        cm.sendNext("What the... you don't belong here!");
+        cm.sendNext("怎么回事...你不该来这儿！");
     } else if (status == 1) {
         var puppet = cm.getEventManager("Puppeteer");
         puppet.setProperty("player", cm.getPlayer().getName());

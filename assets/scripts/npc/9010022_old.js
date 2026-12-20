@@ -21,32 +21,32 @@ function action(mode, type, selection) {
         }
         if (status == 0) {
             if (cm.getLevel() < 20) {
-                cm.sendDimensionalMirror("#-1# There is no place for you to transport to from here.");
+                cm.sendDimensionalMirror("#-1# 没有可供传送的目的地。");
                 cm.dispose();
             } else {
                 var selStr = "";
                 if (cm.getLevel() >= 20 && cm.getLevel() <= 30) {
-                    selStr += "#0# Ariant Coliseum";
+                    selStr += "#0# 阿里安特角斗场";
                 }
 
                 if (cm.getLevel() >= 25) {
-                    selStr += "#1# Mu Lung Dojo";
+                    selStr += "#1# 武陵道场";
                 }
 
                 if (cm.getLevel() >= 30 && cm.getLevel() <= 50) {
-                    selStr += "#2# Monster Carnival 1";
+                    selStr += "#2# 怪物嘉年华 1";
                 }
 
                 if (cm.getLevel() >= 51 && cm.getLevel() <= 70) {
-                    selStr += "#3# Monster Carnival 2";
+                    selStr += "#3# 怪物嘉年华 2";
                 }
 
                 if (cm.getLevel() >= 40) {
-                    selStr += "#5# Nett's Pyramid";
+                    selStr += "#5# 奈特的金字塔";
                 }
 
                 if (cm.getLevel() >= 25 && cm.getLevel() <= 30) {
-                    selStr += "#6# Construction Site";
+                    selStr += "#6# 建筑工地";
                 }
                 cm.sendDimensionalMirror(selStr);
             }

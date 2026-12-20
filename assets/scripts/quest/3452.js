@@ -6,7 +6,7 @@ function end(mode, type, selection) {
         qm.dispose();
     } else {
         if (status == 0) {
-            qm.sendNext("Take these #bMana Elixir Pills#k as a token of my gratitude.");
+            qm.sendNext("作为感谢，请收下这些#b活力神药#k。");
         } else if (status == 1) {
             importPackage(Packages.client.inventory);
             if (qm.getPlayer().getInventory(InventoryType.USE).getNumFreeSlot() >= 1) {
@@ -16,7 +16,7 @@ function end(mode, type, selection) {
                 qm.forceCompleteQuest();
                 qm.dispose();
             } else {
-                qm.sendNext("Hm? It looks like your inventory is full.");
+                qm.sendNext("嗯？看来你的消耗栏已经满了。");
             }
         } else if (status == 2) {
             qm.dispose();

@@ -36,10 +36,10 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("Aran, ever since the Puppeteer's ambush on me, I've been thinking it is dangerous to have the #b#t4032323##k around here by myself. So, I need you to deliver the gem to #r#p1201000##k, in Rien, she will know what to do with it.");
+            qm.sendNext("阿兰，自从人偶师袭击我之后，我就一直觉得把#b#t4032323##k放在这里由我一个人保管太危险了。所以，我需要你把这颗宝石送给里恩的#r#p1201000##k，她会知道该怎么处理。");
         } else if (status == 1) {
             if (!qm.canHold(4032323, 1)) {
-                qm.sendNext("Please free a slot on your ETC inventory before receiving the item.");
+                qm.sendNext("在收到物品之前，请在您的背包库存上腾出一个空位。");
                 qm.dispose();
                 return;
             }
@@ -70,7 +70,7 @@ function end(mode, type, selection) {
 
         if (status == 0) {
             if (qm.haveItem(4032323, 1)) {
-                qm.sendNext("#r#p1002104##k sent the #b#t4032323##k here for safety? Thank goodness, indeed here the gem will be safer than anywhere on Victoria Island. Thank you, #b#h0##k.");
+                qm.sendNext("是#r#p1002104##k把#b#t4032323##k送到这里来保管的吗？谢天谢地，这颗宝石放在这里确实比金银岛其他地方都安全。谢谢你，#b#h0##k。");
             } else {
                 qm.dispose();
             }

@@ -36,9 +36,9 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendAcceptDecline("Meerkats spreads rumors like wildfire... By blackmailing me and my cab service, they are taking costumers away from me day after day... Hey, tell no one about this, if you clean some #rMeerkats#k from my way, I'll tell you an info about the #rMushroom Castle#k. What do you say?");
+            qm.sendAcceptDecline("狸猫不停在散布谣言。。。而且通过勒索我和我的出租车服务，日复一日地破坏我的生意。。。哎，不说了，如果你能清理掉一些#r狸猫#k,我会告诉你#r蘑菇城堡#k 的事情.");
         } else if (status == 1) {
-            qm.sendNext("Great, they you have #r5 minutes#k to kill #b40 Meerkats#k within this time. Good luck!");
+            qm.sendNext("太好了，请在#r5分钟#k杀死#b40只狸猫#k。祝你好运!");
         } else if (status == 2) {
             qm.forceStartQuest();
             qm.dispose();
@@ -62,7 +62,7 @@ function end(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("You did it! ... Hey, #rMeerkats#k around here may listen to our conversation. I'm not going to talk about THAT right now.");
+            qm.sendNext("你做到了! 嘿..., 这附近可能会有#r狸猫#k偷听.我们借一步说话.");
         } else if (status == 1) {
             qm.forceCompleteQuest();
             qm.dispose();

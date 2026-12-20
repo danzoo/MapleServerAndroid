@@ -61,9 +61,9 @@ function action(mode, type, selection) {
 
         if (!(cm.isQuestStarted(100200) || cm.isQuestCompleted(100200))) {   // thanks Vcoc for finding out a need of reapproval from the masters for Zakum expeditions
             if (cm.getPlayer().getLevel() >= 50) {  // thanks Z1peR for noticing not-so-clear unmet requirements message here.
-                cm.sendOk("Beware, for the power of olde has not been forgotten... If you seek to defeat #rZakum#k someday, earn the #bChief's Residence Council#k approval foremost and then #bface the trials#k, only then you will become eligible to fight.");
+                cm.sendOk("小心，那些来自远古的力量仍未被遗忘...如果你想要挑战 #r扎昆#k ，从 #b长老公馆#k 的各位长老处获得许可后 #b通过试炼#k，到那时才有资格挑战扎昆。");
             } else {
-                cm.sendOk("Beware, for the power of olde has not been forgotten...");
+                cm.sendOk("小心，那些来自远古的力量仍未被遗忘...");
             }
 
             cm.dispose();
@@ -72,41 +72,41 @@ function action(mode, type, selection) {
 
         em = cm.getEventManager("ZakumPQ");
         if (em == null) {
-            cm.sendOk("The Zakum PQ has encountered an error.");
+            cm.sendOk("扎昆组队任务遇到了一个错误。");
             cm.dispose();
             return;
         }
 
         if (status == 0) {
-            cm.sendSimple("#e#b<Party Quest: Zakum Campaign>\r\n#k#n" + em.getProperty("party") + "\r\n\r\nBeware, for the power of olde has not been forgotten... #b\r\n#L0#Enter the Unknown Dead Mine (Stage 1)#l\r\n#L1#Face the Breath of Lava (Stage 2)#l\r\n#L2#Forging the Eyes of Fire (Stage 3)#l");
+            cm.sendSimple("#e#b<组队任务：前往扎昆的祭台>\r\n#k#n" + em.getProperty("party") + "\r\n\r\n小心，那些来自远古的力量仍未被遗忘...#b\r\n#L0#调查未知废矿区 (第一阶段)#l\r\n#L1#探索扎昆迷宫 (第二阶段)#l\r\n#L2#领取献给扎昆的祭品 (第三阶段)#l");
         } else if (status == 1) {
             if (selection == 0) {
                 if (cm.getParty() == null) {
-                    cm.sendOk("You can participate in the party quest only if you are in a party.");
+                    cm.sendOk("处于组队状态时，才能执行组队任务。");
                     cm.dispose();
                 } else if (!cm.isLeader()) {
-                    cm.sendOk("Your party leader must talk to me to start this party quest.");
+                    cm.sendOk("如果想执行组队任务，请让你的队长来和我对话。");
                     cm.dispose();
                 } else {
                     var eli = em.getEligibleParty(cm.getParty());
                     if (eli.size() > 0) {
                         if (!em.startInstance(cm.getParty(), cm.getPlayer().getMap(), 1)) {
-                            cm.sendOk("Another party has already entered the #rParty Quest#k in this channel. Please try another channel, or wait for the current party to finish.");
+                            cm.sendOk("本频道已经有队伍正在执行组队任务，请等待其完成组队任务或切换至其他频道。");
                         }
                     } else {
-                        cm.sendOk("You cannot start this party quest yet, because either your party is not in the range size, some of your party members are not eligible to attempt it or they are not in this map. If you're having trouble finding party members, try Party Search.");
+                        cm.sendOk("目前无法执行组队任务，原因可能是组队人数不满足要求，组队中存在不符合资格的成员，组队成员没有进入本地图之一。如果缺少组队成员，请尝试组队搜索功能。");
                     }
 
                     cm.dispose();
                 }
             } else if (selection == 1) {
                 if (cm.haveItem(4031061) && !cm.haveItem(4031062)) {
-                    cm.sendYesNo("Would you like to attempt the #bBreath of Lava#k?  If you fail, there is a very real chance you will die.");
+                    cm.sendYesNo("想要尝试获取 #b火山的呼吸#k 吗？如果在里面失败，很有可能会死亡。");
                 } else {
                     if (cm.haveItem(4031062)) {
-                        cm.sendNext("You've already got the #bBreath of Lava#k, you don't need to do this stage.");
+                        cm.sendNext("你已经获得 #b火山的呼吸#k 不再需要进行本试炼了。");
                     } else {
-                        cm.sendNext("Please complete the earlier trials first.");
+                        cm.sendNext("请完成上一阶段的试炼后再行尝试。");
                     }
 
                     cm.dispose();
@@ -114,7 +114,7 @@ function action(mode, type, selection) {
             } else {
                 if (cm.haveItem(4031061) && cm.haveItem(4031062)) {
                     if (!cm.haveItem(4000082, 30)) {
-                        cm.sendOk("You have completed the trials, however there's still the need of #b30 #t4000082##k to forge 5 #t4001017#.");
+                        cm.sendOk("你通过了试炼，但现在仍然需要 #b30枚 #t4000082##k 来制作 5个 #t4001017#。");
                     } else {
                         cm.completeQuest(100201);
                         cm.gainItem(4031061, -1);
@@ -122,12 +122,12 @@ function action(mode, type, selection) {
                         cm.gainItem(4000082, -30);
 
                         cm.gainItem(4001017, 5);
-                        cm.sendNext("You #rhave completed the trials#k, from now on having my approval to challenge Zakum.");
+                        cm.sendNext("你已经 #r通过了试炼#k，现在起你被获准挑战扎昆。");
                     }
 
                     cm.dispose();
                 } else {
-                    cm.sendOk("You lack some of the required items to forge the #b#t4001017##k.");
+                    cm.sendOk("道具不足，无法兑换 #b#t4001017##k。");
                     cm.dispose();
                 }
             }

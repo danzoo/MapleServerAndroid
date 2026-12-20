@@ -46,10 +46,10 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            cm.sendAcceptDecline("This Magic Pentagram is incomplete. Would you like to finish off the drawing of the Magic Pentagram?");
+            cm.sendAcceptDecline("这个魔法五芒星还不完整。要补全魔法五芒星的图案吗？");
             return;
         } else if (status == 1) {
-            cm.weakenAreaBoss(8090000, "The Magic Pentagram has been completed. The spell to eliminate Deet and Roi has been summoned.");
+            cm.weakenAreaBoss(8090000, "魔法五芒星已完成。消灭迪特和洛伊的咒语已经发动。");
         }
 
         cm.dispose();

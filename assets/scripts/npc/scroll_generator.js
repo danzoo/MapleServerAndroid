@@ -67,16 +67,16 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            cm.sendNext("This is the MapleTV Scroll Generator broadcast. Place your supplies or mesos earned throughout your adventure to redeem a prize! You can place #bany amount of supplies#k, however take note that placing #rdifferent supplies#k with #rbigger shots of any of them#k will improve the reward possibilities!");
+            cm.sendNext("这里是MapleTV卷轴生成器广播。放置你在冒险途中获得的物资或金币来兑换奖品！你可以放置#b任意数量的物资#k，但请注意，放置#r不同种类的物资#k，并#r大量投放其中任何一种#k，都能提高获得更好奖励的几率！");
         } else if (status == 1) {
             var sendStr;
 
             //print("Book: " + sgBookBuckets + " Item: " + sgItemBuckets);
 
             if (sgItemBuckets > 0.0) {
-                sendStr = "With the items you have currently placed, you have #r" + sgBuckets + "#k buckets (#r" + (sgItemBuckets < 1.0 ? sgItemBuckets.toFixed(2) : Math.floor(sgItemBuckets)) + "#k supply buckets) for claiming a prize. Place supplies:";
+                sendStr = "根据你当前放置的物品，你已拥有 #r" + sgBuckets + "#k 桶（#r" + (sgItemBuckets < 1.0 ? sgItemBuckets.toFixed(2) : Math.floor(sgItemBuckets)) + "#k 桶物资）可用于领取奖品。请放置物资：";
             } else {
-                sendStr = "You have placed no supplies yet. Place supplies:";
+                sendStr = "你还没有放置任何物资。请放置物资：";
             }
 
             var listStr = "";
@@ -89,17 +89,17 @@ function action(mode, type, selection) {
                 listStr += "#l\r\n";
             }
 
-            listStr += "#b#L" + i + "#Mesos#k";
+            listStr += "#b#L" + i + "#金币#k";
             if (sgAppliedMeso > 0) {
                 listStr += " - " + sgAppliedMeso;
             }
             listStr += "#l\r\n";
 
-            cm.sendSimple(sendStr + "\r\n\r\n" + listStr + "#r#L" + (sgItems.length + 2) + "#Retrieve a prize!#l#k\r\n");
+            cm.sendSimple(sendStr + "\r\n\r\n" + listStr + "#r#L" + (sgItems.length + 2) + "#领取奖品！#l#k\r\n");
         } else if (status == 2) {
             if (selection == (sgItems.length + 2)) {
                 if (sgItemBuckets < 1.0) {
-                    cm.sendPrev("You have set not enough supplies. Insert at least one bucket of #bsupplies#k to claim a prize.");
+                    cm.sendPrev("你放置的物资还不够。至少放入一桶#b物资#k才能领取奖品。");
                 } else {
                     generateRandomScroll();
                     cm.dispose();
@@ -107,18 +107,18 @@ function action(mode, type, selection) {
             } else {
                 var tickSel;
                 if (selection < sgItems.length) {
-                    tickSel = "of #b#t" + sgItems[selection] + "##k";
+                    tickSel = "个 #b#t" + sgItems[selection] + "##k";
                     curItemQty = cm.getItemQuantity(sgItems[selection]);
                 } else {
-                    tickSel = "#bmesos#k";
+                    tickSel = "#b金币#k";
                     curItemQty = cm.getMeso();
                 }
 
                 curItemSel = selection;
                 if (curItemQty > 0) {
-                    cm.sendGetText("How many " + tickSel + " do you want to provide? (#r" + curItemQty + "#k available)#k");
+                    cm.sendGetText("你想提供多少" + tickSel + "？（#r" + curItemQty + "#k 可用）#k");
                 } else {
-                    cm.sendPrev("You have got #rnone#k " + tickSel + " to provide for Scroll Generation. Click '#rBack#k' to return to the main interface.");
+                    cm.sendPrev("你没有 #rnone#k " + tickSel + " 可用于卷轴生成。点击“#r返回#k”回到主界面。");
                 }
             }
         } else if (status == 3) {
@@ -131,7 +131,7 @@ function action(mode, type, selection) {
                 }
 
                 if (placedQty > curItemQty) {
-                    cm.sendPrev("You cannot insert the given amount of #r" + (curItemSel < sgItems.length ? "#t" + sgItems[curItemSel] + "#" : "mesos") + "#k (#r" + curItemQty + "#k available). Click '#rBack#k' to return to the main interface.");
+                    cm.sendPrev("你无法放入指定数量的 #r" + (curItemSel < sgItems.length ? "#t" + sgItems[curItemSel] + "#" : "金币") + "#k（#r" + curItemQty + "#k 可用）。点击“#r返回#k”回到主界面。");
                 } else {
                     if (curItemSel < sgItems.length) {
                         sgApplyItem(curItemSel, placedQty);
@@ -139,10 +139,10 @@ function action(mode, type, selection) {
                         sgApplyMeso(placedQty);
                     }
 
-                    cm.sendPrev("Operation succeeded. Click '#rBack#k' to return to the main interface.");
+                    cm.sendPrev("操作成功。点击“#r返回#k”回到主界面。");
                 }
             } catch (err) {
-                cm.sendPrev("You must enter a positive number of supplies to insert. Click '#rBack#k' to return to the main interface.");
+                cm.sendPrev("你必须输入正数的物资数量。点击“#r返回#k”回到主界面。");
             }
 
             status = 2;
@@ -439,14 +439,14 @@ function generateRandomScroll() {
         var itemid = getRandomScroll(calculateScrollTiers());
         if (itemid != -1) {
             if (performExchange(itemid, 1)) {
-                cm.sendNext("Transaction accepted! You have received a #r#t" + itemid + "##k.");
+                cm.sendNext("交易成功！你获得了 #r#t" + itemid + "##k。");
             } else {
-                cm.sendOk("Oh, it looks like some items are missing... Please double-check provided items in your inventory before trying to exchange.");
+                cm.sendOk("哦，看起来有些物品不见了……兑换前请仔细检查背包中提供的物品。");
             }
         } else {
-            cm.sendOk("Sorry for the inconvenience, but it seems there are no scrolls on store right now... Try again later.");
+            cm.sendOk("很抱歉给你带来不便，不过目前店里好像没有卷轴了……请稍后再试。");
         }
     } else {
-        cm.sendOk("Please look out for a slot available on your USE inventory before trying for a scroll.");
+        cm.sendOk("在尝试兑换卷轴前，请确保消耗栏有空位。");
     }
 }

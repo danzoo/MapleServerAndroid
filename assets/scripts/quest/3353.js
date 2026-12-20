@@ -36,9 +36,9 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("I see. De Lang wants to stop the Huroids from causing more destruction, but the societies would like to get him on jail at once. So that's why he hid himself there.");
+            qm.sendNext("我懂了。德朗博士想阻止赫鲁德造成更多的破坏，但社会舆论却想让他立即去坐牢。所以他把自己藏在那里。");
         } else if (status == 1) {
-            qm.sendAcceptDecline("In that case, go there again and hear more details from De Lang, will you?");
+            qm.sendAcceptDecline("如果是那样的话，你再去那里听听德朗博士的详细情况，好吗？");
         } else if (status == 2) {
             qm.warp(926120200, 1);
 

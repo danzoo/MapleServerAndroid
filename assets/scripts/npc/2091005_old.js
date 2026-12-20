@@ -38,27 +38,27 @@ var selectedMenu = -1;
 
 function start() {
     if (disabled) {
-        cm.sendOk("My master has requested that the dojo be #rclosed#k at this time so I can't let you in.");
+        cm.sendOk("师父告诉我目前道场#r闭馆#k，所以我不能放你进去。");
         cm.dispose();
         return;
     }
 
     if (isRestingSpot(cm.getPlayer().getMap().getId())) {
-        var text = "I'm surprised you made it this far! But it won't be easy from here on out. You still want the challenge?\r\n\r\n#b#L0#I want to continue#l\r\n#L1#I want to leave#l\r\n";
+        var text = "能走到这里真令人惊讶！但接下来的就没那么简单了。想要继续挑战吗？\r\n\r\n#b#L0#我想继续挑战#l\r\n#L1#我想离开#l\r\n";
 
         importPackage(Packages.constants.game);
         if (!GameConstants.isDojoPartyArea(cm.getPlayer().getMapId())) {
-            text += "#L2#I want to record my score up to this point#l";
+            text += "#L2#我想现在记录目前为止的得分#l";
         }
         cm.sendSimple(text);
     } else if (cm.getPlayer().getLevel() >= 25) {
         if (cm.getPlayer().getMap().getId() == 925020001) {
-            cm.sendSimple("My master is the strongest person in Mu Lung, and you want to challenge him? Fine, but you'll regret it later.\r\n\r\n#b#L0#I want to challenge him alone.#l\r\n#L1#I want to challenge him with a party.#l\r\n\r\n#L2#I want to receive a belt.#l\r\n#L3#I want to reset my training points.#l\r\n#L4#I want to receive a medal.#l\r\n#L5#What is a Mu Lung Dojo?#l");
+            cm.sendSimple("我的师父是武陵最强的存在，你想要挑战他吗？很好，不过你很快就会后悔了。 \r\n\r\n#b#L0#我拍想单独挑战武陵道场。.#l\r\n#L1#我想组队挑战武陵道场。#l\r\n\r\n#L2#我想兑换道场腰带。#l\r\n#L3#我想重置我的道场点数。#l\r\n#L4#我想领取道场勋章。#l\r\n#L5#武陵道场是什么？#l");
         } else {
-            cm.sendYesNo("What, you're giving up? You just need to get to the next level! Do you really want to quit and leave?");
+            cm.sendYesNo("怎么，你要放弃了？就快到下一关了！真的要放弃挑战现在离开吗？");
         }
     } else {
-        cm.sendOk("Hey! Are you mocking my master? Who do you think you are to challenge him? This is a joke! You should at least be level #b25#k.");
+        cm.sendOk("嘿！你是瞧不起我的师父吗？你以为你要挑战的是谁？真是笑话！至少也要有#b25#k级才能挑战他。");
         cm.dispose();
     }
 }
@@ -75,13 +75,13 @@ function action(mode, type, selection) {
             if (selectedMenu == 0) { //I want to challenge him alone.
                 if (!cm.getPlayer().hasEntered("dojang_Msg") && !cm.getPlayer().getFinishedDojoTutorial()) { //kind of hackish...
                     if (status == 0) {
-                        cm.sendYesNo("Hey there! You! This is your first time, huh? Well, my master doesn't just meet with anyone. He's a busy man. And judging by your looks, I don't think he'd bother. Ha! But, today's your lucky day... I tell you what, if you can defeat me, I'll allow you to see my Master. So what do you say?");
+                        cm.sendYesNo("嘿！那边那位，这是你头一回来吧，嗯？我师父不轻易和任何人见面，他很忙的。而且看你的样子，我可不觉得他会在意你。哈！不过今天你运气好...告诉你，如果你能打败我，我就允许你去见见我师父。你意下如何啊？");
                     } else if (status == 1) {
                         if (mode == 0) {
-                            cm.sendNext("Haha! Who are you trying to impress with a heart like that?\r\nGo back home where you belong!");
+                            cm.sendNext("哈哈！你想用这副可怜巴巴的模样讨好谁？\r\n从哪儿来回哪儿去吧！");
                         } else {
                             if (cm.getClient().getChannelServer().getMapFactory().getMap(925020010).getCharacters().size() > 0) {
-                                cm.sendOk("Someone is already in Dojo.");
+                                cm.sendOk("道场里已经有人了。");
                                 cm.dispose();
                                 return;
                             }
@@ -92,7 +92,7 @@ function action(mode, type, selection) {
                     }
                 } else if (cm.getPlayer().getDojoStage() > 0) {
                     if (status == 0) {
-                        cm.sendYesNo("The last time you took the challenge by yourself, you went up to level " + cm.getPlayer().getDojoStage() + ". I can take you there right now. Do you want to go there?");
+                        cm.sendYesNo("上一次你独自挑战道场时，打到了第 " + cm.getPlayer().getDojoStage() + " 层。现在我可以直接送你去那里。你想去吗？");
                     } else {
                         cm.warp(mode == 1 ? 925020000 + cm.getPlayer().getDojoStage() * 100 : 925020100, 0);
                         cm.dispose();
@@ -100,7 +100,7 @@ function action(mode, type, selection) {
                 } else {
                     for (var i = 1; i < 39; i++) { //only 32 stages, but 38 maps
                         if (cm.getClient().getChannelServer().getMapFactory().getMap(925020000 + 100 * i).getCharacters().size() > 0) {
-                            cm.sendOk("Someone is already in the Dojo." + i);
+                            cm.sendOk("道场里已经有人了。" + i);
                             cm.dispose();
                             return;
                         }
@@ -113,7 +113,7 @@ function action(mode, type, selection) {
             } else if (selectedMenu == 1) { //I want to challenge him with a party.
                 var party = cm.getPlayer().getParty();
                 if (party == null) {
-                    cm.sendNext("Where do you think you're going? You're not even the party leader! Go tell your party leader to talk to me.");
+                    cm.sendNext("你以为你能去哪儿？你这人连队长都不是！让你的队长来跟我说。");
                     cm.dispose();
                     return;
                 }
@@ -129,16 +129,16 @@ function action(mode, type, selection) {
                 }
                 var isBetween30 = highest - lowest < 30;
                 if (party.getLeader().getId() != cm.getPlayer().getId()) {
-                    cm.sendNext("Where do you think you're going? You're not even the party leader! Go tell your party leader to talk to me.");
+                    cm.sendNext("你以为你能去哪儿？你这人连队长都不是！让你的队长来跟我说。");
                     cm.dispose();
                 } else if (party.getMembers().size() == 1) {
-                    cm.sendNext("You're going to take on the challenge as a one-man party?");
+                    cm.sendNext("你要以一人队伍的身份挑战吗？");
                 } else if (!isBetween30) {
-                    cm.sendNext("Your partys level ranges are too broad to enter. Please make sure all of your party members are within #r30 levels#k of each other.");
+                    cm.sendNext("你的队伍等级差距太大，没法进去。所有队员的等级差得保持在 #r30级#k 以内。");
                 } else {
                     for (var i = 1; i < 39; i++) { //only 32 stages, but 38 maps
                         if (cm.getClient().getChannelServer().getMapFactory().getMap(925020000 + 100 * i).getCharacters().size() > 0) {
-                            cm.sendOk("Someone is already in the Dojo.");
+                            cm.sendOk("道场里已经有人了。");
                             cm.dispose();
                             return;
                         }
@@ -155,10 +155,10 @@ function action(mode, type, selection) {
                     return;
                 }
                 if (status == 0) {
-                    var selStr = "You have #b" + cm.getPlayer().getDojoPoints() + "#k training points. Master prefers those with great talent. If you obtain more points than the average, you can receive a belt depending on your score.\r\n";
+                    var selStr = "你有 #b" + cm.getPlayer().getDojoPoints() + "#k 点道场点数。师父很青睐天赋异禀的家伙。如果你有出众的道场点数，就可以根据具体得点收到一根道场腰带。\r\n";
                     for (var i = 0; i < belts.length; i++) {
                         if (cm.haveItemWithId(belts[i], true)) {
-                            selStr += "\r\n     #i" + belts[i] + "# #t" + belts[i] + "#(Obtain)";
+                            selStr += "\r\n     #i" + belts[i] + "# #t" + belts[i] + "#（已持有）";
                         } else {
                             selStr += "\r\n#L" + i + "##i" + belts[i] + "# #t" + belts[i] + "#l";
                         }
@@ -172,41 +172,41 @@ function action(mode, type, selection) {
                         if (cm.getPlayer().getLevel() > level) {
                             cm.gainItem(belt, 1);
                         } else {
-                            cm.sendNext("In order to receive #i" + belt + "# #b#t" + belt + "##k, you have to be at least over level #b" + level + "#k and you need to have earned at least #b" + points + " training points#k.\r\n\r\nIf you want to obtain this belt, you need #r" + (points - cm.getPlayer().getDojoPoints()) + "#k more training points.");
+                            cm.sendNext("想获得 #i" + belt + "# #b#t" + belt + "##k，你的等级必须达到 #b" + level + "#k，并且至少拥有 #b" + points + " 点道场点数#k。\r\n\r\n如果想获得腰带，还需要 #r" + (points - cm.getPlayer().getDojoPoints()) + "#k 点道场点数。");
                         }
                     } else {
-                        cm.sendNext("In order to receive #i" + belt + "# #b#t" + belt + "##k, you have to be at least over level #b" + level + "#k and you need to have earned at least #b" + points + " training points#k.\r\n\r\nIf you want to obtain this belt, you need #r" + (points - cm.getPlayer().getDojoPoints()) + "#k more training points.");
+                        cm.sendNext("想获得 #i" + belt + "# #b#t" + belt + "##k，你的等级必须达到 #b" + level + "#k，并且至少拥有 #b" + points + " 点道场点数#k。\r\n\r\n如果想获得腰带，还需要 #r" + (points - cm.getPlayer().getDojoPoints()) + "#k 点道场点数。");
                     }
                     cm.dispose();
                 }
             } else if (selectedMenu == 3) { //I want to reset my training points.
                 if (status == 0) {
-                    cm.sendYesNo("You do know that if you reset your training points, it returns to 0, right? Although, that's not always a bad thing. If you can start earning training points again after you reset, you can receive the belts once more. Do you want to reset your training points now?");
+                    cm.sendYesNo("如果重置道场点数，它就归零了，你明白吧？不过这也不完全是坏事。要是你在重置后重新收集道场点数，就能再获得同样的腰带了。现在要重置道场点数吗？");
                 } else if (status == 1) {
                     if (mode == 0) {
-                        cm.sendNext("Do you need to gather yourself or something? Come back after you take a deep breath.");
+                        cm.sendNext("你是需要清醒一下还是怎样？去外面透透气再回来找我吧。");
                     } else {
                         cm.getPlayer().setDojoPoints(0);
-                        cm.sendNext("There! All your training points have been reset. Think of it as a new beginning and train hard!");
+                        cm.sendNext("好了！你的道场点数已经清零了。把它视为一个新起点，努力修行吧！");
                     }
                     cm.dispose();
                 }
             } else if (selectedMenu == 4) { //I want to receive a medal.
                 if (status == 0 && cm.getPlayer().getVanquisherStage() <= 0) {
-                    cm.sendYesNo("You haven't attempted the medal yet? If you defeat one type of monster in Mu Lung Dojo #b100 times#k you can receive a title called #b#t" + (1142033 + cm.getPlayer().getVanquisherStage()) + "##k. It looks like you haven't even earned the #b#t" + (1142033 + cm.getPlayer().getVanquisherStage()) + "##k... Do you want to try out for the #b#t" + (1142033 + cm.getPlayer().getVanquisherStage()) + "##k?");
+                    cm.sendYesNo("你还没达到领取徽章的要求啊？在武陵道场里把同一个敌人打倒#b100次#k才能领取 #b#t" + (1142033 + cm.getPlayer().getVanquisherStage()) + "##k。你好像都没有打败 #b#t" + (1142033 + cm.getPlayer().getVanquisherStage()) + "##k 100次... 想不想试着打败#b#t" + (1142033 + cm.getPlayer().getVanquisherStage()) + "##k?");
                 } else if (status == 1 || cm.getPlayer().getVanquisherStage() > 0) {
                     if (mode == 0) {
-                        cm.sendNext("If you don't want to, that's fine.");
+                        cm.sendNext("没有这个想法，那就算了。");
                         cm.dispose();
                     } else {
                         if (cm.getPlayer().getDojoStage() > 37) {
-                            cm.sendNext("You have complete all medals challenges.");
+                            cm.sendNext("你达成了所有徽章挑战。");
                         } else if (cm.getPlayer().getVanquisherKills() < 100 && cm.getPlayer().getVanquisherStage() > 0) {
-                            cm.sendNext("You still need #b" + (100 - cm.getPlayer().getVanquisherKills()) + "#k in order to obtain the #b#t" + (1142032 + cm.getPlayer().getVanquisherStage()) + "##k. Please try a little harder. As a reminder, only the mosnters that have been summoned by our Master in Mu Lung Dojo are considered. Oh, and make sure you're not hunting the monsters and exiting!#r If you don't go to the next level after defeating the monster, it doesn't count as a win#k.");
+                            cm.sendNext("还差 #b" + (100 - cm.getPlayer().getVanquisherKills()) + "#k 次才能领取 #b#t" + (1142032 + cm.getPlayer().getVanquisherStage()) + "##k。再加把劲儿。记住，只有师父在武陵道场里召唤的怪物才算数。别忘了离开每一层之前清理所有的怪物！#r要是没清理完怪物就进入下一层，那就不算一次胜利。#k.");
                         } else if (cm.getPlayer().getVanquisherStage() <= 0) {
                             cm.getPlayer().setVanquisherStage(1);
                         } else {
-                            cm.sendNext("You have obtained #b#t" + (1142032 + cm.getPlayer().getVanquisherStage()) + "##k.");
+                            cm.sendNext("你获得了 #b#t" + (1142032 + cm.getPlayer().getVanquisherStage()) + "##k.");
                             cm.gainItem(1142033 + cm.getPlayer().getVanquisherStage(), 1);
                             cm.getPlayer().setVanquisherStage(cm.c.getPlayer().getVanquisherStage() + 1);
                             cm.getPlayer().setVanquisherKills(0);
@@ -215,7 +215,7 @@ function action(mode, type, selection) {
                     cm.dispose();
                 }
             } else if (selectedMenu == 5) { //What is a Mu Lung Dojo?
-                cm.sendNext("Our master is the strongest person in Mu Lung. The place he built is called the Mu Lung Dojo, a building that is 38 stories tall! You can train yourself as you go up each level. Of course, it'll be hard for someone at your level to reach the top.");
+                cm.sendNext("我的师父是武陵最强的存在。这座武陵道场就是他一手创建的，足足有 #r38层#k 那么高！你可以一层一层地爬上去，锻炼自己。当然了，想要登顶可不太容易。");
                 cm.dispose();
             }
         } else {
@@ -231,7 +231,7 @@ function action(mode, type, selection) {
             cm.dispose();
         } else if (selectedMenu == 1) { //I want to leave
             if (status == 0) {
-                cm.sendAcceptDecline("So, you're giving up? You're really going to leave?");
+                cm.sendAcceptDecline("怎么，你要放弃了？真的要退场吗？");
             } else {
                 if (mode == 1) {
                     cm.warp(925020002, "st00");
@@ -240,14 +240,14 @@ function action(mode, type, selection) {
             }
         } else if (selectedMenu == 2) { //I want to record my score up to this point
             if (status == 0) {
-                cm.sendYesNo("If you record your score, you can start where you left off the next time. Isn't that convenient? Do you want to record your current score?");
+                cm.sendYesNo("如果记录目前为止的得分，就可以从上次离开的地方继续挑战。方便吧？你想记录现在的得分吗？");
             } else {
                 if (mode == 0) {
-                    cm.sendNext("You think you can go even higher? Good luck!");
+                    cm.sendNext("你觉得自己还能更进一步？哈哈！");
                 } else if (925020000 + cm.getPlayer().getDojoStage() * 100 == cm.getMapId()) {
-                    cm.sendOk("Your score have already been recorded. Next time you get to challenge the Dojo, you'll be able to come back to this point.");
+                    cm.sendOk("你的得分已经记好了。下次你来挑战道场，就能回到这里。");
                 } else {
-                    cm.sendNext("I recorded your score. If you tell me the next time you go up, you'll be able to start where you left off.");
+                    cm.sendNext("我记下了你的得分。下次想上去的时候告诉我，你就可以从离开的位置开始挑战。");
                     cm.getPlayer().setDojoStage((cm.getMapId() - 925020000) / 100);
                 }
                 cm.dispose();
@@ -255,10 +255,10 @@ function action(mode, type, selection) {
         }
     } else {
         if (mode == 0) {
-            cm.sendNext("Stop changing your mind! Soon, you'll be crying, begging me to go back.");
+            cm.sendNext("别犹豫不决了！很快你就会哭着求我回来。");
         } else if (mode == 1) {
             cm.warp(925020002, 0);
-            cm.getPlayer().message("Can you make up your mind please?");
+            cm.getPlayer().message("你能不能拿定主意啊？");
         }
         cm.dispose();
     }

@@ -38,13 +38,13 @@ function start(mode, type, selection) {
         if (status == 0) {
             em = qm.getEventManager("BalrogQuest");
             if (em == null) {
-                qm.sendOk("Sorry, but the BalrogQuest is closed.");
+                qm.sendOk("很抱歉，巴尔格奎斯特酒店已经关门了.");
                 return;
             }
 
             var em = qm.getEventManager("BalrogQuest");
             if (!em.startInstance(qm.getPlayer())) {
-                qm.sendOk("There is currently someone in this map, come back later.");
+                qm.sendOk("地图上有人，请稍后再来.");
             } else {
                 qm.forceStartQuest();
                 qm.dispose();

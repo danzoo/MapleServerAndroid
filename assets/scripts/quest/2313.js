@@ -16,16 +16,16 @@ function start(mode, type, selection) {
         if (type == 1 && mode == 0) {
             status -= 2;
         } else {
-            qm.sendOk("There's not much time. Please hurry.");
+            qm.sendOk("时间不多了。请快点。");
             qm.dispose();
             return;
         }
     }
     if (status == 0) {
-        qm.sendAcceptDecline("I have told our #bMinister of Home Affairs#k of your abilities. Please go pay a visit to him immediately.");
+        qm.sendAcceptDecline("我已经跟#b内务部长#k说明了你的能力.请立即去看联系他");
     } else if (status == 1) {
         qm.forceStartQuest();
-        qm.sendOk("Save our kingdom! We believe in you!");
+        qm.sendOk("请拯救我们的王国，我相信你！");
     } else if (status == 2) {
         qm.dispose();
     }

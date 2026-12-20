@@ -9,9 +9,9 @@ var status = -1;
 
 function start() {
     if (cm.getMapId() != 922010000 && cm.getMapId() != 922010800) {
-        cm.sendYesNo("You'll have to start over from scratch if you want to take a crack at this quest after leaving this stage. Are you sure you want to leave this map?");
+        cm.sendYesNo("离开这一关后，如果你想再挑战这个任务，就得从头开始了。你确定要离开这张地图吗？");
     } else if (cm.getMapId() == 922010800) {
-        cm.sendSimple("Do you need some help?#b\r\n#L0#I need Platform Puppet.#l\r\n#L1#I want to get out of here.#l#k");
+        cm.sendSimple("需要帮忙吗？#b\r\n#L0#我需要平台玩偶。#l\r\n#L1#我想离开这里。#l#k");
     } else {
         cm.removeAll(4001022); // pass of dimension
         cm.removeAll(4001023);
@@ -25,7 +25,7 @@ function action(mode, type, selection) {
     if (mode == 1) {
         status++;
     } else if (mode == 0 && (status == 0 || status == -1)) {
-        cm.sendNext("I see. Gather up the strength of your party members and try harder!");
+        cm.sendNext("我明白了。集合队员的力量，再加把劲吧！");
         cm.dispose();
         return;
     } else {
@@ -34,11 +34,11 @@ function action(mode, type, selection) {
     if (status == 0) {
         if (cm.getMapId() == 922010800) {
             if (selection == 0) {
-                cm.sendNext("You have received a Platform Puppet. If you place it on the platform, it will have the same effect as someone standing there.\r\nRemember, though, this is an item that can only be used in here.");
+                cm.sendNext("你得到了平台玩偶。把它放在平台上，就会产生和有人站在那里一样的效果。\r\n不过要记住，这个道具只能在这里使用。");
                 cm.gainItem(4001454, 1);
                 cm.dispose();
             } else {
-                cm.sendYesNo("You'll have to start over from scratch if you want to take a crack at this quest after leaving this stage. Are you sure you want to leave this map?");
+                cm.sendYesNo("离开这一关后，如果你想再挑战这个任务，就得从头开始了。你确定要离开这张地图吗？");
             }
         } else {
             var eim = cm.getPlayer().getEventInstance();

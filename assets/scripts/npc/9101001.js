@@ -27,7 +27,7 @@
 var status = 0;
 
 function start() {
-    cm.sendNext("You have finished all your trainings. Good job. You seem to be ready to start with the journey right away! Good, I will let you move on to the next place.");
+    cm.sendNext("你已经完成了所有训练，干得不错。看来你已经准备好立刻启程了！好，我这就送你前往下一个地方。");
 }
 
 function action(mode, type, selection) {
@@ -36,7 +36,7 @@ function action(mode, type, selection) {
     } else {
         status++;
         if (status == 1) {
-            cm.sendNextPrev("But remember, once you get out of here, you will enter a village full with monsters. Well them, good bye!");
+            cm.sendNextPrev("但要记住，一旦离开这里，你就会进入一片遍地怪物的郊野。好了，祝你好运！");
         } else if (status == 2) {
             cm.warp(40000, 0);
             cm.gainExp(3);

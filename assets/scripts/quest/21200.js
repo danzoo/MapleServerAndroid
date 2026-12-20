@@ -26,15 +26,15 @@ function start(mode, type, selection) {
     status++;
     if (mode != 1) {
         if (mode == 0 && type == 12) {
-            qm.sendNext("Come back again when you have took your desition wisely.");
+            qm.sendNext("当你决定好了再回来找我。");
         }
         qm.dispose();
         return;
     }
     if (status == 0) {
-        qm.sendAcceptDecline("How is the training going? Wow, you've reached such a high level! That's amazing. I knew you would do just fine on Victoria Island... Oh, look at me. I'm wasting your time. I know you're busy, but you'll have to return to the island for a bit.");
+        qm.sendAcceptDecline("训练进展如何？哇，看来水平提高了！太棒了。我知道你在金银岛会混的不错。。。哦，看看我。我好像打扰到你了。我知道你很忙，但你得回岛上一趟。");
     } else if (status == 1) {
-        qm.sendOk("Your #b#p1201001##k in #b#m140000000##k is acting strange all of a sudden. According to the records, the Polearm acts this way when it is calling for its master. #bPerhaps it's calling for you#k. Please return to the island and check things out.");
+        qm.sendOk("你的#b#p1201001###b#m140000000##k最近总闹腾，根据记载，大战斧在召唤主人的时候就会这样嗷嗷叫。#它在召唤你。请回到岛上，看看啥情况。");
     } else if (status == 2) {
         qm.startQuest();
         qm.dispose();
@@ -45,39 +45,39 @@ function end(mode, type, selection) {
     status++;
     if (mode != 1) {
         if (mode == 0 && type == 1) {
-            qm.sendNext("Hey! At least say you tried!");
+            qm.sendNext("嘿！起码你试过了!");
         }
         qm.dispose();
         return;
     }
     if (status == 0) {
-        qm.sendNext("Voom voom voom voom voom....");
+        qm.sendNext("嗡 嗡 嗡 嗡 嗡....");
     }//Giant Polearm
     else if (status == 1) {
-        qm.sendNextPrev("#b(The #p1201001# is producing an undulating echo. But who is that boy standing over there?)", 2);
+        qm.sendNextPrev("#b(#p1201001#产生了一个α波，恍惚间旁边出现了一个小男孩。)", 2);
     } else if (status == 2) {
-        qm.sendNextPrev("#b(You've never seen him before. He doesn't look human.)", 2);
+        qm.sendNextPrev("#b(你以前从没见过他，他看起来不像正经人。)", 2);
     } else if (status == 3) {
-        qm.sendNextPrev("Yo, Aran! Do you not hear me? I said, do you not hear me! Ugh, how frustating!");
+        qm.sendNextPrev("哟，兄弟，战神！你能听到吗？我说，你没听见吗！呃，真是活见鬼！");
     } else if (status == 4) {
-        qm.sendNextPrev("#b(Hm? Who's voice was that? It sounds like an angry boy...)", 2);
+        qm.sendNextPrev("#b(嗯？什么动静？听起来像个愤怒的男孩。。。)", 2);
     } else if (status == 5) {
-        qm.sendNextPrev("Ugh, my only master had to end up trapped in ice for hundreds of years, abandoning me completely, and is now completely ignoring me.");
+        qm.sendNextPrev("可恶，伙计！我唯一的主人被困在冰里几百年，完全抛弃了我，现在还无视我。搞什么鬼！！");
     } else if (status == 6) {
-        qm.sendNextPrev("Who...are you?", 2);
+        qm.sendNextPrev("你到底是谁。。。？", 2);
     } else if (status == 7) {
-        qm.sendNextPrev("Aran? Do you hear me now? It's me! Don't you recognize me? I'm your weapon, #b#p1201002# the Polearm#k!");
+        qm.sendNextPrev("战神，你现在听到我说话了吗？是我！你不记得我了吗？你的小甜甜！#b#p1201002#战矛#k！");
     } else if (status == 8) {
-        qm.sendNextPrev("#b(...#p1201002#? A #p1201001# can talk?)", 2);
+        qm.sendNextPrev("#b(...#p1201002#?#p1201001#他居然会说话？？)", 2);
     } else if (status == 9) {
-        qm.sendNextPrev("What's with that suspicious look on your face? I know you've lost your memory, but did you forgot about me, too? How could you?!");
+        qm.sendNextPrev("你脸上那可疑的表情是怎么回事？我知道你失忆了，但是连我也忘了吗？");
     } else if (status == 10) {
-        qm.sendNextPrev("I'm so sorry, but I can't remember a thing.", 2);
+        qm.sendNextPrev("很抱歉，但我什么都记不起来了。", 2);
     } else if (status == 11) {
-        qm.sendYesNo("Sorry doesn't cut it! Do you know how lonely and bored I was for hundreds of years? I don't care what it takes! Remember me! Remember me now!");
+        qm.sendYesNo("闭嘴，蠢货！现在说什么都没用了！你知道这几百年来我有多孤独、多无聊吗？从今往后！记住我！现在给我记住我！");
     } else if (status == 12) {
         qm.completeQuest();
-        qm.sendNext("#b(The voice that claims to be #p1201002# the #p1201001# is yelling in frustration. You don't think this conversation is going anywhere. You better go talk to #p1201000# first.)", 2);
+        qm.sendNext("#b(自称是#p1201002#这个#p1201001#在叽里呱啦不知道说些什么, 你不认为这次谈话会有任何进展。你最好去和我谈谈#p1201000#.)", 2);
         //qm.sendNoExit("#b(The voice that claims to be #p1201002# the #p1201001# is yelling in frustration. You don't think this conversation is going anywhere. You better go talk to #p1201000# first.)", true);
     } else if (status == 13) {
         //qm.showVideo("Maha");

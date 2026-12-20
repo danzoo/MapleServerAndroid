@@ -21,11 +21,11 @@ function start(mode, type, selection) {
         }
 
         if (status == 0) {
-            qm.sendNext("So you have lost the #bZenumist cape#k. I can make another one for you but I'll need some materials");
+            qm.sendNext("原来你把#b蒙特鸠披风#k弄丢了。我可以再给你做一件，不过需要一些材料。");
         } else if (status == 1) {
-            qm.sendAcceptDecline("To make the new cape, I need you to bring me #b5 #t4021003##k, #b10 #t4000021##k and #b10000 mesos#k");
+            qm.sendAcceptDecline("为了制作新的披风，我需要你带来#b5个#t4021003##k、#b10个#t4000021##k和#b10000金币#k。");
         } else if (status == 2) {
-            qm.sendOk("Come back to me when you have all of the items");
+            qm.sendOk("等你集齐所有物品再来找我吧。");
             qm.forceStartQuest();
         } else if (status == 3) {
             qm.dispose();

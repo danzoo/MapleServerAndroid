@@ -42,9 +42,9 @@ function start(mode, type, selection) {
                 return;
             }
 
-            qm.sendNext("Okay... so here's our plan to defeat Scrooge and his dastardly plans. The Force of the Spirit I gave you is an item packed with mana. It's an item you'll definitely use at the map I am about to send you. In order to do that, you'll have to bring your party members with you as well. You should bring your party members here or form one right now!");
+            qm.sendNext("好吧... 这是一个打败史克鲁奇和粉碎他奸计的计划. 请在我将你传送过去后的地图上释放灵魂之力中的魔力. 为此你需要组建一个队伍并将你的队员带来这里!");
         } else if (status == 1) {
-            qm.sendAcceptDecline("Would you like to move forward?");
+            qm.sendAcceptDecline("你想离开了吗?");
         } else if (status == 2) {
             var level = qm.getPlayer().getLevel();
 

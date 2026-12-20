@@ -29,11 +29,11 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            cm.sendYesNo("Amidst the throng of spider webs, there's a wall behind it that seems to have something written on it. Perhaps you should take a closer look at the wall?");
+            cm.sendYesNo("在密密麻麻的蜘蛛网后面，有一面墙，上面似乎写着什么。也许你该仔细看看那面墙？");
         }
         else if (status == 1) {
             cm.setQuestProgress(3311, 5);
-            cm.sendOk("On a wall full of graffiti, there seems to be a phrase that really stands out above the rest. #bIt's in a form of a pendant...#k What does that mean?");
+            cm.sendOk("在一面满是涂鸦的墙上，好像有一句话特别显眼。#b它呈吊坠的形状……#k这是什么意思呢？");
         }
         else {
             cm.dispose();

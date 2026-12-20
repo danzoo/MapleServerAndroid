@@ -17,10 +17,10 @@ function action(mode, type, selection) {
 
 
     if (status == 0) {
-        cm.sendGetText("The entrance of the Sealed Shrine... #bPassword#k!");
+        cm.sendGetText("这里是封印的寺院入口...#b暗号#k！");
     } else if (status == 1) {
         if (cm.getWarpMap(925040100).countPlayers() > 0) {
-            cm.sendOk("Someone is already attending the Sealed Shrine.");
+            cm.sendOk("已经有人进入了封印的寺院。");
             cm.dispose();
             return;
         }
@@ -28,12 +28,12 @@ function action(mode, type, selection) {
             if (cm.isQuestStarted(21747) && cm.getQuestProgressInt(21747, 9300351) == 0) {
                 cm.warp(925040100, 0);
             } else {
-                cm.playerMessage(5, "Although you said the right answer, some mysterious forces are blocking the way in.");
+                cm.playerMessage(5, "说出了正确答案，但仍有一股神秘的力量在入口处阻挡。");
             }
 
             cm.dispose();
         } else {
-            cm.sendOk("#rWrong!");
+            cm.sendOk("#r答案错误#k！");
         }
     } else if (status == 2) {
         cm.dispose();
