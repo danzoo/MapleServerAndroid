@@ -874,33 +874,8 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void Hide(boolean hide, boolean login) {
-        if (isGM() && hide != this.hidden) {
-            if (!hide) {
-                this.hidden = false;
-                sendPacket(PacketCreator.getGMEffect(0x10, (byte) 0));
-                List<BuffStat> dsstat = Collections.singletonList(BuffStat.DARKSIGHT);
-                getMap().broadcastGMMessage(this, PacketCreator.cancelForeignBuff(id, dsstat), false);
-                getMap().broadcastSpawnPlayerMapObjectMessage(this, this, false);
-
-                for (Summon ms : this.getSummonsValues()) {
-                    getMap().broadcastNONGMMessage(this, PacketCreator.spawnSummon(ms, false), false);
-                }
-
-                for (MapObject mo : this.getMap().getMonsters()) {
-                    Monster m = (Monster) mo;
-                    m.aggroUpdateController();
-                }
-            } else {
-                this.hidden = true;
-                sendPacket(PacketCreator.getGMEffect(0x10, (byte) 1));
-                if (!login) {
-                    getMap().broadcastNONGMMessage(this, PacketCreator.removePlayerFromMap(getId()), false);
-                }
-                List<Pair<BuffStat, Integer>> ldsstat = Collections.singletonList(new Pair<BuffStat, Integer>(BuffStat.DARKSIGHT, 0));
-                getMap().broadcastGMMessage(this, PacketCreator.giveForeignBuff(id, ldsstat), false);
-                this.releaseControlledMonsters();
-            }
-            sendPacket(PacketCreator.enableActions());
+        if (hide != this.hidden && (!hide || isGM())) {
+            applyHide(hide, login);
         }
     }
 
@@ -908,8 +883,44 @@ public class Character extends AbstractCharacterObject {
         Hide(hide, false);
     }
 
+    // Admin console path: hide or reveal the target regardless of its GM level.
+    public void forceHide(boolean hide) {
+        if (hide != this.hidden) {
+            applyHide(hide, false);
+        }
+    }
+
+    private void applyHide(boolean hide, boolean login) {
+        if (!hide) {
+            this.hidden = false;
+            sendPacket(PacketCreator.getGMEffect(0x10, (byte) 0));
+            List<BuffStat> dsstat = Collections.singletonList(BuffStat.DARKSIGHT);
+            getMap().broadcastGMMessage(this, PacketCreator.cancelForeignBuff(id, dsstat), false);
+            getMap().broadcastSpawnPlayerMapObjectMessage(this, this, false);
+
+            for (Summon ms : this.getSummonsValues()) {
+                getMap().broadcastNONGMMessage(this, PacketCreator.spawnSummon(ms, false), false);
+            }
+
+            for (MapObject mo : this.getMap().getMonsters()) {
+                Monster m = (Monster) mo;
+                m.aggroUpdateController();
+            }
+        } else {
+            this.hidden = true;
+            sendPacket(PacketCreator.getGMEffect(0x10, (byte) 1));
+            if (!login) {
+                getMap().broadcastNONGMMessage(this, PacketCreator.removePlayerFromMap(getId()), false);
+            }
+            List<Pair<BuffStat, Integer>> ldsstat = Collections.singletonList(new Pair<BuffStat, Integer>(BuffStat.DARKSIGHT, 0));
+            getMap().broadcastGMMessage(this, PacketCreator.giveForeignBuff(id, ldsstat), false);
+            this.releaseControlledMonsters();
+        }
+        sendPacket(PacketCreator.enableActions());
+    }
+
     public void toggleHide(boolean login) {
-        Hide(!hidden);
+        Hide(!hidden, login);
     }
 
     public void cancelMagicDoor() {

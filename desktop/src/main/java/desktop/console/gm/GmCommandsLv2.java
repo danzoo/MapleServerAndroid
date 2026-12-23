@@ -182,26 +182,38 @@ public final class GmCommandsLv2 {
         });
 
         // was: "@hide" / "@unhide" - both cast invisibility on the typist
-        r.add(new String[]{"hide", "unhide"}, "<角色名>", "给该角色施加隐身效果（游戏内这两个命令做的是同一件事）", (ctx, args) -> {
+        r.add("hide", "<角色名>", "让该角色隐身，其他玩家看不到他", (ctx, args) -> {
             if (GmContext.missing(args, 1)) {
-                ctx.println("用法: hide|unhide <角色名>");
+                ctx.println("用法: hide <角色名>");
                 return;
             }
             Character c = ctx.require(args[0]);
             if (c == null) {
                 return;
             }
-            Skill invis = SkillFactory.getSkill(9101004);
-            if (invis == null) {
-                ctx.fail("找不到隐身技能 9101004");
+            if (c.isHidden()) {
+                ctx.done(c.getName() + ": 已经是隐身状态");
                 return;
             }
-            if (invis.getEffect(invis.getMaxLevel()) == null) {
-                ctx.fail("隐身技能 9101004 没有可用的效果数据");
+            c.forceHide(true);
+            ctx.done(c.getName() + ": 已隐身");
+        });
+
+        r.add("unhide", "<角色名>", "解除该角色的隐身，让其他玩家立即看到他", (ctx, args) -> {
+            if (GmContext.missing(args, 1)) {
+                ctx.println("用法: unhide <角色名>");
                 return;
             }
-            invis.getEffect(invis.getMaxLevel()).applyTo(c);
-            ctx.done(c.getName() + ": 已施加隐身效果（游戏内 hide/unhide 都是再施放一次这个技能）");
+            Character c = ctx.require(args[0]);
+            if (c == null) {
+                return;
+            }
+            if (!c.isHidden()) {
+                ctx.done(c.getName() + ": 当前没有隐身");
+                return;
+            }
+            c.forceHide(false);
+            ctx.done(c.getName() + ": 已解除隐身");
         });
 
         // was: "@sp [玩家名] <新sp>"

@@ -2067,31 +2067,18 @@ public class Monster extends AbstractLoadedLife {
     }
 
     /**
-     * Applied damage input for this mob, enough damage taken implies an aggro
-     * target update for the attacker shortly.
+     * Applied damage input for this mob: the attacker always takes control of it.
      */
     public void aggroMonsterDamage(Character attacker, int damage) {
         MonsterAggroCoordinator mmac = this.getMapAggroCoordinator();
         mmac.addAggroDamage(this, attacker.getId(), damage);
 
-        Character chrController = this.getController();    // aggro based on DPS rather than first-come-first-served, now live after suggestions thanks to MedicOP, Thora, Vcoc
+        // The hit reaction (flinch, knockback) is played by whichever client controls the mob,
+        // so the player who just hit it is always handed control; otherwise the blow lands on a
+        // client that does not own the mob and the mob only snaps when control finally moves.
+        Character chrController = this.getController();
         if (chrController != attacker) {
-            if (this.getMapAggroCoordinator().isLeadingCharacterAggro(this, attacker)) {
-                this.aggroSwitchController(attacker, true);
-            } else {
-                this.setControllerHasAggro(true);
-                this.aggroUpdatePuppetVisibility();
-            }
-            
-            /*
-            For some reason, some mobs loses aggro on controllers if other players also attacks them.
-            Maybe Nexon intended to interchange controllers at every attack...
-            
-            else if (chrController != null) {
-                chrController.sendPacket(PacketCreator.stopControllingMonster(this.getObjectId()));
-                aggroMonsterControl(chrController.getClient(), this, true);
-            }
-            */
+            this.aggroSwitchController(attacker, true);
         } else {
             this.setControllerHasAggro(true);
             this.aggroUpdatePuppetVisibility();

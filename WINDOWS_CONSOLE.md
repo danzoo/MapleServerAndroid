@@ -222,9 +222,9 @@ Gave 100000 exp to Dan (now Lv31)
 | 游戏内命令类（`server-core/client/command/commands/gm0..gm6`） | **175 个** |
 | 游戏内在 `CommandsExecutor` 注册的命令名（含别名） | **179 个** |
 | 控制台 GM 层注册键 | **179 个**（一一对上，无遗漏、无多余） |
-| `help gm` 列出的条数 | **174 条**（5 个别名折进主人那行的「别名:」） |
+| `help gm` 列出的条数 | **175 条**（4 个别名折进主人那行的「别名:」） |
 
-折进别名的 5 个名字：`commands`→`help`、`unhide`→`hide`、`summon`→`warphere`、`reach` 和 `follow`→`warpto`。
+折进别名的 4 个名字：`commands`→`help`、`summon`→`warphere`、`reach` 和 `follow`→`warpto`。
 
 控制台按游戏内注册档位分 7 个文件，键数：Lv0 **27** / Lv1 **6** / Lv2 **40** / Lv3 **60** / Lv4 **24** / Lv5 **6** / Lv6 **16** = 179。
 
@@ -265,7 +265,7 @@ Gave 100000 exp to Dan (now Lv31)
 - **地图上的怪/NPC 与地图效果**：`pmob`、`pmobremove`、`npc`、`pnpc`、`pnpcremove`、`eraseallpnpcs`、`playernpc`、`playernpcremove`、`mobhp`、`bosshp`、`mobskill`、`debuff`、`unbug`、`healmap`、`night`、`mutemap`（地图禁言）、`music`、`bomb`
 - **传送门**：`openportal`、`closeportal`、`reloadportals`
 - **掉落与物品**：`item`、`proitem`、`drop`、`cleardrops`、`loot`、`itemvac`、`forcevac`、`whatdropsfrom`、`whodrops`、`dispose`、`droplimit`、`togglecoupon`、`supplyratecoupon`
-- **角色养成**：`level`、`job`、`ap`、`sp`、`str`、`dex`、`int`、`luk`、`fame`、`maxstat`、`maxhpmp`、`hpmp`、`maxenergy`、`maxskill`、`resetskill`、`setstat`、`seteqstat`、`equiplv`、`empowerme`、`buff`、`buffme`、`face`、`hair`、`heal`、`hurt`、`checkdmg`、`toggleexp`、`fly`、`hide`(`unhide`)
+- **角色养成**：`level`、`job`、`ap`、`sp`、`str`、`dex`、`int`、`luk`、`fame`、`maxstat`、`maxhpmp`、`hpmp`、`maxenergy`、`maxskill`、`resetskill`、`setstat`、`seteqstat`、`equiplv`、`empowerme`、`buff`、`buffme`、`face`、`hair`、`heal`、`hurt`、`checkdmg`、`toggleexp`、`fly`、`hide`、`unhide`
 - **货币与点数**：`givems`、`givenx`、`giverp`、`givevp`、`points`、`recharge`
 - **任务与活动**：`startquest`、`completequest`、`resetquest`、`clearquest`、`clearquestcache`、`startevent`、`endevent`、`startmapevent`、`stopmapevent`、`joinevent`、`leaveevent`、`reloadevents`
 - **世界与频道**：`addworld`、`addchannel`、`removechannel`、`servermessage`、`notice`、`gm`（黄字广播给在线 GM）、`saveall`、`dcall`、`clearsavelocs`

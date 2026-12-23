@@ -268,7 +268,16 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         totDamageToOneMonster += eachd;
                     }
                     totDamage += totDamageToOneMonster;
+                    // The handoff below can send this attacker a SPAWN_MONSTER_CONTROL built from
+                    // monster.getPosition(). Build it from the server's own position, not the
+                    // reported claim held for this settlement: the claim is whole-pixel client
+                    // coordinates without the movement packets' -2 foot offset, so on a slope it
+                    // can sit just under the surface and drop the mob through the platform on
+                    // the receiving client.
+                    final Point claimPos = monster.getPosition();
+                    monster.setPosition(serverPos);
                     monster.aggroMonsterDamage(player, totDamageToOneMonster);
+                    monster.setPosition(claimPos);
                     if (player.getBuffedValue(BuffStat.PICKPOCKET) != null && (attack.skill == 0 || attack.skill == Rogue.DOUBLE_STAB || attack.skill == Bandit.SAVAGE_BLOW || attack.skill == ChiefBandit.ASSAULTER || attack.skill == ChiefBandit.BAND_OF_THIEVES || attack.skill == Shadower.ASSASSINATE || attack.skill == Shadower.TAUNT || attack.skill == Shadower.BOOMERANG_STEP)) {
                         Skill pickpocket = SkillFactory.getSkill(ChiefBandit.PICKPOCKET);
                         int picklv = (player.isGM()) ? pickpocket.getMaxLevel() : player.getSkillLevel(pickpocket);
