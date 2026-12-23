@@ -907,7 +907,6 @@ public class Client extends ChannelInboundHandlerAdapter {
     }
 
     private void removePartyPlayer(World wserv) {
-        MapleMap map = player.getMap();
         final Party party = player.getParty();
         final int idz = player.getId();
 
@@ -915,16 +914,8 @@ public class Client extends ChannelInboundHandlerAdapter {
             final PartyCharacter chrp = new PartyCharacter(player);
             chrp.setOnline(false);
             wserv.updateParty(party.getId(), PartyOperation.LOG_ONOFF, chrp);
-            if (party.getLeader().getId() == idz && map != null) {
-                PartyCharacter lchr = null;
-                for (PartyCharacter pchr : party.getMembers()) {
-                    if (pchr != null && pchr.getId() != idz && (lchr == null || lchr.getLevel() <= pchr.getLevel()) && map.getCharacterById(pchr.getId()) != null) {
-                        lchr = pchr;
-                    }
-                }
-                if (lchr != null) {
-                    wserv.updateParty(party.getId(), PartyOperation.CHANGE_LEADER, lchr);
-                }
+            if (party.getLeaderId() == idz) {
+                party.assignNewLeader(this);
             }
         }
     }

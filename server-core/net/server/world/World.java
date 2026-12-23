@@ -1001,7 +1001,8 @@ public class World {
                 party.updateMember(target);
                 break;
             case CHANGE_LEADER:
-                Character mc = party.getLeader().getPlayer();
+                PartyCharacter oldLeader = party.getLeader();
+                Character mc = oldLeader != null ? oldLeader.getPlayer() : null;
                 if (mc != null) {
                     EventInstanceManager eim = mc.getEventInstance();
 
@@ -1019,8 +1020,8 @@ public class World {
                             }
                         }
                     }
-                    party.setLeader(target);
                 }
+                party.setLeader(target);
                 break;
             default:
                 log.warn("Unhandled updateParty operation: {}", operation.name());

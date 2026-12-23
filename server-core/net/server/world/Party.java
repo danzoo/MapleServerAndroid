@@ -266,7 +266,12 @@ public class Party {
         lock.lock();
         try {
             for (PartyCharacter mpc : members) {
-                if (mpc.getId() != leaderId && (newLeadr == null || newLeadr.getLevel() < mpc.getLevel())) {
+                if (mpc.getId() == leaderId) {
+                    continue;
+                }
+                if (newLeadr == null
+                        || (mpc.isOnline() != newLeadr.isOnline() && mpc.isOnline())
+                        || (mpc.isOnline() == newLeadr.isOnline() && newLeadr.getLevel() < mpc.getLevel())) {
                     newLeadr = mpc;
                 }
             }
