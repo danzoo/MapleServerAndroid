@@ -23,23 +23,19 @@ package net.server.channel.handlers;
 
 import client.Character;
 import client.Client;
-import constants.id.ItemId;
-import constants.inventory.ItemConstants;
 import net.AbstractPacketHandler;
 import net.packet.InPacket;
 
 public final class FaceExpressionHandler extends AbstractPacketHandler {
+    private static final int MAX_EMOTE = 22;
+
     @Override
     public final void handlePacket(InPacket p, Client c) {
         Character chr = c.getPlayer();
         int emote = p.readInt();
 
-        if (emote > 7) {
-            int itemid = 5159992 + emote;   // thanks RajanGrewal (Darter) for reporting unchecked emote itemid
-            if (!ItemId.isFaceExpression(itemid) || chr.getInventory(ItemConstants.getInventoryType(itemid)).findById(itemid) == null) {
-                return;
-            }
-        } else if (emote < 1) {
+        // Basic emotes are 1..7 and the cash emotes 8..22 are all available by default.
+        if (emote < 1 || emote > MAX_EMOTE) {
             return;
         }
 
