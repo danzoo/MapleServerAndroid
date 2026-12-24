@@ -61,7 +61,13 @@ public class MobAttackInfoFactory {
 
                     Data deadlyAttack = attackData.getChildByPath("deadlyAttack");
                     int mpBurn = DataTool.getInt("mpBurn", attackData, 0);
+                    if (mpBurn <= 0) {
+                        mpBurn = DataTool.getInt("mpburn", attackData, 0);
+                    }
                     int disease = DataTool.getInt("disease", attackData, 0);
+                    if (disease <= 0) {
+                        disease = DataTool.getInt("desease", attackData, 0);
+                    }
                     int level = DataTool.getInt("level", attackData, 0);
                     int mpCon = DataTool.getInt("conMP", attackData, 0);
                     ret = new MobAttackInfo(mob.getId(), attack);

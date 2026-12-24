@@ -98,9 +98,13 @@ public class MobSkillFactory {
             int y = DataTool.getInt("y", skillData, 1);
             int count = DataTool.getInt("count", skillData, 1);
             long duration = SECONDS.toMillis(DataTool.getInt("time", skillData, 0));
-            long cooltime = SECONDS.toMillis(DataTool.getInt("interval", skillData, 0));
+            int intervalSeconds = DataTool.getInt("interval", skillData, 0);
+            if (intervalSeconds <= 0) {
+                intervalSeconds = DataTool.getInt("inteval", skillData, 0);
+            }
+            long cooltime = SECONDS.toMillis(intervalSeconds);
             int iprop = DataTool.getInt("prop", skillData, 100);
-            float prop = iprop / 100;
+            float prop = iprop / 100f;
             int limit = DataTool.getInt("limit", skillData, 0);
 
             Data ltData = skillData.getChildByPath("lt");

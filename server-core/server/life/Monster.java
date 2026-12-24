@@ -1525,11 +1525,9 @@ public class Monster extends AbstractLoadedLife {
     public int canUseAttack(int attackPos, boolean isSkill) {
         monsterLock.lock();
         try {
-            /*
             if (usedAttacks.contains(attackPos)) {
                 return -1;
             }
-            */
 
             Pair<Integer, Integer> attackInfo = MonsterInformationProvider.getInstance().getMobAttackInfo(this.getId(), attackPos);
             if (attackInfo == null) {
@@ -1540,12 +1538,6 @@ public class Monster extends AbstractLoadedLife {
             if (mp < mpCon) {
                 return -1;
             }
-            
-            /*
-            if (!this.applyAnimationIfRoaming(attackPos, null)) {
-                return -1;
-            }
-            */
 
             usedAttack(attackPos, mpCon, attackInfo.getRight());
             return 1;

@@ -441,8 +441,11 @@ public class MobSkill {
     private Rect calculateBoundingBox(Point posFrom) {
         Point mylt = new Point(lt.x + posFrom.x, lt.y + posFrom.y);
         Point myrb = new Point(rb.x + posFrom.x, rb.y + posFrom.y);
-        Rect bounds = new Rect(mylt.x, mylt.y, myrb.x - mylt.x, myrb.y - mylt.y);
-        return bounds;
+        int left = Math.min(mylt.x, myrb.x);
+        int top = Math.min(mylt.y, myrb.y);
+        int right = Math.max(mylt.x, myrb.x);
+        int bottom = Math.max(mylt.y, myrb.y);
+        return new Rect(left, top, right, bottom);
     }
 
     private List<MapObject> getObjectsInRange(Monster monster, MapObjectType objectType) {

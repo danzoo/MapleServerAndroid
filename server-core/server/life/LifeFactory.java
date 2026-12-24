@@ -205,23 +205,32 @@ public class LifeFactory {
             while (monsterSkillInfoData.getChildByPath(Integer.toString(i)) != null) {
                 int skillId = DataTool.getInt(i + "/skill", monsterSkillInfoData, 0);
                 int skillLv = DataTool.getInt(i + "/level", monsterSkillInfoData, 0);
-                MobSkillType type;
-                if (MobSkillType.from(skillId).isPresent()) {
-                    type = MobSkillType.from(skillId).get();
-                } else {
-                    throw new NoSuchElementException("No value present");
+                Optional<MobSkillType> typeOpt = MobSkillType.from(skillId);
+                if (typeOpt.isEmpty() || skillLv <= 0) {
+                    i++;
+                    continue;
                 }
+                MobSkillType type = typeOpt.get();
                 skills.add(new MobSkillId(type, skillLv));
 
-                Data monsterSkillData = monsterData.getChildByPath("skill" + (i + 1));
+                int action = DataTool.getInt(i + "/action", monsterSkillInfoData, i + 1);
+                Data monsterSkillData = monsterData.getChildByPath("skill" + action);
+                if (monsterSkillData == null && linkMid != 0) {
+                    Data linkedData = data.getData(StringUtil.getLeftPaddedStr(linkMid + ".img", '0', 11));
+                    if (linkedData != null) {
+                        monsterSkillData = linkedData.getChildByPath("skill" + action);
+                    }
+                }
                 if (monsterSkillData != null) {
                     int animationTime = 0;
                     for (Data effectEntry : monsterSkillData.getChildren()) {
                         animationTime += DataTool.getIntConvert("delay", effectEntry, 0);
                     }
 
-                    MobSkill skill = MobSkillFactory.getMobSkillOrThrow(type, skillLv);
-                    mi.setMobSkillAnimationTime(skill, animationTime);
+                    Optional<MobSkill> skillOpt = MobSkillFactory.getMobSkill(type, skillLv);
+                    if (skillOpt.isPresent()) {
+                        mi.setMobSkillAnimationTime(skillOpt.get(), animationTime);
+                    }
                 }
 
                 i++;
@@ -238,7 +247,8 @@ public class LifeFactory {
             }
 
             int mpCon = DataTool.getIntConvert("info/conMP", monsterAttackData, 0);
-            int coolTime = DataTool.getIntConvert("info/attackAfter", monsterAttackData, 0);
+            int attackAfter = DataTool.getIntConvert("info/attackAfter", monsterAttackData, 0);
+            int coolTime = Math.max(attackAfter, animationTime);
             attackInfos.add(new MobAttackInfoHolder(i, mpCon, coolTime, animationTime));
             i++;
         }

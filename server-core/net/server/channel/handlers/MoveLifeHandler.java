@@ -36,7 +36,7 @@ import tools.exceptions.EmptyMovementException;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
+import java.util.Optional;
 
 import android.graphics.Point;
 
@@ -74,8 +74,9 @@ public final class MoveLifeHandler extends AbstractMovementPacketHandler {
         short pOption = p.readShort();
         p.skip(8);
 
-        if (rawActivity >= 0) {
-            rawActivity = (byte) (rawActivity & 0xFF >> 1);
+        Boolean aggro = monster.aggroMoveLifeUpdate(player);
+        if (aggro == null) {
+            return;
         }
 
         boolean isAttack = inRangeInclusive(rawActivity, 24, 41);
@@ -88,31 +89,38 @@ public final class MoveLifeHandler extends AbstractMovementPacketHandler {
             useSkillId = skillId;
             useSkillLevel = skillLv;
 
-            if (monster.hasSkill(useSkillId, useSkillLevel)) {
-                MobSkillType mobSkillType;
-                if (MobSkillType.from(useSkillId).isPresent()) {
-                    mobSkillType = MobSkillType.from(useSkillId).get();
-                } else {
-                    throw new NoSuchElementException("No value present");
-                }
-                MobSkill toUse = MobSkillFactory.getMobSkillOrThrow(mobSkillType, useSkillLevel);
+            if (aggro && monster.hasSkill(useSkillId, useSkillLevel)) {
+                Optional<MobSkillType> mobSkillType = MobSkillType.from(useSkillId);
+                Optional<MobSkill> mobSkillOpt = mobSkillType.isPresent()
+                        ? MobSkillFactory.getMobSkill(mobSkillType.get(), useSkillLevel)
+                        : Optional.empty();
 
-                if (monster.canUseSkill(toUse, true)) {
-                    int animationTime = MonsterInformationProvider.getInstance().getMobSkillAnimationTime(toUse);
-                    if (animationTime > 0 && toUse.getType() != MobSkillType.BANISH) {
-                        toUse.applyDelayedEffect(player, monster, true, animationTime);
-                    } else {
-                        banishPlayers = new LinkedList<>();
-                        toUse.applyEffect(player, monster, true, banishPlayers);
+                if (mobSkillOpt.isPresent()) {
+                    MobSkill toUse = mobSkillOpt.get();
+                    if (meetsSkillHpRequirement(monster, toUse)
+                            && monster.canUseSkill(toUse, true)) {
+                        int animationTime = MonsterInformationProvider.getInstance()
+                                .getMobSkillAnimationTime(toUse);
+                        if (animationTime > 0 && toUse.getType() != MobSkillType.BANISH) {
+                            toUse.applyDelayedEffect(player, monster, true, animationTime);
+                        } else {
+                            banishPlayers = new LinkedList<>();
+                            toUse.applyEffect(player, monster, true, banishPlayers);
+                        }
                     }
                 }
             }
-        } else {
-            int castPos = (rawActivity - 24) / 2;
-            int atkStatus = monster.canUseAttack(castPos, isSkill);
-            if (atkStatus < 1) {
+        } else if (isAttack) {
+            if (!aggro) {
                 rawActivity = -1;
                 pOption = 0;
+            } else {
+                int castPos = (rawActivity - 24) / 2;
+                int atkStatus = monster.canUseAttack(castPos, false);
+                if (atkStatus < 1) {
+                    rawActivity = -1;
+                    pOption = 0;
+                }
             }
         }
 
@@ -121,18 +129,20 @@ public final class MoveLifeHandler extends AbstractMovementPacketHandler {
         int nextSkillId = 0;
         int nextSkillLevel = 0;
         int mobMp = monster.getMp();
-        if (nextMovementCouldBeSkill && monster.hasAnySkill()) {
+        if (aggro && nextMovementCouldBeSkill && monster.hasAnySkill()) {
             MobSkillId skillToUse = monster.getRandomSkill();
-            nextSkillId = skillToUse.type().getId();
-            nextSkillLevel = skillToUse.level();
-            nextUse = MobSkillFactory.getMobSkillOrThrow(skillToUse.type(), skillToUse.level());
-
-            if (!(nextUse != null && monster.canUseSkill(nextUse, false) && nextUse.getHP() >= (int) (((float) monster.getHp() / monster.getMaxHp()) * 100) && mobMp >= nextUse.getMpCon())) {
-                // thanks OishiiKawaiiDesu for noticing mobs trying to cast skills they are not supposed to be able
-
-                nextSkillId = 0;
-                nextSkillLevel = 0;
-                nextUse = null;
+            if (skillToUse != null) {
+                MobSkill candidate = MobSkillFactory
+                        .getMobSkill(skillToUse.type(), skillToUse.level())
+                        .orElse(null);
+                if (candidate != null
+                        && meetsSkillHpRequirement(monster, candidate)
+                        && monster.canUseSkill(candidate, false)
+                        && mobMp >= candidate.getMpCon()) {
+                    nextUse = candidate;
+                    nextSkillId = skillToUse.type().getId();
+                    nextSkillLevel = skillToUse.level();
+                }
             }
         }
 
@@ -142,11 +152,6 @@ public final class MoveLifeHandler extends AbstractMovementPacketHandler {
         short start_y = p.readShort(); // hmm...
         Point startPos = new Point(start_x, start_y - 2);
         Point serverStartPos = new Point(monster.getPosition());
-
-        Boolean aggro = monster.aggroMoveLifeUpdate(player);
-        if (aggro == null) {
-            return;
-        }
 
         if (nextUse != null) {
             c.sendPacket(PacketCreator.moveMonsterResponse(objectid, moveid, mobMp, aggro, nextSkillId, nextSkillLevel));
@@ -185,6 +190,14 @@ public final class MoveLifeHandler extends AbstractMovementPacketHandler {
     }
 
     private static boolean inRangeInclusive(Byte pVal, Integer pMin, Integer pMax) {
-        return !(pVal < pMin) || (pVal > pMax);
+        return pVal >= pMin && pVal <= pMax;
+    }
+
+    private static boolean meetsSkillHpRequirement(Monster monster, MobSkill skill) {
+        if (monster.getMaxHp() <= 0) {
+            return true;
+        }
+        long hpPercent = (long) monster.getHp() * 100L / monster.getMaxHp();
+        return hpPercent <= skill.getHP();
     }
 }

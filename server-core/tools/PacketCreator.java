@@ -140,7 +140,7 @@ public class PacketCreator {
 
     private static void addCharStats(OutPacket p, Character chr) {
         p.writeInt(chr.getId()); // character id
-        p.writeFixedString(StringUtil.getRightPaddedStr(chr.getName(), '\0', 13));
+        p.writeFixedString(StringUtil.getRightPaddedStr(chr.getName(), '\0', Character.NAME_FIELD_BYTES));
         p.writeByte(chr.getGender()); // gender (0 = male, 1 = female)
         p.writeByte(chr.getSkinColor().getId()); // skin color
         p.writeInt(chr.getFace()); // face
@@ -3891,7 +3891,7 @@ public class PacketCreator {
             p.writeInt(partychar.getId());
         }
         for (PartyCharacter partychar : partymembers) {
-            p.writeFixedString(getRightPaddedStr(partychar.getName(), '\0', 13));
+            p.writeFixedString(getRightPaddedStr(partychar.getName(), '\0', Character.NAME_FIELD_BYTES));
         }
         for (PartyCharacter partychar : partymembers) {
             p.writeInt(partychar.getJobId());
@@ -4160,7 +4160,7 @@ public class PacketCreator {
         for (BuddylistEntry buddy : buddylist) {
             if (buddy.isVisible()) {
                 p.writeInt(buddy.getCharacterId()); // cid
-                p.writeFixedString(getRightPaddedStr(buddy.getName(), '\0', 13));
+                p.writeFixedString(getRightPaddedStr(buddy.getName(), '\0', Character.NAME_FIELD_BYTES));
                 p.writeByte(0); // opposite status
                 p.writeInt(buddy.getChannel() - 1);
                 p.writeFixedString(getRightPaddedStr(buddy.getGroup(), '\0', 13));
@@ -6606,10 +6606,7 @@ public class PacketCreator {
             p.writeByte(packages.size());
             for (DueyPackage dp : packages) {
                 p.writeInt(dp.getPackageId());
-                p.writeFixedString(dp.getSender());
-                for (int i = dp.getSender().length(); i < 13; i++) {
-                    p.writeByte(0);
-                }
+                p.writeFixedString(StringUtil.getRightPaddedStr(dp.getSender(), '\0', Character.NAME_FIELD_BYTES));
 
                 p.writeInt(dp.getMesos());
                 p.writeLong(getTime(dp.sentTimeInMilliseconds()));
@@ -6617,10 +6614,7 @@ public class PacketCreator {
                 String msg = dp.getMessage();
                 if (msg != null) {
                     p.writeInt(1);
-                    p.writeFixedString(msg);
-                    for (int i = msg.length(); i < 200; i++) {
-                        p.writeByte(0);
-                    }
+                    p.writeFixedString(StringUtil.getRightPaddedStr(msg, '\0', 200));
                 } else {
                     p.writeInt(0);
                     p.skip(200);
@@ -6797,11 +6791,7 @@ public class PacketCreator {
     }
 
     private static String getRightPaddedStr(String in, char padchar, int length) {
-        StringBuilder builder = new StringBuilder(in);
-        for (int x = in.length(); x < length; x++) {
-            builder.append(padchar);
-        }
-        return builder.toString();
+        return StringUtil.getRightPaddedStr(in, padchar, length);
     }
 
     public static Packet MobDamageMobFriendly(Monster mob, int damage, int remainingHp) {
@@ -6826,7 +6816,7 @@ public class PacketCreator {
         p.writeShort(chr.getCrushRings().size());
         for (Ring ring : chr.getCrushRings()) {
             p.writeInt(ring.getPartnerChrId());
-            p.writeFixedString(getRightPaddedStr(ring.getPartnerName(), '\0', 13));
+            p.writeFixedString(getRightPaddedStr(ring.getPartnerName(), '\0', Character.NAME_FIELD_BYTES));
             p.writeInt(ring.getRingId());
             p.writeInt(0);
             p.writeInt(ring.getPartnerRingId());
@@ -6835,7 +6825,7 @@ public class PacketCreator {
         p.writeShort(chr.getFriendshipRings().size());
         for (Ring ring : chr.getFriendshipRings()) {
             p.writeInt(ring.getPartnerChrId());
-            p.writeFixedString(getRightPaddedStr(ring.getPartnerName(), '\0', 13));
+            p.writeFixedString(getRightPaddedStr(ring.getPartnerName(), '\0', Character.NAME_FIELD_BYTES));
             p.writeInt(ring.getRingId());
             p.writeInt(0);
             p.writeInt(ring.getPartnerRingId());
@@ -6858,8 +6848,8 @@ public class PacketCreator {
                 p.writeInt(ItemId.WEDDING_RING_MOONSTONE); // Engagement Ring's Outcome (doesn't matter for engagement)
                 p.writeInt(ItemId.WEDDING_RING_MOONSTONE); // Engagement Ring's Outcome (doesn't matter for engagement)
             }
-            p.writeFixedString(StringUtil.getRightPaddedStr(chr.getGender() == 0 ? chr.getName() : Character.getNameById(chr.getPartnerId()), '\0', 13));
-            p.writeFixedString(StringUtil.getRightPaddedStr(chr.getGender() == 0 ? Character.getNameById(chr.getPartnerId()) : chr.getName(), '\0', 13));
+            p.writeFixedString(StringUtil.getRightPaddedStr(chr.getGender() == 0 ? chr.getName() : Character.getNameById(chr.getPartnerId()), '\0', Character.NAME_FIELD_BYTES));
+            p.writeFixedString(StringUtil.getRightPaddedStr(chr.getGender() == 0 ? Character.getNameById(chr.getPartnerId()) : chr.getName(), '\0', Character.NAME_FIELD_BYTES));
         } else {
             p.writeShort(0);
         }
@@ -7022,7 +7012,7 @@ public class PacketCreator {
             p.writeInt(item.getSN());
             p.writeShort(item.getQuantity());
         }
-        p.writeFixedString(StringUtil.getRightPaddedStr(item.getGiftFrom(), '\0', 13));
+        p.writeFixedString(StringUtil.getRightPaddedStr(item.getGiftFrom(), '\0', Character.NAME_FIELD_BYTES));
         if (isGift) {
             p.writeFixedString(StringUtil.getRightPaddedStr(giftMessage, '\0', 73));
             return;

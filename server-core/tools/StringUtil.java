@@ -21,6 +21,8 @@
 */
 package tools;
 
+import constants.string.CharsetConstants;
+
 import java.io.*;
 
 public class StringUtil {
@@ -43,17 +45,29 @@ public class StringUtil {
     }
 
     /**
-     * Gets a string padded from the right to <code>length</code> by
-     * <code>padchar</code>.
+     * Gets a string padded from the right to <code>length</code> bytes by
+     * <code>padchar</code>. Padding counts UTF-8 bytes, not chars, because the
+     * fixed-width fields in the packet protocol are sized in bytes.
      *
      * @param in      The input string to be padded.
      * @param padchar The character to pad with.
-     * @param length  The length to pad to.
+     * @param length  The length in bytes to pad to.
      * @return The padded string.
      */
     public static String getRightPaddedStr(String in, char padchar, int length) {
+        byte[] bytes = in.getBytes(CharsetConstants.CHARSET);
+        if (bytes.length > length) {
+            int end = length;
+            while (end > 0 && (bytes[end] & 0xC0) == 0x80) {
+                end--;
+            }
+            byte[] truncated = new byte[end];
+            System.arraycopy(bytes, 0, truncated, 0, end);
+            bytes = truncated;
+            in = new String(bytes, CharsetConstants.CHARSET);
+        }
         StringBuilder builder = new StringBuilder(in);
-        for (int x = in.length(); x < length; x++) {
+        for (int x = bytes.length; x < length; x++) {
             builder.append(padchar);
         }
         return builder.toString();
