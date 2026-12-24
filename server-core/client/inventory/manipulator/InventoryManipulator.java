@@ -480,6 +480,12 @@ public class InventoryManipulator {
     }
 
     public static void move(Client c, InventoryType type, short src, short dst) {
+        move(c, type, src, dst, false);
+    }
+
+    // ignoreOwner is for the inventory's gather/merge action, which stacks identical items even
+    // when their owner name tags differ (e.g. an old untagged stack and a GM-given one).
+    public static void move(Client c, InventoryType type, short src, short dst, boolean ignoreOwner) {
         Inventory inv = c.getPlayer().getInventory(type);
 
         if (src < 0 || dst < 0) {
@@ -500,9 +506,9 @@ public class InventoryManipulator {
         }
         short oldsrcQ = source.getQuantity();
         short slotMax = ii.getSlotMax(c, source.getItemId());
-        inv.move(src, dst, slotMax);
+        inv.move(src, dst, slotMax, ignoreOwner);
         final List<ModifyInventory> mods = new ArrayList<>();
-        if (!(type.equals(InventoryType.EQUIP) || type.equals(InventoryType.CASH)) && initialTarget != null && initialTarget.getItemId() == source.getItemId() && !ItemConstants.isRechargeable(source.getItemId()) && isSameOwner(source, initialTarget)) {
+        if (!(type.equals(InventoryType.EQUIP) || type.equals(InventoryType.CASH)) && initialTarget != null && initialTarget.getItemId() == source.getItemId() && !ItemConstants.isRechargeable(source.getItemId()) && (ignoreOwner || isSameOwner(source, initialTarget))) {
             if ((olddstQ + oldsrcQ) > slotMax) {
                 mods.add(new ModifyInventory(1, source));
                 mods.add(new ModifyInventory(1, initialTarget));

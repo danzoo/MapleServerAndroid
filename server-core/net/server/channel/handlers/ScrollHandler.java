@@ -131,10 +131,10 @@ public final class ScrollHandler extends AbstractPacketHandler {
                             return;
                         }
 
-                        InventoryManipulator.removeFromSlot(c, InventoryType.USE, wscroll.getPosition(), (short) 1, false, false);
+                        InventoryManipulator.removeFromSlot(c, InventoryType.SCROLL, wscroll.getPosition(), (short) 1, false, false);
                     }
 
-                    InventoryManipulator.removeFromSlot(c, InventoryType.USE, scroll.getPosition(), (short) 1, false);
+                    InventoryManipulator.removeFromSlot(c, InventoryType.SCROLL, scroll.getPosition(), (short) 1, false);
                 } finally {
                     useInventory.unlockInventory();
                 }

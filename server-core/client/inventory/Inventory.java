@@ -235,6 +235,10 @@ public class Inventory implements Iterable<Item> {
     }
 
     public void move(short sSlot, short dSlot, short slotMax) {
+        move(sSlot, dSlot, slotMax, false);
+    }
+
+    public void move(short sSlot, short dSlot, short slotMax, boolean ignoreOwner) {
         lock.lock();
         try {
             Item source = inventory.get(sSlot);
@@ -246,7 +250,7 @@ public class Inventory implements Iterable<Item> {
                 source.setPosition(dSlot);
                 inventory.put(dSlot, source);
                 inventory.remove(sSlot);
-            } else if (target.getItemId() == source.getItemId() && !ItemConstants.isRechargeable(source.getItemId()) && isSameOwner(source, target)) {
+            } else if (target.getItemId() == source.getItemId() && !ItemConstants.isRechargeable(source.getItemId()) && (ignoreOwner || isSameOwner(source, target))) {
                 if (type.getType() == InventoryType.EQUIP.getType() || type.getType() == InventoryType.CASH.getType()) {
                     swap(target, source);
                 } else if (source.getQuantity() + target.getQuantity() > slotMax) {

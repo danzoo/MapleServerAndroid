@@ -82,7 +82,7 @@ public final class InventoryMergeHandler extends AbstractPacketHandler {
                         break;
                     }
 
-                    InventoryManipulator.move(c, inventoryType, src, dst);
+                    InventoryManipulator.move(c, inventoryType, src, dst, true);
                 }
             }
 
