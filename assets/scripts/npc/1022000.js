@@ -124,7 +124,7 @@ function action(mode, type, selection) {
     if (actionx["1stJob"]) {
         if (status == 0) {
             if (cm.getLevel() >= 10 && cm.canGetFirstJob(jobType)) {
-                cm.sendNextPrev("这个选择至关重要，做出决定后，职业将无法再变更。");
+                cm.sendYesNo("这个选择至关重要，做出决定后，职业将无法再变更。你确定要成为#r战士#k吗？");
             } else {
                 cm.sendOk("多加训练。当你达到职业基础要求时，我会告诉你成为 #r战士#k 的方法。");
                 cm.dispose();

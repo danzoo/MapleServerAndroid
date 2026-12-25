@@ -123,7 +123,7 @@ function action(mode, type, selection) {
     if (actionx["1stJob"]) {
         if (status == 0) {
             if (cm.getLevel() >= 10 && cm.canGetFirstJob(jobType)) {
-                cm.sendNextPrev("这是重要且最终的选择。选了就不能回头。");
+                cm.sendYesNo("这是重要且最终的选择，选了就不能回头。你确定要成为#r弓箭手#k吗？");
             } else {
                 cm.sendOk("再练练，达到基本要求后，我再给你指#r弓箭手#k的路。");
                 cm.dispose();

@@ -251,7 +251,11 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
         if (chr.isAlive()) {
             if (skill.getId() != Priest.MYSTIC_DOOR) {
                 if (skill.getId() % 10000000 != 1005) {
-                    skill.getEffect(skillLevel).applyTo(chr, pos);
+                    if (skill.getEffect(skillLevel).applyTo(chr, pos) && skillid == Hermit.FLASH_JUMP) {
+                        // 二段跳's Flying ring is drawn by the caster's own client; echo the cast so
+                        // other players in the map show the same effect.
+                        chr.getMap().broadcastMessage(chr, PacketCreator.showBuffEffect(chr.getId(), skillid, chr.getSkillLevel(skillid), 1, (byte) 3), false);
+                    }
                 } else {
                     skill.getEffect(skillLevel).applyEchoOfHero(chr);
                 }

@@ -3374,27 +3374,29 @@
     <string name="name" value="精准箭"/>
   </imgdir>
   <imgdir name="3000001">
-    <string name="desc" value="[最高等级 : 20]\n可以增加箭的攻击力."/>
-    <string name="h1" value="比率12%，伤害105%                    "/>
-    <string name="h10" value="比率30%，伤害150%                    "/>
-    <string name="h11" value="比率31%，伤害155%                    "/>
-    <string name="h12" value="比率32%，伤害160%                    "/>
-    <string name="h13" value="比率33%，伤害165%                    "/>
-    <string name="h14" value="比率34%，伤害170%                    "/>
-    <string name="h15" value="比率35%，伤害175%                    "/>
-    <string name="h16" value="比率36%，伤害180%                    "/>
-    <string name="h17" value="比率37%，伤害185%                    "/>
-    <string name="h18" value="比率38%，伤害190%                    "/>
-    <string name="h19" value="比率39%，伤害195%                    "/>
-    <string name="h2" value="比率14%，伤害110%                    "/>
-    <string name="h20" value="比率40%，伤害200%                    "/>
-    <string name="h3" value="比率16%，伤害115%                    "/>
-    <string name="h4" value="比率18%，伤害120%                    "/>
-    <string name="h5" value="比率20%，伤害125%                    "/>
-    <string name="h6" value="比率22%，伤害130%                    "/>
-    <string name="h7" value="比率24%，伤害135%                    "/>
-    <string name="h8" value="比率26%，伤害140%                    "/>
-    <string name="h9" value="比率28%，伤害145%                    "/>
+    <string name="desc" value="[最高等级 : 20]
+永久增加暴击率和暴击伤害(装备弓弩类武器)
+必需技能 : #c精准箭等级3以上#"/>
+    <string name="h1" value="暴击率增加21%，暴击伤害增加13%"/>
+    <string name="h10" value="暴击率增加30%，暴击伤害增加40%"/>
+    <string name="h11" value="暴击率增加31%，暴击伤害增加43%"/>
+    <string name="h12" value="暴击率增加32%，暴击伤害增加46%"/>
+    <string name="h13" value="暴击率增加33%，暴击伤害增加49%"/>
+    <string name="h14" value="暴击率增加34%，暴击伤害增加52%"/>
+    <string name="h15" value="暴击率增加35%，暴击伤害增加55%"/>
+    <string name="h16" value="暴击率增加36%，暴击伤害增加58%"/>
+    <string name="h17" value="暴击率增加37%，暴击伤害增加61%"/>
+    <string name="h18" value="暴击率增加38%，暴击伤害增加64%"/>
+    <string name="h19" value="暴击率增加39%，暴击伤害增加67%"/>
+    <string name="h2" value="暴击率增加22%，暴击伤害增加16%"/>
+    <string name="h20" value="暴击率增加40%，暴击伤害增加70%"/>
+    <string name="h3" value="暴击率增加23%，暴击伤害增加19%"/>
+    <string name="h4" value="暴击率增加24%，暴击伤害增加22%"/>
+    <string name="h5" value="暴击率增加25%，暴击伤害增加25%"/>
+    <string name="h6" value="暴击率增加26%，暴击伤害增加28%"/>
+    <string name="h7" value="暴击率增加27%，暴击伤害增加31%"/>
+    <string name="h8" value="暴击率增加28%，暴击伤害增加34%"/>
+    <string name="h9" value="暴击率增加29%，暴击伤害增加37%"/>
     <string name="name" value="强力箭"/>
   </imgdir>
   <imgdir name="3000002">
