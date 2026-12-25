@@ -29,11 +29,11 @@ function action(mode, type, selection) {
     if (status == 0) {
         var qs = cm.getQuestStatus(QUESTID);
         if (qs == 0) {
-            cm.sendYesNo("你好，我是叁。正好有件事想拜托你。\r\n帮我收集 #r10个 #b#i4000019##t4000019##k 好吗？作为报酬，我会给你 #r50瓶 #b#i2002031##t2002031##k。");
+            cm.sendYesNo("你好，我是叁，正好有件事想拜托你，帮我搜集几个#b绿色蜗牛壳#k好吗？作为报酬我会给你一些我家秘制的#b吸金药水#k哦。\r\n#c【需要】#k：\r\n#i4000019##t4000019# × 10\r\n#g【报酬】#k：\r\n#i2002031##t2002031# × 50");
         } else if (qs == 1) {
             var have = cm.itemQuantity(REQ_ITEM);
             if (have >= REQ_COUNT) {
-                cm.sendYesNo("你带来了 #b10个 #i4000019##t4000019##k 吗？把它们交给我，就能拿到 #b50瓶 #i2002031##t2002031##k。现在交付吗？");
+                cm.sendYesNo("你带来了我需要的东西吗？现在交付吗？\r\n需要：#i4000019##t4000019# × 10\r\n报酬：#i2002031##t2002031# × 50");
             } else {
                 cm.sendOk("还差一些呢。你现在收集了 #b" + have + "#k 个#i4000019##t4000019#，需要 #r10个#k。绿色蜗牛身上就能找到。");
                 cm.dispose();

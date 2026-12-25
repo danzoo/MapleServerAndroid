@@ -69,6 +69,7 @@ public class PetDataFactory {
             ret = petHunger.get(petId);
             if (ret == null) {
                 ret = DataTool.getInt(dataRoot.getData("Pet/" + petId + ".img").getChildByPath("info/hungry"), 1);
+                petHunger.put(petId, ret);
             }
             return ret;
         }

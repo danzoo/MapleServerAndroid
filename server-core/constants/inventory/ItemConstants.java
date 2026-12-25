@@ -71,8 +71,24 @@ public final class ItemConstants {
         return itemId / 10000 == 207;
     }
 
+    public static boolean isThrowingStarUsableAtLevel(int itemId, int level) {
+        if ((itemId == ItemId.HWABI_THROWING_STARS || itemId == ItemId.BALANCED_FURY) && level < 70) {
+            return false;
+        }
+
+        return itemId != ItemId.CRYSTAL_ILBI_THROWING_STARS || level >= 50;
+    }
+
     public static boolean isBullet(int itemId) {
         return itemId / 10000 == 233;
+    }
+
+    public static boolean isBulletUsableAtLevel(int itemId, int level) {
+        if (itemId == ItemId.BLAZE_CAPSULE || itemId == ItemId.GLAZE_CAPSULE) {
+            return level >= 70;
+        }
+
+        return level > (itemId % 10) * 20 + 9;
     }
 
     public static boolean isPotion(int itemId) {

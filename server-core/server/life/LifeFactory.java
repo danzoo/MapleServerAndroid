@@ -248,6 +248,11 @@ public class LifeFactory {
 
             int mpCon = DataTool.getIntConvert("info/conMP", monsterAttackData, 0);
             int attackAfter = DataTool.getIntConvert("info/attackAfter", monsterAttackData, 0);
+            // Some attack slots omit attackAfter; the client's impact falls halfway through the
+            // animation, so mirror that fallback here.
+            if (attackAfter <= 0) {
+                attackAfter = animationTime / 2;
+            }
             int coolTime = Math.max(attackAfter, animationTime);
             attackInfos.add(new MobAttackInfoHolder(i, mpCon, coolTime, animationTime));
             i++;

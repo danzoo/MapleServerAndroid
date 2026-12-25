@@ -122,7 +122,18 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
                 bulletCount *= 2;
             }
             Inventory inv = chr.getInventory(InventoryType.USE);
-            for (short i = 1; i <= inv.getSlotLimit(); i++) {
+            boolean useSelected = type == WeaponType.BOW
+                    || type == WeaponType.CROSSBOW
+                    || type == WeaponType.GUN
+                    || (type == WeaponType.CLAW && weapon.getItemId() != ItemId.MAGICAL_MITTEN);
+            if (useSelected) {
+                Item selected = chr.findSelectedProjectile(inv);
+                if (selected != null && selected.getQuantity() >= bulletCount) {
+                    projectile = selected.getItemId();
+                    slot = selected.getPosition();
+                }
+            }
+            for (short i = 1; projectile == 0 && i <= inv.getSlotLimit(); i++) {
                 Item item = inv.getItem(i);
                 if (item != null) {
                     int id = item.getItemId();
@@ -132,24 +143,21 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
                     boolean cbow = ItemConstants.isArrowForCrossBow(id);
                     if (item.getQuantity() >= bulletCount) { //Fixes the bug where you can't use your last arrow.
                         if (type == WeaponType.CLAW && ItemConstants.isThrowingStar(id) && weapon.getItemId() != ItemId.MAGICAL_MITTEN) {
-                            if (((id == ItemId.HWABI_THROWING_STARS || id == ItemId.BALANCED_FURY) && chr.getLevel() < 70) || (id == ItemId.CRYSTAL_ILBI_THROWING_STARS && chr.getLevel() < 50)) {
+                            if (!ItemConstants.isThrowingStarUsableAtLevel(id, chr.getLevel())) {
                             } else {
                                 projectile = id;
                                 break;
                             }
                         } else if ((type == WeaponType.GUN && ItemConstants.isBullet(id))) {
-                            if (id == ItemId.BLAZE_CAPSULE || id == ItemId.GLAZE_CAPSULE) {
-                                if (chr.getLevel() >= 70) {
-                                    projectile = id;
-                                    break;
-                                }
-                            } else if (chr.getLevel() > (id % 10) * 20 + 9) {
+                            if (ItemConstants.isBulletUsableAtLevel(id, chr.getLevel())) {
                                 projectile = id;
                                 break;
                             }
                         } else if ((type == WeaponType.BOW && bow) || (type == WeaponType.CROSSBOW && cbow) || (weapon.getItemId() == ItemId.MAGICAL_MITTEN && (bow || cbow))) {
-                            projectile = id;
-                            break;
+                            if (chr.getLevel() >= ItemInformationProvider.getInstance().getEquipLevelReq(id)) {
+                                projectile = id;
+                                break;
+                            }
                         }
                     }
                 }

@@ -107,7 +107,12 @@ public final class GmCommandsLv6 {
             }
         });
 
-        // saveall is a synchronous built-in in ConsoleManager, including cash-shop characters.
+        // was: "!saveall" -> saved every character across all worlds. The console's built-in
+        // `saveall` wins dispatch and performs the same world-wide save (cash-shop storage included);
+        // register the name here too so `help gm` lists the complete GM command set.
+        r.add("saveall", "", "同步保存所有世界的在线角色完整存档（含商城），不会关闭服务器（控制台内置 saveall 优先接管）", (ctx, args) -> {
+            ctx.println("控制台内置 saveall 优先接管，直接输入 saveall 即可。");
+        });
 
         // was: "!dcall" -> disconnected every non-GM across all worlds.
         // Destructive: print the exact blast radius BEFORE acting; no interactive confirm.

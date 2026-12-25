@@ -110,20 +110,16 @@ public class StatEffect {
         }
     }
 
-    private boolean isEffectActive(int mapid, boolean partyHunting) {
+    public boolean isActive(Character applyto) {
         if (cardStats == null) {
             return true;
         }
 
-        if (!cardStats.isInArea(mapid)) {
+        if (!cardStats.isInArea(applyto.getMapId())) {
             return false;
         }
 
-        return !cardStats.party || partyHunting;
-    }
-
-    public boolean isActive(Character applyto) {
-        return isEffectActive(applyto.getMapId(), applyto.getPartyMembersOnSameMap().size() > 1);
+        return !cardStats.party || applyto.getPartyMembersOnSameMap().size() > 1;
     }
 
     public int getCardRate(int mapid, int itemid) {
@@ -838,13 +834,18 @@ public class StatEffect {
             Inventory use = applyto.getInventory(InventoryType.USE);
             use.lockInventory();
             try {
-                Item projectile = null;
-                for (int i = 1; i <= use.getSlotLimit(); i++) { // impose order...
-                    Item item = use.getItem((short) i);
-                    if (item != null) {
-                        if (ItemConstants.isThrowingStar(item.getItemId()) && item.getQuantity() >= projectileConsume) {
-                            projectile = item;
-                            break;
+                Item projectile = applyto.findSelectedProjectile(use);
+                if (projectile != null && projectile.getQuantity() < projectileConsume) {
+                    projectile = null;
+                }
+                if (projectile == null) {
+                    for (int i = 1; i <= use.getSlotLimit(); i++) { // impose order...
+                        Item item = use.getItem((short) i);
+                        if (item != null) {
+                            if (ItemConstants.isThrowingStar(item.getItemId()) && item.getQuantity() >= projectileConsume) {
+                                projectile = item;
+                                break;
+                            }
                         }
                     }
                 }

@@ -132,6 +132,19 @@ public class MapItem extends AbstractMapObject {
         return type == 2 || type == 3 || hasExpiredOwnershipTime();
     }
 
+    public final boolean isOwnedByAnother(Character chr) {
+        if (character_ownerid <= 0 || type == 2 || type == 3) {
+            return false;
+        }
+        if (character_ownerid == chr.getId()) {
+            return false;
+        }
+        if (party_ownerid != -1 && chr.getPartyId() == party_ownerid) {
+            return false;
+        }
+        return !chr.isPartyMember(character_ownerid);
+    }
+
     public final boolean hasExpiredOwnershipTime() {
         return System.currentTimeMillis() - dropTime >= SECONDS.toMillis(15);
     }

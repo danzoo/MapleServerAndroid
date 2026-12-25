@@ -152,43 +152,54 @@ public class ConsoleManager {
     // ------------------------------------------------------------------ commands
 
     // help            -> the console's own commands
-    // help gm         -> every GM command migrated from the in-game chat entry point
+    // help gm         -> every command the console can run (built-in + migrated GM commands)
     // help <keyword>  -> anything (built-in or migrated) whose name contains the keyword
     private void cmdHelp(String[] args) {
         String filter = args.length > 0 ? args[0].toLowerCase() : null;
         boolean gmOnly = "gm".equals(filter);
 
-        if (filter == null || !gmOnly) {
-            System.out.println("控制台内置命令:");
-            for (Map.Entry<String, Command> e : commands.entrySet()) {
-                String key = e.getKey();
-                Command c = e.getValue();
-                if (filter != null && !key.contains(filter)) {
-                    continue;
-                }
-                String head = c.usage.isEmpty() ? key : key + " " + c.usage;
-                System.out.printf("  %-28s %s%n", head, c.description);
+        System.out.println("控制台内置命令:");
+        for (Map.Entry<String, Command> e : commands.entrySet()) {
+            String key = e.getKey();
+            Command c = e.getValue();
+            if (filter != null && !gmOnly && !key.contains(filter)) {
+                continue;
             }
+            String head = c.usage.isEmpty() ? key : key + " " + c.usage;
+            System.out.printf("  %-28s %s%n", head, c.description);
         }
 
         if (filter == null) {
             System.out.println();
             System.out.println("另有从游戏内 @/! 迁移过来的 " + gm.listed().size()
                     + " 条 GM 命令：help gm 看全部，help <关键字> 只看相关的几条。");
-            System.out.println("注：help/online/spawn/banner/saveall 游戏内也有同名命令，"
-                    + "输入时一律走上面的内置实现（saveall 按世界同步保存，含商城角色）。");
+            System.out.println("注：help/online/spawn/banner/saveall/killall 游戏内也有同名命令，"
+                    + "输入时一律走上面的内置实现（killall 是内置 clearmob 的别名；saveall 按世界同步保存，含商城角色）。");
             return;
         }
-        if (!gmOnly && !filter.isEmpty()) {
+        if (gmOnly) {
+            System.out.println();
+            listGm(gmVisible());
+        } else if (!filter.isEmpty()) {
             listGm(gmcmdsMatching(filter));
-        } else {
-            listGm(gm.listed());
         }
+    }
+
+    // Built-in commands win dispatch, so hide their GM-layer namesakes from the listings to keep
+    // every visible command unique to the implementation that actually runs.
+    private java.util.List<desktop.console.gm.GmCmd> gmVisible() {
+        java.util.List<desktop.console.gm.GmCmd> out = new java.util.ArrayList<>();
+        for (desktop.console.gm.GmCmd c : gm.listed()) {
+            if (!commands.containsKey(c.name().toLowerCase())) {
+                out.add(c);
+            }
+        }
+        return out;
     }
 
     private java.util.List<desktop.console.gm.GmCmd> gmcmdsMatching(String keyword) {
         java.util.List<desktop.console.gm.GmCmd> out = new java.util.ArrayList<>();
-        for (desktop.console.gm.GmCmd c : gm.listed()) {
+        for (desktop.console.gm.GmCmd c : gmVisible()) {
             if (c.names().toLowerCase().contains(keyword)) {
                 out.add(c);
             }

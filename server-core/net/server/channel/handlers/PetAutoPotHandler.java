@@ -40,13 +40,36 @@ public final class PetAutoPotHandler extends AbstractPacketHandler {
         int itemId = p.readInt();
 
         Character chr = c.getPlayer();
+        if (chr.getNoPets() <= 0) {
+            c.sendPacket(tools.PacketCreator.enableActions());
+            return;
+        }
+        client.inventory.Item useItem = chr.getInventory(client.inventory.InventoryType.USE).getItem(slot);
+        if (useItem == null || useItem.getItemId() != itemId) {
+            c.sendPacket(tools.PacketCreator.enableActions());
+            return;
+        }
         StatEffect stat = ItemInformationProvider.getInstance().getItemEffect(itemId);
-        if (stat.getHp() > 0 || stat.getHpRate() > 0.0) {
+        if (stat == null) {
+            c.sendPacket(tools.PacketCreator.enableActions());
+            return;
+        }
+
+        boolean hasHpGain = stat.getHp() > 0 || stat.getHpRate() > 0.0;
+        boolean hasMpGain = stat.getMp() > 0 || stat.getMpRate() > 0.0;
+        if ((!hasHpGain && !hasMpGain)
+                || (hasHpGain && !chr.isEquippedAutoHpPot())
+                || (hasMpGain && !chr.isEquippedAutoMpPot())) {
+            c.sendPacket(tools.PacketCreator.enableActions());
+            return;
+        }
+
+        if (hasHpGain) {
             float estimatedHp = ((float) chr.getHp()) / chr.getMaxHp();
             chr.setAutopotHpAlert(estimatedHp + 0.05f);
         }
 
-        if (stat.getMp() > 0 || stat.getMpRate() > 0.0) {
+        if (hasMpGain) {
             float estimatedMp = ((float) chr.getMp()) / chr.getMaxMp();
             chr.setAutopotMpAlert(estimatedMp + 0.05f);
         }

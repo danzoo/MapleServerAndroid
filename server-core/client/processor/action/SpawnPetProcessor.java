@@ -23,6 +23,7 @@ import client.Character;
 import client.Client;
 import client.SkillFactory;
 import client.inventory.InventoryType;
+import client.inventory.Item;
 import client.inventory.Pet;
 import client.inventory.manipulator.InventoryManipulator;
 import constants.id.ItemId;
@@ -43,8 +44,14 @@ public class SpawnPetProcessor {
         if (c.tryacquireClient()) {
             try {
                 Character chr = c.getPlayer();
-                Pet pet = chr.getInventory(InventoryType.CASH).getItem(slot).getPet();
+                Item cashItem = chr.getInventory(InventoryType.CASH).getItem(slot);
+                if (cashItem == null) {
+                    c.sendPacket(PacketCreator.enableActions());
+                    return;
+                }
+                Pet pet = cashItem.getPet();
                 if (pet == null) {
+                    c.sendPacket(PacketCreator.enableActions());
                     return;
                 }
 

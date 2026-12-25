@@ -53,6 +53,12 @@ public final class UseItemHandler extends AbstractPacketHandler {
         int itemId = p.readInt();
         Item toUse = chr.getInventory(InventoryType.USE).getItem(slot);
         if (toUse != null && toUse.getQuantity() > 0 && toUse.getItemId() == itemId) {
+            if (ItemConstants.isThrowingStar(itemId) || ItemConstants.isArrow(itemId)
+                    || ItemConstants.isBullet(itemId)) {
+                chr.selectProjectile(slot, itemId);
+                c.sendPacket(PacketCreator.enableActions());
+                return;
+            }
             if (itemId == ItemId.ALL_CURE_POTION) {
                 chr.dispelDebuffs();
                 remove(c, slot);

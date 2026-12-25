@@ -38,6 +38,9 @@ import java.util.Set;
  * @author Ronan
  */
 public final class PetLootHandler extends AbstractPacketHandler {
+    // Magic Scales only collects drops that have been lying unowned for over 30 seconds.
+    private static final long MAGIC_SCALE_MIN_DROP_AGE_MS = 30_000L;
+
     private static void rejectPickup(Client c, Character chr, int oid, int retry, boolean reportRejection) {
         if (reportRejection) {
             c.sendPacket(PacketCreator.pickupRejected(chr.getMapId(), oid, retry));
@@ -68,6 +71,17 @@ public final class PetLootHandler extends AbstractPacketHandler {
             return;
         }
         MapItem mapitem = (MapItem) ob;
+        if (mapitem.isOwnedByAnother(chr)) {
+            long now = System.currentTimeMillis();
+            long age = now - mapitem.getDropTime();
+            if (!chr.isEquippedPetMagicScale() || age < MAGIC_SCALE_MIN_DROP_AGE_MS) {
+                int retry = (int) Math.min(5000L,
+                        Math.max(500L, MAGIC_SCALE_MIN_DROP_AGE_MS - age));
+                rejectPickup(c, chr, oid, retry, reportRejection);
+                return;
+            }
+        }
+
         if (mapitem.getMeso() > 0) {
             if (!chr.isEquippedMesoMagnet()) {
                 rejectPickup(c, chr, oid, 5000, reportRejection);

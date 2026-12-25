@@ -162,8 +162,12 @@ public class Character extends AbstractCharacterObject {
     private transient int localstr, localdex, localluk, localint_, localmagic, localwatk;
     private transient int equipmaxhp, equipmaxmp, equipstr, equipdex, equipluk, equipint_, equipmagic, equipwatk, localchairhp, localchairmp;
     private int localchairrate;
+    private transient short selectedProjectileSlot = -1;
+    private transient int selectedProjectileItemId = 0;
     private boolean hidden, equipchanged = true, berserk, hasMerchant, hasSandboxItem = false, whiteChat = false, canRecvPartySearchInvite = true;
     private boolean equippedMesoMagnet = false, equippedItemPouch = false, equippedPetItemIgnore = false;
+    private boolean equippedAutoHpPot = false, equippedAutoMpPot = false;
+    private boolean equippedPetWingBoots = false, equippedPetTelescope = false, equippedPetMagicScale = false;
     private boolean usedSafetyCharm = false;
     private float autopotHpAlert, autopotMpAlert;
     private int linkedLevel = 0;
@@ -3510,6 +3514,17 @@ public class Character extends AbstractCharacterObject {
         effLock.lock();
         chrLock.lock();
         try {
+            if (isStackableStatup(effect)) {
+                List<BuffStatValueHolder> contributors = collectStackableContributions(effect);
+                if (contributors.isEmpty()) {
+                    return null;
+                }
+                int total = 0;
+                for (BuffStatValueHolder holder : contributors) {
+                    total += holder.value;
+                }
+                return Integer.valueOf(total);
+            }
             BuffStatValueHolder mbsvh = effects.get(effect);
             if (mbsvh == null) {
                 return null;
@@ -3833,12 +3848,26 @@ public class Character extends AbstractCharacterObject {
             Map<Integer, StatEffect> activeEffects = new LinkedHashMap<>();
             Map<Integer, Long> startTimes = new LinkedHashMap<>();
             for (Entry<BuffStat, BuffStatValueHolder> stat : effects.entrySet()) {
+                if (isStackableStatup(stat.getKey())) {
+                    continue;
+                }
                 BuffStatValueHolder holder = stat.getValue();
                 int sourceId = holder.effect.getBuffSourceId();
                 bySource.computeIfAbsent(sourceId, key -> new ArrayList<>())
                         .add(new Pair<>(stat.getKey(), holder.value));
                 activeEffects.put(sourceId, holder.effect);
                 startTimes.putIfAbsent(sourceId, holder.startTime);
+            }
+            // Stackable stats are not represented by the single winner in effects: send every
+            // contributing skill and the strongest active item so the client can sum them.
+            for (BuffStat stat : STACKABLE_BUFFSTATS) {
+                for (BuffStatValueHolder holder : collectStackableContributions(stat)) {
+                    int sourceId = holder.effect.getBuffSourceId();
+                    bySource.computeIfAbsent(sourceId, key -> new ArrayList<>())
+                            .add(new Pair<>(stat, holder.value));
+                    activeEffects.put(sourceId, holder.effect);
+                    startTimes.putIfAbsent(sourceId, holder.startTime);
+                }
             }
             for (Entry<Integer, List<Pair<BuffStat, Integer>>> source : bySource.entrySet()) {
                 long exp = buffExpires.getOrDefault(source.getKey(), -1L);
@@ -3903,13 +3932,18 @@ public class Character extends AbstractCharacterObject {
         List<Pair<BuffStat, Integer>> singletonStatups = new ArrayList<>();
         for (Entry<BuffStat, BuffStatValueHolder> bel : buffEffects.get(sourceid).entrySet()) {
             BuffStat mbs = bel.getKey();
-            BuffStatValueHolder mbsvh = effects.get(bel.getKey());
 
             Pair<BuffStat, Integer> p;
-            if (mbsvh != null) {
-                p = new Pair<>(mbs, mbsvh.value);
+            if (isStackableStatup(mbs)) {
+                // Stackable stats carry each source's own contribution instead of the shared winner.
+                p = new Pair<>(mbs, bel.getValue().value);
             } else {
-                p = new Pair<>(mbs, 0);
+                BuffStatValueHolder mbsvh = effects.get(mbs);
+                if (mbsvh != null) {
+                    p = new Pair<>(mbs, mbsvh.value);
+                } else {
+                    p = new Pair<>(mbs, 0);
+                }
             }
 
             if (!isSingletonStatup(mbs)) {   // thanks resinate, Daddy Egg for pointing out morph issues when updating it along with other statups
@@ -4296,19 +4330,34 @@ public class Character extends AbstractCharacterObject {
         chrLock.lock();
         try {
             Set<BuffStat> retrievedStats = new LinkedHashSet<>();
+            Set<BuffStat> stackableRemoved = new LinkedHashSet<>();
+            Set<BuffStat> otherRemoved = new LinkedHashSet<>();
 
             for (BuffStat mbs : removedStats) {
                 fetchBestEffectFromItemEffectHolder(mbs);
 
+                if (isStackableStatup(mbs)) {
+                    stackableRemoved.add(mbs);
+                    continue;
+                }
+
+                otherRemoved.add(mbs);
+
                 BuffStatValueHolder mbsvh = effects.get(mbs);
                 if (mbsvh != null) {
                     for (Pair<BuffStat, Integer> statup : mbsvh.effect.getStatups()) {
-                        retrievedStats.add(statup.getLeft());
+                        if (!isStackableStatup(statup.getLeft())) {
+                            retrievedStats.add(statup.getLeft());
+                        }
                     }
                 }
             }
 
-            propagateBuffEffectUpdates(new LinkedHashMap<Integer, Pair<StatEffect, Long>>(), retrievedStats, removedStats);
+            propagateBuffEffectUpdates(new LinkedHashMap<Integer, Pair<StatEffect, Long>>(), retrievedStats, otherRemoved);
+
+            for (BuffStat stat : stackableRemoved) {
+                syncStackableStat(stat);
+            }
         } finally {
             chrLock.unlock();
             effLock.unlock();
@@ -4352,6 +4401,14 @@ public class Character extends AbstractCharacterObject {
 
         if (!overwrite) {
             removedStats.addAll(buffstats.keySet());
+        } else {
+            // Overwriting drops another source's extras without a cancel packet; stackable
+            // stats still need the client to forget that source's contribution.
+            for (BuffStat mbs : buffstats.keySet()) {
+                if (isStackableStatup(mbs)) {
+                    removedStats.add(mbs);
+                }
+            }
         }
 
         return toCancel;
@@ -4795,6 +4852,74 @@ public class Character extends AbstractCharacterObject {
         }
 
         return null;
+    }
+
+    private static final List<BuffStat> STACKABLE_BUFFSTATS = Arrays.asList(
+            BuffStat.WATK, BuffStat.WDEF, BuffStat.MATK, BuffStat.MDEF,
+            BuffStat.ACC, BuffStat.AVOID, BuffStat.SPEED, BuffStat.JUMP);
+
+    private static boolean isStackableStatup(BuffStat mbs) {
+        switch (mbs) {
+            case WATK:
+            case WDEF:
+            case MATK:
+            case MDEF:
+            case ACC:
+            case AVOID:
+            case SPEED:
+            case JUMP:
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
+    // Must be called while holding effLock and chrLock. Skills always contribute; item buffs of
+    // the same stat still override each other, so only the strongest active one contributes.
+    private List<BuffStatValueHolder> collectStackableContributions(BuffStat stat) {
+        List<BuffStatValueHolder> contributors = new ArrayList<>();
+        BuffStatValueHolder bestItem = null;
+        int bestItemStatups = -1;
+
+        for (Map<BuffStat, BuffStatValueHolder> statups : buffEffects.values()) {
+            BuffStatValueHolder holder = statups.get(stat);
+            if (holder == null || !holder.effect.isActive(this)) {
+                continue;
+            }
+
+            if (holder.effect.isSkill()) {
+                contributors.add(holder);
+            } else {
+                int statupCount = holder.effect.getStatups().size();
+                if (bestItem == null || holder.value > bestItem.value
+                        || (holder.value == bestItem.value && statupCount >= bestItemStatups)) {
+                    bestItem = holder;
+                    bestItemStatups = statupCount;
+                }
+            }
+        }
+
+        if (bestItem != null) {
+            contributors.add(bestItem);
+        }
+
+        return contributors;
+    }
+
+    // Must be called while holding effLock and chrLock. The client keeps contributions per
+    // source and only understands a stat-mask cancel, so clear the stat and resend every
+    // currently effective contributor for it.
+    private void syncStackableStat(BuffStat stat) {
+        List<BuffStatValueHolder> contributors = collectStackableContributions(stat);
+        sendPacket(PacketCreator.cancelBuff(Collections.singletonList(stat)));
+        for (BuffStatValueHolder holder : contributors) {
+            int sourceid = holder.effect.getBuffSourceId();
+            long expiretime = buffExpires.getOrDefault(sourceid, -1L);
+            holder.effect.updateBuffEffectUntil(this,
+                    Collections.singletonList(new Pair<>(stat, holder.value)),
+                    holder.startTime, expiretime);
+        }
     }
 
     private static boolean isSingletonStatup(BuffStat mbs) {
@@ -5708,6 +5833,103 @@ public class Character extends AbstractCharacterObject {
 
     public int getTotalWatk() {
         return localwatk;
+    }
+
+    /**
+     * Make the given USE stack the projectile the player picked with 使用. Only a claw, bow or
+     * crossbow wearer can choose the matching ammo; a star stays unused until its level gate is
+     * met.
+     */
+    public boolean selectProjectile(short slot, int itemId) {
+        if (!ItemConstants.isThrowingStar(itemId) && !ItemConstants.isArrow(itemId)
+                && !ItemConstants.isBullet(itemId)) {
+            return false;
+        }
+
+        Item weapon = getInventory(InventoryType.EQUIPPED).getItem((short) -11);
+        if (weapon == null) {
+            return false;
+        }
+        WeaponType type = ItemInformationProvider.getInstance().getWeaponType(weapon.getItemId());
+        if (!matchesProjectile(itemId, type)
+                || getLevel() < ItemInformationProvider.getInstance().getEquipLevelReq(itemId)) {
+            return false;
+        }
+
+        Item item = getInventory(InventoryType.USE).getItem(slot);
+        if (item == null || item.getItemId() != itemId || item.getQuantity() <= 0) {
+            return false;
+        }
+
+        selectedProjectileSlot = slot;
+        selectedProjectileItemId = itemId;
+        updateLocalStats();
+        return true;
+    }
+
+    /**
+     * The chosen projectile, following its item id if sorting or a drag moved the stack.
+     */
+    public Item findSelectedProjectile(Inventory useInv) {
+        if (selectedProjectileItemId == 0) {
+            return null;
+        }
+
+        Item weapon = getInventory(InventoryType.EQUIPPED).getItem((short) -11);
+        if (weapon == null) {
+            return null;
+        }
+        WeaponType type = ItemInformationProvider.getInstance().getWeaponType(weapon.getItemId());
+        if (!matchesProjectile(selectedProjectileItemId, type)) {
+            return null;
+        }
+
+        Item item = useInv.getItem(selectedProjectileSlot);
+        if (isSelectedProjectile(item)) {
+            return item;
+        }
+
+        for (short i = 1; i <= useInv.getSlotLimit(); i++) {
+            item = useInv.getItem(i);
+            if (isSelectedProjectile(item)) {
+                selectedProjectileSlot = i;
+                return item;
+            }
+        }
+
+        return null;
+    }
+
+    private boolean matchesProjectile(int itemId, WeaponType weapon) {
+        switch (weapon) {
+            case CLAW:
+                return ItemConstants.isThrowingStar(itemId);
+            case BOW:
+                return ItemConstants.isArrowForBow(itemId);
+            case CROSSBOW:
+                return ItemConstants.isArrowForCrossBow(itemId);
+            case GUN:
+                return ItemConstants.isBullet(itemId);
+            default:
+                return false;
+        }
+    }
+
+    private boolean isSelectedProjectile(Item item) {
+        if (item == null || item.getItemId() != selectedProjectileItemId || item.getQuantity() <= 0) {
+            return false;
+        }
+        int itemId = item.getItemId();
+        if (getLevel() < ItemInformationProvider.getInstance().getEquipLevelReq(itemId)) {
+            return false;
+        }
+        if (ItemConstants.isThrowingStar(itemId)) {
+            return ItemConstants.isThrowingStarUsableAtLevel(itemId, getLevel());
+        }
+        if (ItemConstants.isBullet(itemId)) {
+            return ItemConstants.isBulletUsableAtLevel(itemId, getLevel());
+        }
+        return true;
     }
 
     public int getMaxClassLevel() {
@@ -8591,14 +8813,19 @@ public class Character extends AbstractCharacterObject {
                     if (bow || crossbow || claw || gun) {
                         // Also calc stars into this.
                         Inventory inv = getInventory(InventoryType.USE);
-                        for (short i = 1; i <= inv.getSlotLimit(); i++) {
-                            Item item = inv.getItem(i);
-                            if (item != null) {
-                                if ((claw && ItemConstants.isThrowingStar(item.getItemId())) || (gun && ItemConstants.isBullet(item.getItemId())) || (bow && ItemConstants.isArrowForBow(item.getItemId())) || (crossbow && ItemConstants.isArrowForCrossBow(item.getItemId()))) {
-                                    if (item.getQuantity() > 0) {
-                                        // Finally there!
-                                        localwatk += ii.getWatkForProjectile(item.getItemId());
-                                        break;
+                        Item selected = (bow || crossbow || claw) ? findSelectedProjectile(inv) : null;
+                        if (selected != null) {
+                            localwatk += ii.getWatkForProjectile(selected.getItemId());
+                        } else {
+                            for (short i = 1; i <= inv.getSlotLimit(); i++) {
+                                Item item = inv.getItem(i);
+                                if (item != null) {
+                                    if ((claw && ItemConstants.isThrowingStar(item.getItemId())) || (gun && ItemConstants.isBullet(item.getItemId())) || (bow && ItemConstants.isArrowForBow(item.getItemId())) || (crossbow && ItemConstants.isArrowForCrossBow(item.getItemId()))) {
+                                        if (item.getQuantity() > 0) {
+                                            // Finally there!
+                                            localwatk += ii.getWatkForProjectile(item.getItemId());
+                                            break;
+                                        }
                                     }
                                 }
                             }
@@ -9909,7 +10136,7 @@ public class Character extends AbstractCharacterObject {
         }
 
         // autopot on HPMP deplete... thanks shavit for finding out D. Roar doesn't trigger autopot request
-        if (hpchange < 0) {
+        if (hpchange < 0 && equippedAutoHpPot && getNoPets() > 0) {
             KeyBinding autohpPot = this.getKeymap().get(91);
             if (autohpPot != null) {
                 int autohpItemid = autohpPot.getAction();
@@ -9924,7 +10151,7 @@ public class Character extends AbstractCharacterObject {
             }
         }
 
-        if (mpchange < 0) {
+        if (mpchange < 0 && equippedAutoMpPot && getNoPets() > 0) {
             KeyBinding autompPot = this.getKeymap().get(92);
             if (autompPot != null) {
                 int autompItemid = autompPot.getAction();
@@ -10548,7 +10775,7 @@ public class Character extends AbstractCharacterObject {
         if (newFullness <= 5) {
             pet.setFullness(15);
             pet.saveToDb();
-            unequipPet(pet, true);
+            unequipPet(pet, true, true);
             dropMessage(6, "Your pet grew hungry! Treat it some pet food to keep it healthy!");
         } else {
             pet.setFullness(newFullness);
@@ -11145,6 +11372,16 @@ public class Character extends AbstractCharacterObject {
             equippedItemPouch = true;
         } else if (itemid == ItemId.ITEM_IGNORE) {
             equippedPetItemIgnore = true;
+        } else if (itemid == ItemId.AUTO_HP_POT) {
+            equippedAutoHpPot = true;
+        } else if (itemid == ItemId.AUTO_MP_POT) {
+            equippedAutoMpPot = true;
+        } else if (itemid == ItemId.PET_WING_BOOTS) {
+            equippedPetWingBoots = true;
+        } else if (itemid == ItemId.PET_TELESCOPE) {
+            equippedPetTelescope = true;
+        } else if (itemid == ItemId.PET_MAGIC_SCALE) {
+            equippedPetMagicScale = true;
         }
     }
 
@@ -11159,6 +11396,16 @@ public class Character extends AbstractCharacterObject {
             equippedItemPouch = false;
         } else if (itemid == ItemId.ITEM_IGNORE) {
             equippedPetItemIgnore = false;
+        } else if (itemid == ItemId.AUTO_HP_POT) {
+            equippedAutoHpPot = false;
+        } else if (itemid == ItemId.AUTO_MP_POT) {
+            equippedAutoMpPot = false;
+        } else if (itemid == ItemId.PET_WING_BOOTS) {
+            equippedPetWingBoots = false;
+        } else if (itemid == ItemId.PET_TELESCOPE) {
+            equippedPetTelescope = false;
+        } else if (itemid == ItemId.PET_MAGIC_SCALE) {
+            equippedPetMagicScale = false;
         }
     }
 
@@ -11172,6 +11419,26 @@ public class Character extends AbstractCharacterObject {
 
     public boolean isEquippedPetItemIgnore() {
         return equippedPetItemIgnore;
+    }
+
+    public boolean isEquippedAutoHpPot() {
+        return equippedAutoHpPot;
+    }
+
+    public boolean isEquippedAutoMpPot() {
+        return equippedAutoMpPot;
+    }
+
+    public boolean isEquippedPetWingBoots() {
+        return equippedPetWingBoots;
+    }
+
+    public boolean isEquippedPetTelescope() {
+        return equippedPetTelescope;
+    }
+
+    public boolean isEquippedPetMagicScale() {
+        return equippedPetMagicScale;
     }
 
     private void equipPendantOfSpirit() {

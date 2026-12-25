@@ -3434,33 +3434,9 @@
     <string name="name" value="集中术"/>
   </imgdir>
   <imgdir name="3001004">
-    <string name="desc" value="[最高等级 : 20]\n强力的箭矢，造成强大的杀伤力。"/>
+    <string name="desc" value="[最高等级 : 20]\n强力的箭矢，造成强大的杀伤力。\n技能等级超过10级后，一次射出两支箭，攻击怪物两次。"/>
     <string name="h1" value="消耗MP7, 攻击力 190%                    "/>
     <string name="h10" value="消耗MP10, 攻击力 220%                    "/>
-    <string name="h11" value="消耗MP11, 攻击力 223%                    "/>
-    <string name="h12" value="消耗MP11, 攻击力 226%                    "/>
-    <string name="h13" value="消耗MP11, 攻击力 230%                    "/>
-    <string name="h14" value="消耗MP12, 攻击力 233%                    "/>
-    <string name="h15" value="消耗MP12, 攻击力 236%                    "/>
-    <string name="h16" value="消耗MP12, 攻击力 240%                    "/>
-    <string name="h17" value="消耗MP13, 攻击力 243%                    "/>
-    <string name="h18" value="消耗MP13, 攻击力 248%                    "/>
-    <string name="h19" value="消耗MP13, 攻击力 253%                    "/>
-    <string name="h2" value="消耗MP8, 攻击力 193%                    "/>
-    <string name="h20" value="消耗MP14, 攻击力 260%                    "/>
-    <string name="h3" value="消耗MP8, 攻击力 196%                    "/>
-    <string name="h4" value="消耗MP8, 攻击力 200%                    "/>
-    <string name="h5" value="消耗MP9, 攻击力 203%                    "/>
-    <string name="h6" value="消耗MP9, 攻击力 206%                    "/>
-    <string name="h7" value="消耗MP9, 攻击力 210%                    "/>
-    <string name="h8" value="消耗MP10, 攻击力 213%                    "/>
-    <string name="h9" value="消耗MP10, 攻击力 216%                    "/>
-    <string name="name" value="断魂箭"/>
-  </imgdir>
-  <imgdir name="3001005">
-    <string name="desc" value="[最高等级 : 20]\n一次射出两支箭，攻击怪物两次。\n必需技能 : #c断魂箭等级1以上#"/>
-    <string name="h1" value="消耗MP10, 每箭攻击力 92%, 2次攻击                    "/>
-    <string name="h10" value="消耗MP12, 每箭攻击力 110%, 2次攻击                    "/>
     <string name="h11" value="消耗MP13, 每箭攻击力 112%, 2次攻击                    "/>
     <string name="h12" value="消耗MP13, 每箭攻击力 114%, 2次攻击                    "/>
     <string name="h13" value="消耗MP13, 每箭攻击力 116%, 2次攻击                    "/>
@@ -3470,16 +3446,16 @@
     <string name="h17" value="消耗MP15, 每箭攻击力 124%, 2次攻击                    "/>
     <string name="h18" value="消耗MP15, 每箭攻击力 126%, 2次攻击                    "/>
     <string name="h19" value="消耗MP15, 每箭攻击力 128%, 2次攻击                    "/>
-    <string name="h2" value="消耗MP10, 每箭攻击力 94%, 2次攻击                    "/>
+    <string name="h2" value="消耗MP8, 攻击力 193%                    "/>
     <string name="h20" value="消耗MP16, 每箭攻击力 130%, 2次攻击                    "/>
-    <string name="h3" value="消耗MP10, 每箭攻击力 96%, 2次攻击                    "/>
-    <string name="h4" value="消耗MP10, 每箭攻击力 98%, 2次攻击                    "/>
-    <string name="h5" value="消耗MP11, 每箭攻击力 100%, 2次攻击                    "/>
-    <string name="h6" value="消耗MP11, 每箭攻击力 102%, 2次攻击                    "/>
-    <string name="h7" value="消耗MP11, 每箭攻击力 104%, 2次攻击                    "/>
-    <string name="h8" value="消耗MP12, 每箭攻击力 106%, 2次攻击                    "/>
-    <string name="h9" value="消耗MP12, 每箭攻击力 108%, 2次攻击                    "/>
-    <string name="name" value="二连射"/>
+    <string name="h3" value="消耗MP8, 攻击力 196%                    "/>
+    <string name="h4" value="消耗MP8, 攻击力 200%                    "/>
+    <string name="h5" value="消耗MP9, 攻击力 203%                    "/>
+    <string name="h6" value="消耗MP9, 攻击力 206%                    "/>
+    <string name="h7" value="消耗MP9, 攻击力 210%                    "/>
+    <string name="h8" value="消耗MP10, 攻击力 213%                    "/>
+    <string name="h9" value="消耗MP10, 攻击力 216%                    "/>
+    <string name="name" value="断魂箭"/>
   </imgdir>
   <imgdir name="3100000">
     <string name="desc" value="[最高等级 : 20]\n增加使用弓系武器的命中率及熟练度\n(必须装备弓)"/>

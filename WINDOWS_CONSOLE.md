@@ -7,7 +7,7 @@ Windows 桌面服务端（`:desktop` 模块，目录 `desktop/`）内置了一�
 | 层 | 条数 | 是什么 |
 |----|------|--------|
 | 内置命令 | 10 条 | 控制台自己的高频运维命令（召唤/清理怪物、发公告、踢人、发物品/经验） |
-| 迁移过来的 GM 命令 | 174 条 | 游戏内聊天框 `@`/`!` 那套 GM 命令的**免玩家版**，主体一律显式写成 地图id / 角色名 / 世界id |
+| 迁移过来的 GM 命令 | 175 条 | 游戏内聊天框 `@`/`!` 那套 GM 命令的**免玩家版**，主体一律显式写成 地图id / 角色名 / 世界id |
 
 - 实现文件：
   - 内置层：`desktop/src/main/java/desktop/console/ConsoleManager.java`
@@ -83,12 +83,12 @@ Admin console ready. Type 'help' for commands.
 - 参数以空格分隔；`announce` / `banner` 这类文本参数可含空格（其后所有内容作为一条消息）。
 - 敲错命令或参数非法会打印提示，不会中断服务；单条命令抛异常也只回显一行 `命令 'xxx' 执行失败:`，控制台继续。
 
-### 3.2 迁移过来的 GM 命令（174 条）
+### 3.2 迁移过来的 GM 命令（175 条）
 
 不逐条抄进这份手册——**现场查比查手册快**：
 
 ```
-> help gm            （全部 174 条，带用法和说明）
+> help gm            （内置命令 + 迁移过来的 GM 命令；与内置同名的只列内置实现）
 > help drop          （只列名字里含 drop 的几条：drop / droprate / cleardrops / reloaddrops / whatdropsfrom / whodrops ...）
 ```
 
@@ -98,13 +98,13 @@ Admin console ready. Type 'help' for commands.
 
 | 输入 | 看到什么 |
 |------|----------|
-| `help` | 内置 10 条 + 一句「另有 174 条 GM 命令」的指引 |
-| `help gm` | GM 层全部 174 条 |
+| `help` | 内置 10 条 + 一句「另有 175 条 GM 命令」的指引 |
+| `help gm` | 控制台全部可用命令：内置层 + GM 层（撞名只列内置实现，不重复） |
 | `help <关键字>` | 内置层按命令名匹配 + GM 层按**名字和别名**匹配 |
 
 ### 3.4 名字撞车：内置层永远赢
 
-分发顺序是「先查内置表，再查 GM 表」（`ConsoleManager.loop()`），所以撞名时走内置实现。实际撞名的有 **5 个**：
+分发顺序是「先查内置表，再查 GM 表」（`ConsoleManager.loop()`），所以撞名时走内置实现。实际撞名的有 **6 个**：
 
 | 撞名 | 内置版本 | GM 版本 |
 |------|----------|---------|
@@ -112,6 +112,7 @@ Admin console ready. Type 'help' for commands.
 | `online` | 全世界全频道，含 GM 角色 | `online [世界id]`，只列非 GM 玩家 |
 | `spawn` | `spawn <mapid> <mobid> [qty]` | `spawn <地图id> <怪物id> [数量=1]`（行为等价） |
 | `banner` | `banner <秒> <文字>` | `banner <秒> <文字>`（行为等价） |
+| `saveall` | `saveall`（按世界同步保存，含商城角色） | `saveall`（仅名称对齐，内置实现接管） |
 | `killall` | 是内置 `clearmob` 的别名 | `killall <地图id>`（不掉东西，友好怪/HornTail 阶段怪不动） |
 
 功能上内置版本覆盖 GM 版本，只有两点要绕：
@@ -222,7 +223,7 @@ Gave 100000 exp to Dan (now Lv31)
 | 游戏内命令类（`server-core/client/command/commands/gm0..gm6`） | **175 个** |
 | 游戏内在 `CommandsExecutor` 注册的命令名（含别名） | **179 个** |
 | 控制台 GM 层注册键 | **179 个**（一一对上，无遗漏、无多余） |
-| `help gm` 列出的条数 | **175 条**（4 个别名折进主人那行的「别名:」） |
+| `help gm` 列出的 GM 命令 | **175 条**（4 个别名折进主人那行的「别名:」；其中 6 条与内置同名，由内置层展示） |
 
 折进别名的 4 个名字：`commands`→`help`、`summon`→`warphere`、`reach` 和 `follow`→`warpto`。
 
@@ -250,7 +251,7 @@ Gave 100000 exp to Dan (now Lv31)
 
 ### 5.3 没有权限等级这一说
 
-游戏内 GM 命令按 Lv0~Lv6 逐级鉴权；控制台本身就是最高权限入口，**所有 174 条都能直接跑，不看操作者等级**。所以危险动作自己把关：
+游戏内 GM 命令按 Lv0~Lv6 逐级鉴权；控制台本身就是最高权限入口，**所有 175 条都能直接跑，不看操作者等级**。所以危险动作自己把关：
 
 - `shutdown [<分钟>|NOW]`、`dcall`（断开全服所有非 GM 玩家）、`ban`、`clearslot <角色名> <all|...>`（清空背包栏）、`eraseallpnpcs`、`removechannel <世界id>`、`warpmap`（一次搬走一张图上的所有人）—— 敲之前确认参数。`saveall` 只是立刻存档，不算危险。
 - 绝大多数命令**跑完才给条数，不会先问你一句**：`reloadevents` 回 `已重载 X/Y 个频道`、`warpmap` 回搬运人数、`reloadmap` 回搬运玩家数。只有 `eraseallpnpcs` 和 `removechannel` 会**先打印影响范围再执行**——但那也只是打印，不是确认提示，回车落下去就生效。
@@ -431,7 +432,7 @@ private void cmdMyCmd(String[] args) {
 ## 10. 常见问题
 
 - **敲命令没反应 / 没有 `>` 提示符**：多半是后台启动拿不到 stdin。请在真实窗口里前台运行 `run-windows.bat`。
-- **提示 `未知命令: xxx`**：命令名拼错。先 `help` 看内置，再 `help <关键字>` 在 174 条 GM 命令里搜；回显里会带上当前迁移总数。
+- **提示 `未知命令: xxx`**：命令名拼错。先 `help` 看内置，再 `help <关键字>` 在 175 条 GM 命令里搜；回显里会带上当前迁移总数。
 - **`! 没有在线的角色叫 xxx`**：所有主体是角色名的 GM 命令都要求目标**当前在线**，且**大小写要和角色名一致**（控制台不做游戏内的 `toLowerCase()`）。用 `online` 抄名字。
 - **不知道某条命令怎么给参数**：`help <关键字>` 会打印带尖括号和 `[可省=默认值]` 的用法串，照它给。注意 `showrates` / `rates` 要 `<角色名>`，`reloadportals` / `saveall` / `dcall` / `reloadevents` 是无参的。
 - **离线验证时 `reloadportals` 抛 `IllegalAccessError`**：不是命令的 bug，是打包进来的 pre-JPMS Rhino 撞了 JDK 21 的模块封装。补 `--add-exports=java.base/sun.security.action=ALL-UNNAMED`（分发包启动脚本已经带了）。
