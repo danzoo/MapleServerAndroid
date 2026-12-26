@@ -24,11 +24,18 @@ package net.server.handlers;
 import client.Client;
 import net.PacketHandler;
 import net.packet.InPacket;
+import tools.PacketCreator;
 
 public class KeepAliveHandler implements PacketHandler {
     @Override
     public void handlePacket(InPacket p, Client c) {
         c.pongReceived();
+
+        // A PONG with a body is the client's latency probe: echoing the number back in a PING lets
+        // the client time the round trip itself.
+        if (p.available() >= Integer.BYTES) {
+            c.sendPacket(PacketCreator.getPing(p.readInt()));
+        }
     }
 
     @Override

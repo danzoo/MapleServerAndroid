@@ -588,6 +588,18 @@ public class PacketCreator {
     }
 
     /**
+     * Sends a ping packet echoing a latency probe number.
+     *
+     * @param probe The probe number the client sent in its PONG.
+     * @return The packet.
+     */
+    public static Packet getPing(int probe) {
+        OutPacket p = OutPacket.create(SendOpcode.PING);
+        p.writeInt(probe);
+        return p;
+    }
+
+    /**
      * Gets a login failed packet.
      * <p>
      * Possible values for <code>reason</code>:<br> 3: ID deleted or blocked<br>
