@@ -42,7 +42,7 @@ public class BeginnerCreator extends CharacterFactory {
         recipe.addStartingItem(itemid, quantity, itemType);
     }
 
-    public static int createCharacter(Client c, String name, int face, int hair, int skin, int top, int bottom, int shoes, int weapon, int gender) {
-        return createNewCharacter(c, name, face, hair, skin, gender, createRecipe(Job.BEGINNER, 1, 50000, top, bottom, shoes, weapon));
+    public static int createCharacter(Client c, String name, int face, int hair, int skin, int ear, int top, int bottom, int shoes, int weapon, int gender) {
+        return createNewCharacter(c, name, face, hair, skin, ear, gender, createRecipe(Job.BEGINNER, 1, 50000, top, bottom, shoes, weapon));
     }
 }

@@ -303,7 +303,11 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
     }
 
     public void setSkin(int color) {
-        getPlayer().setSkinColor(SkinColor.getById(color));
+        SkinColor skinColor = SkinColor.getById(color);
+        if (skinColor == null) {
+            return;
+        }
+        getPlayer().setSkinColor(skinColor);
         getPlayer().updateSingleStat(Stat.SKIN, color);
         getPlayer().equipChanged();
     }

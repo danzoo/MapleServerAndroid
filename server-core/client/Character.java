@@ -204,6 +204,7 @@ public class Character extends AbstractCharacterObject {
     private PlayerShop playerShop = null;
     private Shop shop = null;
     private SkinColor skinColor = SkinColor.NORMAL;
+    private int ear = 0;
     private Storage storage = null;
     private Trade trade = null;
     private MonsterBook monsterbook;
@@ -6525,6 +6526,14 @@ public class Character extends AbstractCharacterObject {
         return skinColor;
     }
 
+    public int getEar() {
+        return ear;
+    }
+
+    public void setEar(int ear) {
+        this.ear = ear >= 0 && ear <= 3 ? ear : 0;
+    }
+
     public int getSlot() {
         return slots;
     }
@@ -7424,6 +7433,7 @@ public class Character extends AbstractCharacterObject {
                 int nameIdx = cursor.getColumnIndex("name");
                 int genderIdx = cursor.getColumnIndex("gender");
                 int skincolorIdx = cursor.getColumnIndex("skincolor");
+                int earIdx = cursor.getColumnIndex("ear");
                 int faceIdx = cursor.getColumnIndex("face");
                 int hairIdx = cursor.getColumnIndex("hair");
 
@@ -7464,7 +7474,13 @@ public class Character extends AbstractCharacterObject {
                     ret.gender = cursor.getInt(genderIdx);
                 }
                 if (skincolorIdx != -1) {
-                    ret.skinColor = SkinColor.getById(cursor.getInt(skincolorIdx));
+                    SkinColor loaded = SkinColor.getById(cursor.getInt(skincolorIdx));
+                    if (loaded != null) {
+                        ret.skinColor = loaded;
+                    }
+                }
+                if (earIdx != -1) {
+                    ret.setEar(cursor.getInt(earIdx));
                 }
                 if (faceIdx != -1) {
                     ret.face = cursor.getInt(faceIdx);
@@ -7575,6 +7591,7 @@ public class Character extends AbstractCharacterObject {
         ret.name = this.getName();
         ret.gender = this.getGender();
         ret.skinColor = this.getSkinColor();
+        ret.ear = this.getEar();
         ret.face = this.getFace();
         ret.hair = this.getHair();
 
@@ -7665,6 +7682,7 @@ public class Character extends AbstractCharacterObject {
                 int merchantMesoIdx = cursor.getColumnIndex("MerchantMesos");
                 int gmIdx = cursor.getColumnIndex("gm");
                 int skinColorIdx = cursor.getColumnIndex("skincolor");
+                int earIdx = cursor.getColumnIndex("ear");
                 int genderIdx = cursor.getColumnIndex("gender");
                 int jobIdx = cursor.getColumnIndex("job");
                 int finishedDojoTutorialIdx = cursor.getColumnIndex("finishedDojoTutorial");
@@ -7767,7 +7785,13 @@ public class Character extends AbstractCharacterObject {
                     ret.setGMLevel(cursor.getInt(gmIdx));
                 }
                 if (skinColorIdx != -1) {
-                    ret.skinColor = SkinColor.getById(cursor.getInt(skinColorIdx));
+                    SkinColor loaded = SkinColor.getById(cursor.getInt(skinColorIdx));
+                    if (loaded != null) {
+                        ret.skinColor = loaded;
+                    }
+                }
+                if (earIdx != -1) {
+                    ret.setEar(cursor.getInt(earIdx));
                 }
                 if (genderIdx != -1) {
                     ret.gender = cursor.getInt(genderIdx);
@@ -9190,6 +9214,7 @@ public class Character extends AbstractCharacterObject {
                 values.put("int", int_);
                 values.put("gm", gmLevel);
                 values.put("skincolor", skinColor.getId());
+                values.put("ear", ear);
                 values.put("gender", gender);
                 values.put("job", getJob().getId());
                 values.put("hair", hair);
@@ -9419,6 +9444,7 @@ public class Character extends AbstractCharacterObject {
 
                     values.put("gm", gmLevel);
                     values.put("skincolor", skinColor.getId());
+                    values.put("ear", ear);
                     values.put("gender", gender);
                     values.put("job", job.getId());
                     values.put("hair", hair);

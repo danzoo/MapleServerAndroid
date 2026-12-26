@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS `characters` (
 ,  `hpMpUsed` integer  NOT NULL DEFAULT '0'
 ,  `job` integer NOT NULL DEFAULT '0'
 ,  `skincolor` integer NOT NULL DEFAULT '0'
+,  `ear` integer NOT NULL DEFAULT '0'
 ,  `gender` integer NOT NULL DEFAULT '0'
 ,  `fame` integer NOT NULL DEFAULT '0'
 ,  `fquest` integer NOT NULL DEFAULT '0'

@@ -37,6 +37,7 @@ public final class CreateCharHandler extends AbstractPacketHandler {
         int hair = p.readInt();
         int haircolor = p.readInt();
         int skincolor = p.readInt();
+        int ear = p.readInt();
 
         int top = p.readInt();
         int bottom = p.readInt();
@@ -49,7 +50,7 @@ public final class CreateCharHandler extends AbstractPacketHandler {
         int status;
         switch (job) {
         case 1: // Adventurer
-            status = BeginnerCreator.createCharacter(c, name, face, hair + haircolor, skincolor, top, bottom, shoes, weapon, gender);
+            status = BeginnerCreator.createCharacter(c, name, face, hair + haircolor, skincolor, ear, top, bottom, shoes, weapon, gender);
             break;
         default:
             c.sendPacket(PacketCreator.deleteCharResponse(0, 9));

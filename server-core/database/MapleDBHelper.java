@@ -35,6 +35,23 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         }
         migrateInventoryTypes();
         migrateOfflineState();
+        migrateCharacterEar();
+    }
+
+    private void migrateCharacterEar() {
+        SQLiteDatabase db = getWritableDatabase();
+        boolean hasEar = false;
+        try (android.database.Cursor columns = db.rawQuery("PRAGMA table_info(characters)", null)) {
+            while (columns.moveToNext()) {
+                if ("ear".equals(columns.getString(columns.getColumnIndexOrThrow("name")))) {
+                    hasEar = true;
+                    break;
+                }
+            }
+        }
+        if (!hasEar) {
+            db.execSQL("ALTER TABLE characters ADD COLUMN ear INTEGER NOT NULL DEFAULT 0");
+        }
     }
 
     private void migrateOfflineState() {

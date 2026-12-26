@@ -38,7 +38,7 @@ import tools.PacketCreator;
 public abstract class CharacterFactory {
     private static final Logger log = LoggerFactory.getLogger(CharacterFactory.class);
 
-    protected synchronized static int createNewCharacter(Client c, String name, int face, int hair, int skin, int gender, CharacterFactoryRecipe recipe) {
+    protected synchronized static int createNewCharacter(Client c, String name, int face, int hair, int skin, int ear, int gender, CharacterFactoryRecipe recipe) {
         if (YamlConfig.config.server.COLLECTIVE_CHARSLOT ? c.getAvailableCharacterSlots() <= 0 : c.getAvailableCharacterWorldSlots() <= 0) {
             return -3;
         }
@@ -47,9 +47,15 @@ public abstract class CharacterFactory {
             return -1;
         }
 
+        SkinColor skinColor = SkinColor.getById(skin);
+        if (skinColor == null) {
+            return -2;
+        }
+
         Character newCharacter = Character.getDefault(c);
         newCharacter.setWorld(c.getWorld());
-        newCharacter.setSkinColor(SkinColor.getById(skin));
+        newCharacter.setSkinColor(skinColor);
+        newCharacter.setEar(ear);
         newCharacter.setGender(gender);
         newCharacter.setName(name);
         newCharacter.setHair(hair);

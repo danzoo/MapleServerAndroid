@@ -183,6 +183,7 @@ public class PacketCreator {
     protected static void addCharLook(final OutPacket p, Character chr, boolean mega) {
         p.writeByte(chr.getGender());
         p.writeByte(chr.getSkinColor().getId()); // skin color
+        p.writeByte(chr.getEar()); // ear type
         p.writeInt(chr.getFace()); // face
         p.writeBool(!mega);
         p.writeInt(chr.getHair()); // hair

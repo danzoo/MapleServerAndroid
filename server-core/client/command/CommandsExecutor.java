@@ -317,6 +317,7 @@ public class CommandsExecutor {
         addCommand("npc", 3, NpcCommand.class);
         addCommand("face", 3, FaceCommand.class);
         addCommand("hair", 3, HairCommand.class);
+        addCommand("skin", 3, SkinCommand.class);
         addCommand("startquest", 3, QuestStartCommand.class);
         addCommand("completequest", 3, QuestCompleteCommand.class);
         addCommand("resetquest", 3, QuestResetCommand.class);
