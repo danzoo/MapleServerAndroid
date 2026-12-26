@@ -5,10 +5,12 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import provider.Data;
 import provider.DataDirectoryEntry;
 import provider.DataFileEntry;
 import provider.DataProvider;
 import provider.DataProviderFactory;
+import provider.DataTool;
 import provider.wz.WZFiles;
 
 import java.util.ArrayList;
@@ -35,6 +37,8 @@ import java.util.Set;
 public final class StyleAvailability {
     public static final String FACE_TABLE = "available_face";
     public static final String HAIR_TABLE = "available_hair";
+
+    private static final String LIST_FILE = "List.img";
 
     private static final Logger log = LoggerFactory.getLogger(StyleAvailability.class);
 
@@ -121,12 +125,18 @@ public final class StyleAvailability {
     }
 
     /**
-     * The ids the server's own art carries, read off the directory of loose image files the client
-     * would be sent. Each is named 000&lt;id&gt;.img.
+     * The ids the server's own art carries. A directory may either hold a single List.img catalog
+     * with those file names as strings, or one loose 000&lt;id&gt;.img image per id.
      */
     private static List<Integer> art_ids(String directory) {
-        List<Integer> ids = new ArrayList<>();
         DataProvider provider = DataProviderFactory.getDataProvider(WZFiles.CHARACTER);
+        Data list = provider.getData(directory + "/" + LIST_FILE);
+
+        if (list != null) {
+            return list_ids(list, directory);
+        }
+
+        List<Integer> ids = new ArrayList<>();
         DataDirectoryEntry dir = find_directory(provider.getRoot(), directory);
 
         if (dir == null) {
@@ -141,14 +151,35 @@ public final class StyleAvailability {
                 continue;
             }
 
-            try {
-                ids.add(Integer.parseInt(name.substring(0, name.length() - 4)));
-            } catch (NumberFormatException e) {
-                log.warn("Unexpected image file name in Character/" + directory + ": " + name);
-            }
+            add_id(ids, directory, name);
         }
 
         return ids;
+    }
+
+    private static List<Integer> list_ids(Data list, String directory) {
+        List<Integer> ids = new ArrayList<>();
+
+        for (Data entry : list.getChildren()) {
+            String name = DataTool.getString(entry);
+
+            if (name == null || !name.endsWith(".img")) {
+                log.warn("Unexpected image file name in Character/" + directory + ": " + name);
+                continue;
+            }
+
+            add_id(ids, directory, name);
+        }
+
+        return ids;
+    }
+
+    private static void add_id(List<Integer> ids, String directory, String name) {
+        try {
+            ids.add(Integer.parseInt(name.substring(0, name.length() - 4)));
+        } catch (NumberFormatException e) {
+            log.warn("Unexpected image file name in Character/" + directory + ": " + name);
+        }
     }
 
     private static DataDirectoryEntry find_directory(DataDirectoryEntry dir, String name) {

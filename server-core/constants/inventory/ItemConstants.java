@@ -266,7 +266,9 @@ public final class ItemConstants {
     }
 
     public static boolean isFace(int itemId) {
-        return itemId >= 20000 && itemId < 22000;
+        return (itemId >= 20000 && itemId < 30000)
+                || (itemId >= 50000 && itemId < 60000)
+                || (itemId >= 80000 && itemId < 90000);
     }
 
     public static boolean isHair(int itemId) {
