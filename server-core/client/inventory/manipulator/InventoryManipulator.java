@@ -453,7 +453,7 @@ public class InventoryManipulator {
     public static void removeById(Client c, InventoryType type, int itemId, int quantity, boolean fromDrop, boolean consume) {
         int removeQuantity = quantity;
         Inventory inv = c.getPlayer().getInventory(type);
-        int slotLimit = type == InventoryType.EQUIPPED ? 128 : inv.getSlotLimit();
+        long slotLimit = type == InventoryType.EQUIPPED ? 128 : inv.getSlotLimit();
 
         for (short i = 0; i <= slotLimit; i++) {
             Item item = inv.getItem((short) (type == InventoryType.EQUIPPED ? -i : i));

@@ -46,10 +46,10 @@ public class Inventory implements Iterable<Item> {
     protected final Lock lock = new ReentrantLock(true);
 
     protected Character owner;
-    protected byte slotLimit;
+    protected long slotLimit;
     protected boolean checked = false;
 
-    public Inventory(Character mc, InventoryType type, byte slotLimit) {
+    public Inventory(Character mc, InventoryType type, long slotLimit) {
         this.owner = mc;
         this.inventory = new LinkedHashMap<>();
         this.type = type;
@@ -64,7 +64,7 @@ public class Inventory implements Iterable<Item> {
         return type.equals(InventoryType.EQUIP) || type.equals(InventoryType.EQUIPPED);
     }
 
-    public byte getSlotLimit() {
+    public long getSlotLimit() {
         lock.lock();
         try {
             return slotLimit;
@@ -73,7 +73,7 @@ public class Inventory implements Iterable<Item> {
         }
     }
 
-    public void setSlotLimit(int newLimit) {
+    public void setSlotLimit(long newLimit) {
         lock.lock();
         try {
             if (newLimit < slotLimit) {
@@ -89,7 +89,7 @@ public class Inventory implements Iterable<Item> {
                 }
             }
 
-            slotLimit = (byte) newLimit;
+            slotLimit = newLimit;
         } finally {
             lock.unlock();
         }

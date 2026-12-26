@@ -352,7 +352,7 @@ public class Character extends AbstractCharacterObject {
         savedLocations = new SavedLocation[SavedLocationType.values().length];
 
         for (InventoryType type : InventoryType.values()) {
-            byte b = 42;
+            byte b = 84;
             if (type == InventoryType.CASH) {
                 b = 126;
             }
@@ -419,10 +419,10 @@ public class Character extends AbstractCharacterObject {
         ret.accountid = c.getAccID();
         ret.buddylist = new BuddyList(20);
         ret.maplemount = null;
-        ret.getInventory(InventoryType.EQUIP).setSlotLimit(42);
-        ret.getInventory(InventoryType.USE).setSlotLimit(42);
-        ret.getInventory(InventoryType.SETUP).setSlotLimit(42);
-        ret.getInventory(InventoryType.ETC).setSlotLimit(42);
+        ret.getInventory(InventoryType.EQUIP).setSlotLimit(84);
+        ret.getInventory(InventoryType.USE).setSlotLimit(84);
+        ret.getInventory(InventoryType.SETUP).setSlotLimit(84);
+        ret.getInventory(InventoryType.ETC).setSlotLimit(84);
 
         // Select a keybinding method
         int[] selectedKey;
@@ -7893,16 +7893,16 @@ public class Character extends AbstractCharacterObject {
                 int etcSlotsIdx = cursor.getColumnIndex("etcslots");
 
                 if (equipSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.EQUIP).setSlotLimit((byte) cursor.getShort(equipSlotsIdx));
+                    ret.getInventory(InventoryType.EQUIP).setSlotLimit(cursor.getLong(equipSlotsIdx));
                 }
                 if (useSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.USE).setSlotLimit((byte) cursor.getShort(useSlotsIdx));
+                    ret.getInventory(InventoryType.USE).setSlotLimit(cursor.getLong(useSlotsIdx));
                 }
                 if (setupSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.SETUP).setSlotLimit((byte) cursor.getShort(setupSlotsIdx));
+                    ret.getInventory(InventoryType.SETUP).setSlotLimit(cursor.getLong(setupSlotsIdx));
                 }
                 if (etcSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.ETC).setSlotLimit((byte) cursor.getShort(etcSlotsIdx));
+                    ret.getInventory(InventoryType.ETC).setSlotLimit(cursor.getLong(etcSlotsIdx));
                 }
 
                 short sandboxCheck = 0x0;
@@ -10300,13 +10300,12 @@ public class Character extends AbstractCharacterObject {
         this.skinColor = skinColor;
     }
 
-    public byte getSlots(int type) {
+    public long getSlots(int type) {
         return type == InventoryType.CASH.getType() ? 126 : inventory[type].getSlotLimit();
     }
 
     public boolean canGainSlots(int type, int slots) {
-        slots += inventory[type].getSlotLimit();
-        return slots <= 96;
+        return true;
     }
 
     public boolean gainSlots(int type, int slots) {
@@ -10314,7 +10313,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public boolean gainSlots(int type, int slots, boolean update) {
-        int newLimit = gainSlotsInternal(type, slots);
+        long newLimit = gainSlotsInternal(type, slots);
         if (newLimit != -1) {
             this.saveCharToDB();
             if (update) {
@@ -10326,16 +10325,12 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
-    private int gainSlotsInternal(int type, int slots) {
+    private long gainSlotsInternal(int type, int slots) {
         inventory[type].lockInventory();
         try {
-            if (canGainSlots(type, slots)) {
-                int newLimit = inventory[type].getSlotLimit() + slots;
-                inventory[type].setSlotLimit(newLimit);
-                return newLimit;
-            } else {
-                return -1;
-            }
+            long newLimit = inventory[type].getSlotLimit() + slots;
+            inventory[type].setSlotLimit(newLimit);
+            return newLimit;
         } finally {
             inventory[type].unlockInventory();
         }

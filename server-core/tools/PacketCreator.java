@@ -451,11 +451,11 @@ public class PacketCreator {
 
     private static void addInventoryInfo(OutPacket p, Character chr) {
         for (byte i = 1; i <= 5; i++) {
-            p.writeByte(chr.getInventory(InventoryType.getByType(i)).getSlotLimit());
+            p.writeLong(chr.getInventory(InventoryType.getByType(i)).getSlotLimit());
         }
         // Custom dedicated inventories; the client reads these two limits right after CASH.
-        p.writeByte(chr.getInventory(InventoryType.SCROLL).getSlotLimit());
-        p.writeByte(chr.getInventory(InventoryType.ORE).getSlotLimit());
+        p.writeLong(chr.getInventory(InventoryType.SCROLL).getSlotLimit());
+        p.writeLong(chr.getInventory(InventoryType.ORE).getSlotLimit());
         p.writeLong(getTime(-2));
         Inventory iv = chr.getInventory(InventoryType.EQUIPPED);
         Collection<Item> equippedC = iv.list();
@@ -2490,10 +2490,10 @@ public class PacketCreator {
         return p;
     }
 
-    public static Packet updateInventorySlotLimit(int type, int newLimit) {
+    public static Packet updateInventorySlotLimit(int type, long newLimit) {
         final OutPacket p = OutPacket.create(SendOpcode.INVENTORY_GROW);
         p.writeByte(type);
-        p.writeByte(newLimit);
+        p.writeLong(newLimit);
         return p;
     }
 
@@ -7160,12 +7160,12 @@ public class PacketCreator {
         return p;
     }
 
-    public static Packet showBoughtInventorySlots(int type, short slots) {
+    public static Packet showBoughtInventorySlots(int type, long slots) {
         OutPacket p = OutPacket.create(SendOpcode.CASHSHOP_OPERATION);
 
         p.writeByte(0x60);
         p.writeByte(type);
-        p.writeShort(slots);
+        p.writeLong(slots);
 
         return p;
     }

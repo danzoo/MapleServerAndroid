@@ -42,7 +42,7 @@ public class SetSlotCommand extends Command {
 
         int slots = (Integer.parseInt(params[0]) / 4) * 4;
         for (int i = 1; i < 5; i++) {
-            int curSlots = player.getSlots(i);
+            int curSlots = (int) player.getSlots(i);
             if (slots <= -curSlots) {
                 continue;
             }

@@ -776,7 +776,7 @@ public final class GmCommandsLv2 {
             int slots = (value / 4) * 4;
             List<String> changes = new ArrayList<>();
             for (int i = 1; i < 5; i++) {
-                int curSlots = c.getSlots(i);
+                int curSlots = (int) c.getSlots(i);
                 if (slots <= -curSlots) {
                     continue;
                 }
