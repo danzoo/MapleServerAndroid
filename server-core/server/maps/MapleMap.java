@@ -60,6 +60,7 @@ import server.life.LifeFactory.selfDestruction;
 import server.partyquest.CarnivalFactory;
 import server.partyquest.CarnivalFactory.MCSkill;
 import server.partyquest.GuardianSpawnPoint;
+import server.quest.RyanPetQuest;
 import tools.PacketCreator;
 import tools.Pair;
 import tools.Randomizer;
@@ -2135,6 +2136,14 @@ public class MapleMap {
         }
     }
 
+    public SpawnPoint getRandomMonsterSpawnPoint() {
+        List<SpawnPoint> spawns = getAllMonsterSpawn();
+        if (spawns.isEmpty()) {
+            return null;
+        }
+        return spawns.get(Randomizer.nextInt(spawns.size()));
+    }
+
     public void spawnAllMonsterIdFromMapSpawnList(int id) {
         spawnAllMonsterIdFromMapSpawnList(id, 1, false);
     }
@@ -2805,6 +2814,7 @@ public class MapleMap {
 
         chr.receivePartyMemberHP();
         announcePlayerDiseases(chr.getClient());
+        RyanPetQuest.onMapEnter(chr);
     }
 
     private static void announcePlayerDiseases(final Client c) {

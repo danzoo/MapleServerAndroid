@@ -6109,6 +6109,14 @@
     <int name="area" value="30"/>
     <string name="name" value="A Hole in The Nautilus"/>
   </imgdir>
+  <imgdir name="2188">
+    <string name="0" value="彩虹村的#b瑞恩#k好像有事想拜托我……"/>
+    <string name="1" value="#p12101#养的宠物跑进了#b危险的树林#k。去#b危险的树林#k找找看吧，找到它之后带回去交给#p12101#。"/>
+    <string name="2" value="我在#b危险的树林#k里找回了#p12101#的宠物，#p12101#把它送给了我。"/>
+    <int name="area" value="20"/>
+    <string name="name" value="瑞恩的宠物"/>
+    <int name="npcIcon" value="1"/>
+  </imgdir>
   <imgdir name="2190">
     <string name="0" value="#b#p1012003##k of #b#m100000000##k seems to be facing a pretty serious problem..."/>
     <string name="1" value="#p1012003# says that a group of unidentified strangers have appeared on the eastern coast of #m100000000#, and wants me to find out who they are. I should go to #b#m100030000##k."/>

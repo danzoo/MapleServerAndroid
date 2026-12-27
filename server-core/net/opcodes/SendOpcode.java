@@ -353,7 +353,9 @@ public enum SendOpcode {
     MAPLELIFE_RESULT(0x15D),
     MAPLELIFE_ERROR(0x15E),
     VICIOUS_HAMMER(0x162),
-    VEGA_SCROLL(0x166);
+    VEGA_SCROLL(0x166),
+    WILD_PET(0x1A0),
+    NOTICE_BALLOON(0x1A1);
     private int code = -2;
 
     SendOpcode(int code) {

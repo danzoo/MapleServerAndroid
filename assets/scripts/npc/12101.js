@@ -1,53 +1,82 @@
-/*
-	This file is part of the OdinMS Maple Story Server
-    Copyright (C) 2008 Patrick Huy <patrick.huy@frz.cc>
-		       Matthias Butz <matze@odinms.de>
-		       Jan Christian Meyer <vimes@odinms.de>
+var QUESTID = 2188;
+var PET_IDS = [5000001, 5000000, 5000002, 5000022];
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU Affero General Public License as
-    published by the Free Software Foundation version 3 as published by
-    the Free Software Foundation. You may not use, modify or distribute
-    this program under any other version of the GNU Affero General Public
-    License.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU Affero General Public License for more details.
-
-    You should have received a copy of the GNU Affero General Public License
-    along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-/* Author: Xterminator
-	NPC Name: 		Rain
-	Map(s): 		Maple Road : Amherst (1010000)
-	Description: 		Talks about Amherst
-*/
 var status = -1;
 
 function start() {
-    cm.sendNext("这里是从彩虹岛往东北去的#b彩虹村#k。彩虹岛是新手待的地方，你知道吧？这里只有弱小的怪物，我就放心了。");
+    status = -1;
+    action(1, 0, 0);
+}
+
+function foundPetId() {
+    var petId = cm.getQuestProgressInt(QUESTID, 1);
+    for (var i = 0; i < PET_IDS.length; i++) {
+        if (PET_IDS[i] == petId) {
+            return petId;
+        }
+    }
+    return 0;
 }
 
 function action(mode, type, selection) {
-    status++;
-    if (mode != 1) {
-        if (mode == 0 && status == 2) {
-            status -= 2;
-            start();
-        } else if (mode == 0) {
-            status -= 2;
+    if (mode == -1) {
+        cm.dispose();
+        return;
+    }
+    if (mode == 0 && type != 1) {
+        cm.dispose();
+        return;
+    }
+    if (mode == 1) {
+        status++;
+    } else {
+        status--;
+    }
+
+    if (status == 0) {
+        var qs = cm.getQuestStatus(QUESTID);
+        if (qs == 0) {
+            cm.sendYesNo("你好，我是瑞恩。我家养的一只小宠物不小心跑到了#b危险的树林#k里……我真担心它。\r\n\r\n你能帮我去把它找回来吗？");
+        } else if (qs == 1) {
+            var petId = foundPetId();
+            if (cm.getQuestProgressInt(QUESTID, 0) == 1 && petId > 0) {
+                cm.sendYesNo("你真的把我的宠物找回来了吗？太感谢你了！\r\n\r\n它好像很喜欢你，这只宠物就送给你吧。\r\n\r\n#i" + petId + "##t" + petId + "#");
+            } else {
+                cm.sendOk("我的宠物跑进了#b危险的树林#k……找到它以后带回来给我吧！");
+                cm.dispose();
+            }
+        } else {
+            cm.sendOk("多亏了你，我的小宠物已经回到身边啦。要好好照顾它哦！");
+            cm.dispose();
+        }
+    } else if (status == 1) {
+        var qs = cm.getQuestStatus(QUESTID);
+        if (qs == 0) {
+            cm.startQuest(QUESTID);
+            cm.setQuestProgress(QUESTID, 0, 0);
+            cm.setQuestProgress(QUESTID, 1, 0);
+            cm.sendOk("太好了！它跑进了#b危险的树林#k。你去找找看吧，找到它之后回来找我。");
+            cm.dispose();
+        } else if (qs == 1) {
+            var petId = foundPetId();
+            if (cm.getQuestProgressInt(QUESTID, 0) != 1 || petId == 0) {
+                cm.sendOk("还没找到我的宠物吗？它跑进了#b危险的树林#k。");
+                cm.dispose();
+                return;
+            }
+            if (!cm.canHold(petId, 1)) {
+                cm.sendOk("你的现金背包已经满了，腾出一个空位再来找我吧。");
+                cm.dispose();
+                return;
+            }
+            cm.gainItem(petId, 1);
+            cm.completeQuest(QUESTID);
+            cm.sendOk("太感谢你了！这就是我的那只宠物，现在就把它送给你吧。要好好照顾它哦！");
+            cm.dispose();
         } else {
             cm.dispose();
         }
     } else {
-        if (status == 1) {
-            cm.sendNextPrev("想变强的话就去有港口的#b南港#k。坐上那艘大船，去一个叫#b金银岛#k的地方。跟这座小岛比，那边大得没法比。");
-        } else if (status == 2) {
-            cm.sendPrev("到了金银岛就可以转职。好像有个叫#b勇士部落#k……？听说那是战士住的、光秃秃的荒凉地方。高原……那会是个什么样的地方呢？");
-        } else if (status == 3) {
-            cm.dispose();
-        }
+        cm.dispose();
     }
 }

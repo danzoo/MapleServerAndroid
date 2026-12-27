@@ -23936,6 +23936,15 @@
       <int name="npc" value="1092001"/>
     </imgdir>
   </imgdir>
+  <imgdir name="2188">
+    <imgdir name="0">
+      <int name="npc" value="12101"/>
+    </imgdir>
+    <imgdir name="1">
+      <int name="npc" value="12101"/>
+      <string name="progress" value="1"/>
+    </imgdir>
+  </imgdir>
   <imgdir name="2190">
     <imgdir name="0">
       <string name="end" value="2008111100"/>

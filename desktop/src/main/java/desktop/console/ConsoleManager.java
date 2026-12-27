@@ -69,6 +69,7 @@ public class ConsoleManager {
         register("spawn", "<mapid> <mobid> [qty]", "Summon mob(s) on a map", this::cmdSpawn);
         register("clearmob", "<mapid>", "Kill all mobs on a map (no drops)", this::cmdClearMob);
         register("announce", "<text...>", "Broadcast a server notice to all online players", this::cmdAnnounce);
+        register("notice", "<name> <text...>", "Send a notice sound and bubble to an online character", this::cmdNotice);
         register("banner", "<seconds> <text...>", "Show the banner across the top of every screen for a number of seconds", this::cmdBanner);
         register("kick", "<name>", "Disconnect an online character", this::cmdKick);
         register("give", "<name> <itemid> [qty]", "Give item(s) to an online character", this::cmdGive);
@@ -173,7 +174,7 @@ public class ConsoleManager {
             System.out.println();
             System.out.println("另有从游戏内 @/! 迁移过来的 " + gm.listed().size()
                     + " 条 GM 命令：help gm 看全部，help <关键字> 只看相关的几条。");
-            System.out.println("注：help/online/spawn/banner/saveall/killall 游戏内也有同名命令，"
+            System.out.println("注：help/online/spawn/banner/notice/saveall/killall 游戏内也有同名命令，"
                     + "输入时一律走上面的内置实现（killall 是内置 clearmob 的别名；saveall 按世界同步保存，含商城角色）。");
             return;
         }
@@ -409,6 +410,21 @@ public class ConsoleManager {
             server.broadcastMessage(w.getId(), PacketCreator.serverNotice(6, text));
         }
         System.out.println("Announced to all worlds: " + text);
+    }
+
+    private void cmdNotice(String[] args) {
+        if (args.length < 2) {
+            System.out.println("Syntax: notice <name> <text...>");
+            return;
+        }
+        Character target = findPlayer(args[0]);
+        if (target == null) {
+            System.out.println("No online character named: " + args[0]);
+            return;
+        }
+        String text = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+        target.sendPacket(PacketCreator.noticeBalloon(text));
+        System.out.println("Notice sent to " + target.getName() + ": " + text);
     }
 
     private void cmdBanner(String[] args) {

@@ -85,6 +85,7 @@ import server.partyquest.MonsterCarnival;
 import server.partyquest.MonsterCarnivalParty;
 import server.partyquest.PartyQuest;
 import server.quest.Quest;
+import server.quest.RyanPetQuest;
 import tools.*;
 import tools.packets.WeddingPackets;
 
@@ -6881,6 +6882,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void leaveMap() {
+        RyanPetQuest.onMapLeave(this);
         releaseControlledMonsters();
         visibleMapObjects.clear();
         setChair(-1);

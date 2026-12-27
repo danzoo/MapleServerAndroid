@@ -6,7 +6,7 @@ Windows 桌面服务端（`:desktop` 模块，目录 `desktop/`）内置了一�
 
 | 层 | 条数 | 是什么 |
 |----|------|--------|
-| 内置命令 | 10 条 | 控制台自己的高频运维命令（召唤/清理怪物、发公告、踢人、发物品/经验） |
+| 内置命令 | 11 条 | 控制台自己的高频运维命令（召唤/清理怪物、发公告、通知气泡、踢人、发物品/经验） |
 | 迁移过来的 GM 命令 | 175 条 | 游戏内聊天框 `@`/`!` 那套 GM 命令的**免玩家版**，主体一律显式写成 地图id / 角色名 / 世界id |
 
 - 实现文件：
@@ -64,7 +64,7 @@ Admin console ready. Type 'help' for commands.
 
 ## 3. 命令总览
 
-### 3.1 内置命令（10 条）
+### 3.1 内置命令（11 条）
 
 | 命令 | 语法 | 说明 |
 |------|------|------|
@@ -74,6 +74,7 @@ Admin console ready. Type 'help' for commands.
 | `spawn` | `spawn <mapid> <mobid> [qty]` | 在指定地图召唤怪物，`qty` 默认 1 |
 | `clearmob` | `clearmob <mapid>` | 清空指定地图的全部怪物（**不掉落**）；别名 `killall`、`clear` |
 | `announce` | `announce <文本...>` | 向所有在线玩家广播一条服务器公告 |
+| `notice` | `notice <名字> <文本...>` | 给指定在线角色播放提示音并弹出通知气泡 |
 | `banner` | `banner <秒> <文本...>` | 在所有屏幕顶部横幅显示一段文字，持续 1~3600 秒 |
 | `kick` | `kick <名字>` | 把指定在线角色强制断开 |
 | `give` | `give <名字> <itemid> [qty]` | 给在线角色发物品，`qty` 默认 1 |
@@ -98,13 +99,13 @@ Admin console ready. Type 'help' for commands.
 
 | 输入 | 看到什么 |
 |------|----------|
-| `help` | 内置 10 条 + 一句「另有 175 条 GM 命令」的指引 |
+| `help` | 内置 11 条 + 一句「另有 175 条 GM 命令」的指引 |
 | `help gm` | 控制台全部可用命令：内置层 + GM 层（撞名只列内置实现，不重复） |
 | `help <关键字>` | 内置层按命令名匹配 + GM 层按**名字和别名**匹配 |
 
 ### 3.4 名字撞车：内置层永远赢
 
-分发顺序是「先查内置表，再查 GM 表」（`ConsoleManager.loop()`），所以撞名时走内置实现。实际撞名的有 **6 个**：
+分发顺序是「先查内置表，再查 GM 表」（`ConsoleManager.loop()`），所以撞名时走内置实现。实际撞名的有 **7 个**：
 
 | 撞名 | 内置版本 | GM 版本 |
 |------|----------|---------|
@@ -112,6 +113,7 @@ Admin console ready. Type 'help' for commands.
 | `online` | 全世界全频道，含 GM 角色 | `online [世界id]`，只列非 GM 玩家 |
 | `spawn` | `spawn <mapid> <mobid> [qty]` | `spawn <地图id> <怪物id> [数量=1]`（行为等价） |
 | `banner` | `banner <秒> <文字>` | `banner <秒> <文字>`（行为等价） |
+| `notice` | `notice <角色名> <文字...>`（给指定角色发提示音+气泡） | `notice <文字...>`（全服蓝色公告 `[Notice] ...`；可用 `announce` 代替） |
 | `saveall` | `saveall`（按世界同步保存，含商城角色） | `saveall`（仅名称对齐，内置实现接管） |
 | `killall` | 是内置 `clearmob` 的别名 | `killall <地图id>`（不掉东西，友好怪/HornTail 阶段怪不动） |
 
@@ -178,6 +180,17 @@ Announced to all worlds: 服务器 10 分钟后维护
 - 以游戏内「服务器公告」样式（serverNotice 类型 6）发给**所有世界**的在线玩家。
 - 只想发**一个世界**：`servermessage <世界id> [文字...]`；只要顶部横幅：`banner <秒> <文字...>`。
 
+### notice — 指定角色通知气泡
+
+```
+> notice Dan 任务完成
+Notice sent to Dan: 任务完成
+```
+
+- 只发给指定的在线角色；目标客户端会播放通知提示音（`UI.img/Invite`）并在血条上方弹出 `npc` 样式的通知气泡，约 10 秒后淡出。
+- 角色不在线时提示 `No online character named: xxx`。
+- 与内置 `announce` 的区别：`notice` 是单个角色可见的声音+气泡，`announce` 是全服蓝色聊天栏公告。
+
 ### banner — 顶部横幅
 
 ```
@@ -223,7 +236,7 @@ Gave 100000 exp to Dan (now Lv31)
 | 游戏内命令类（`server-core/client/command/commands/gm0..gm6`） | **175 个** |
 | 游戏内在 `CommandsExecutor` 注册的命令名（含别名） | **179 个** |
 | 控制台 GM 层注册键 | **179 个**（一一对上，无遗漏、无多余） |
-| `help gm` 列出的 GM 命令 | **175 条**（4 个别名折进主人那行的「别名:」；其中 6 条与内置同名，由内置层展示） |
+| `help gm` 列出的 GM 命令 | **175 条**（4 个别名折进主人那行的「别名:」；其中 7 条与内置同名，由内置层展示） |
 
 折进别名的 4 个名字：`commands`→`help`、`summon`→`warphere`、`reach` 和 `follow`→`warpto`。
 
@@ -384,7 +397,7 @@ r.add("mycmd", "<地图id> <角色名>", "一句话说明", (ctx, args) -> {
 r.add(new String[]{"mycmd", "mycmd2"}, "<地图id>", "说明", (ctx, args) -> { ... });
 ```
 
-`GmRegistry` 对重复键**保留第一次注册**，所以谁拥有这个名字由 `GmCommands.registerAll()` 里的调用顺序决定；撞内置层（`help/online/spawn/banner/killall`）时永远内置赢。
+`GmRegistry` 对重复键**保留第一次注册**，所以谁拥有这个名字由 `GmCommands.registerAll()` 里的调用顺序决定；撞内置层（`help/online/spawn/banner/notice/saveall/killall`）时永远内置赢。
 
 逻辑复杂、需要独立 `name()/aliases()/usage()/description()/run()` 的，就继承 `GmCmd` 再 `r.add(cmd)`。
 

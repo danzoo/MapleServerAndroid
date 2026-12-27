@@ -3585,6 +3585,12 @@ public class PacketCreator {
         return p;
     }
 
+    public static Packet noticeBalloon(String text) {
+        final OutPacket p = OutPacket.create(SendOpcode.NOTICE_BALLOON);
+        p.writeString(text);
+        return p;
+    }
+
     public static Packet getKeymap(Map<Integer, KeyBinding> keybindings) {
         final OutPacket p = OutPacket.create(SendOpcode.KEYMAP);
         p.writeByte(0);
@@ -4508,6 +4514,24 @@ public class PacketCreator {
         p.writePos(pet.getPos());
         p.writeByte(pet.getStance());
         p.writeInt(pet.getFh());
+    }
+
+    public static Packet wildPetSpawn(int oid, int itemId, Point pos, int fh) {
+        OutPacket p = OutPacket.create(SendOpcode.WILD_PET);
+        p.writeByte(1);
+        p.writeInt(oid);
+        p.writeInt(itemId);
+        p.writeInt(pos.x);
+        p.writeInt(pos.y);
+        p.writeInt(fh);
+        return p;
+    }
+
+    public static Packet wildPetRemove(int oid) {
+        OutPacket p = OutPacket.create(SendOpcode.WILD_PET);
+        p.writeByte(0);
+        p.writeInt(oid);
+        return p;
     }
 
     public static Packet showPet(Character chr, Pet pet, boolean remove, boolean hunger) {
