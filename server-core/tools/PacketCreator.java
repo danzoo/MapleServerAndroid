@@ -447,7 +447,9 @@ public class PacketCreator {
         }
         p.writeLong(getTime(-2));
         p.writeInt(-1);
-
+        for (int i = 0; i < Equip.SCROLL_DELTA_COUNT; i++) {
+            p.writeShort(equip.getScrollDelta(i));
+        }
     }
 
     private static void addInventoryInfo(OutPacket p, Character chr) {

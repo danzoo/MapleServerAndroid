@@ -121,6 +121,7 @@ public enum ItemFactory {
         int expirationIndex = cursor.getColumnIndex("expiration");
         int giftFromIndex = cursor.getColumnIndex("giftFrom");
         int ringIdIndex = cursor.getColumnIndex("ringid");
+        int scrollDeltasIndex = cursor.getColumnIndex("scrolldeltas");
 
         int itemid = itemidIndex != -1 ? cursor.getInt(itemidIndex) : 0;
         short position = (short) (positionIndex != -1 ? cursor.getInt(positionIndex) : 0);
@@ -152,6 +153,9 @@ public enum ItemFactory {
         equip.setExpiration(expirationIndex != -1 ? cursor.getLong(expirationIndex) : 0);
         equip.setGiftFrom(giftFromIndex != -1 ? cursor.getString(giftFromIndex) : null);
         equip.setRingId(ringIdIndex != -1 ? cursor.getInt(ringIdIndex) : 0);
+        if (scrollDeltasIndex != -1) {
+            equip.setScrollDeltasString(cursor.getString(scrollDeltasIndex));
+        }
 
         return equip;
     }
@@ -315,6 +319,7 @@ public enum ItemFactory {
                             equipValues.put("itemlevel", equip.getItemLevel());
                             equipValues.put("itemexp", equip.getItemExp());
                             equipValues.put("ringid", equip.getRingId());
+                            equipValues.put("scrolldeltas", equip.getScrollDeltasString());
 
                             if (con.insert("inventoryequipment", null, equipValues) == -1) {
                                 throw new RuntimeException("Inserting data into inventoryequipment failed.");
@@ -492,6 +497,7 @@ public enum ItemFactory {
                 values2.put("itemlevel", equip.getItemLevel());
                 values2.put("itemexp", equip.getItemExp());
                 values2.put("ringid", equip.getRingId());
+                values2.put("scrolldeltas", equip.getScrollDeltasString());
                 // Equipment
                 if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
                     rowId = con.insert("inventoryequipment", null, values);

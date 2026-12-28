@@ -71,6 +71,10 @@ public class Equip extends Item {
     private byte level, itemLevel;
     private short flag;
     private short str, dex, _int, luk, hp, mp, watk, matk, wdef, mdef, acc, avoid, hands, speed, jump, vicious;
+    // Net change each stat got from scrolls the player applied, in EquipStat order:
+    // STR, DEX, INT, LUK, HP, MP, WATK, MATK, WDEF, MDEF, ACC, AVOID, HANDS, SPEED, JUMP.
+    public static final int SCROLL_DELTA_COUNT = 15;
+    private short[] scrollDeltas = new short[SCROLL_DELTA_COUNT];
     private float itemExp;
     private int ringid = -1;
     private boolean wear = false;
@@ -107,6 +111,7 @@ public class Equip extends Item {
         ret.hands = hands;
         ret.speed = speed;
         ret.jump = jump;
+        System.arraycopy(scrollDeltas, 0, ret.scrollDeltas, 0, scrollDeltas.length);
         ret.flag = flag;
         ret.vicious = vicious;
         ret.upgradeSlots = upgradeSlots;
@@ -193,6 +198,38 @@ public class Equip extends Item {
 
     public short getJump() {
         return jump;
+    }
+
+    public short getScrollDelta(int index) {
+        return scrollDeltas[index];
+    }
+
+    public void addScrollDelta(int index, short delta) {
+        scrollDeltas[index] = (short) (scrollDeltas[index] + delta);
+    }
+
+    public String getScrollDeltasString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < scrollDeltas.length; i++) {
+            if (i > 0) {
+                sb.append(',');
+            }
+            sb.append(scrollDeltas[i]);
+        }
+        return sb.toString();
+    }
+
+    public void setScrollDeltasString(String value) {
+        if (value == null || value.isEmpty()) {
+            return;
+        }
+        String[] parts = value.split(",");
+        for (int i = 0; i < parts.length && i < scrollDeltas.length; i++) {
+            try {
+                scrollDeltas[i] = Short.parseShort(parts[i].trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
     }
 
     public short getVicious() {

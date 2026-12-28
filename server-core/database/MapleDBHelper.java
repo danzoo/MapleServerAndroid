@@ -36,6 +36,23 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         migrateInventoryTypes();
         migrateOfflineState();
         migrateCharacterEar();
+        migrateEquipScrollDeltas();
+    }
+
+    private void migrateEquipScrollDeltas() {
+        SQLiteDatabase db = getWritableDatabase();
+        boolean hasColumn = false;
+        try (android.database.Cursor columns = db.rawQuery("PRAGMA table_info(inventoryequipment)", null)) {
+            while (columns.moveToNext()) {
+                if ("scrolldeltas".equals(columns.getString(columns.getColumnIndexOrThrow("name")))) {
+                    hasColumn = true;
+                    break;
+                }
+            }
+        }
+        if (!hasColumn) {
+            db.execSQL("ALTER TABLE inventoryequipment ADD COLUMN scrolldeltas TEXT NOT NULL DEFAULT ''");
+        }
     }
 
     private void migrateCharacterEar() {

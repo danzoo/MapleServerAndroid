@@ -1116,6 +1116,7 @@ public class ItemInformationProvider {
                 }
 
                 if (assertGM || rollSuccessChance(prop)) {
+                    short[] before = snapshotEquipStats(nEquip);
                     short flag = nEquip.getFlag();
                     switch (scrollId) {
                         case ItemId.SPIKES_SCROLL:
@@ -1150,6 +1151,7 @@ public class ItemInformationProvider {
                         }
                         nEquip.setLevel((byte) (nEquip.getLevel() + 1));
                     }
+                    recordScrollDeltas(nEquip, before);
                 } else {
                     if (!YamlConfig.config.server.USE_PERFECT_SCROLLING && !usingWhiteScroll && !ItemConstants.isCleanSlate(scrollId) && !assertGM && !ItemConstants.isModifierScroll(scrollId)) {
                         nEquip.setUpgradeSlots((byte) (nEquip.getUpgradeSlots() - 1));
@@ -1161,6 +1163,24 @@ public class ItemInformationProvider {
             }
         }
         return equip;
+    }
+
+    private static short[] snapshotEquipStats(Equip equip) {
+        return new short[] {
+            equip.getStr(), equip.getDex(), equip.getInt(), equip.getLuk(), equip.getHp(), equip.getMp(),
+            equip.getWatk(), equip.getMatk(), equip.getWdef(), equip.getMdef(), equip.getAcc(),
+            equip.getAvoid(), equip.getHands(), equip.getSpeed(), equip.getJump()
+        };
+    }
+
+    private static void recordScrollDeltas(Equip equip, short[] before) {
+        short[] after = snapshotEquipStats(equip);
+        for (int i = 0; i < after.length; i++) {
+            short delta = (short) (after[i] - before[i]);
+            if (delta != 0) {
+                equip.addScrollDelta(i, delta);
+            }
+        }
     }
 
     public static void improveEquipStats(Equip nEquip, Map<String, Integer> stats) {

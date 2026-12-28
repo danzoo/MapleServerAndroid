@@ -12896,6 +12896,7 @@ CREATE TABLE IF NOT EXISTS `inventoryequipment` (
 ,  `itemlevel` integer NOT NULL DEFAULT '1'
 ,  `itemexp` integer  NOT NULL DEFAULT '0'
 ,  `ringid` integer NOT NULL DEFAULT '-1'
+,  `scrolldeltas` TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS `inventoryitems` (
   `inventoryitemid` integer  NOT NULL PRIMARY KEY AUTOINCREMENT
