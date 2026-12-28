@@ -2,6 +2,7 @@ package net.netty;
 
 import client.Client;
 import config.YamlConfig;
+import constants.net.ObfuscateKey;
 import constants.net.ServerConstants;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.Channel;
@@ -11,6 +12,7 @@ import io.netty.channel.ChannelPipeline;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.handler.timeout.IdleStateHandler;
 import net.encryption.ClientCyphers;
+import net.encryption.HandshakeCipher;
 import net.encryption.InitializationVector;
 import net.encryption.PacketCodec;
 import net.net.logging.InPacketLogger;
@@ -45,12 +47,14 @@ public abstract class ServerChannelInitializer extends ChannelInitializer<Socket
     void initPipeline(SocketChannel socketChannel, Client client) {
         final InitializationVector sendIv = InitializationVector.generateSend();
         final InitializationVector recvIv = InitializationVector.generateReceive();
-        writeInitialUnencryptedHelloPacket(socketChannel, sendIv, recvIv);
+        writeInitialHelloPacket(socketChannel, sendIv, recvIv);
         setUpHandlers(socketChannel.pipeline(), sendIv, recvIv, client);
     }
 
-    private void writeInitialUnencryptedHelloPacket(SocketChannel socketChannel, InitializationVector sendIv, InitializationVector recvIv) {
-        socketChannel.writeAndFlush(Unpooled.wrappedBuffer(PacketCreator.getHello(ServerConstants.VERSION, sendIv, recvIv).getBytes()));
+    private void writeInitialHelloPacket(SocketChannel socketChannel, InitializationVector sendIv, InitializationVector recvIv) {
+        byte[] hello = PacketCreator.getHello(ServerConstants.VERSION, sendIv, recvIv, ObfuscateKey.DATA_KEY).getBytes();
+        HandshakeCipher.encrypt(hello, ObfuscateKey.PACKET_KEY);
+        socketChannel.writeAndFlush(Unpooled.wrappedBuffer(hello));
     }
 
     private void setUpHandlers(ChannelPipeline pipeline, InitializationVector sendIv, InitializationVector recvIv,

@@ -565,9 +565,11 @@ public class PacketCreator {
      * @param mapleVersion The maple client version.
      * @param sendIv       the IV in use by the server for sending
      * @param recvIv       the IV in use by the server for receiving
+     * @param dataKey      the release Data archive obfuscation key
      * @return
      */
-    public static Packet getHello(short mapleVersion, InitializationVector sendIv, InitializationVector recvIv) {
+    public static Packet getHello(short mapleVersion, InitializationVector sendIv, InitializationVector recvIv,
+                                  int dataKey) {
         OutPacket p = new ByteBufOutPacket();
         p.writeShort(0x0E);
         p.writeShort(mapleVersion);
@@ -576,6 +578,7 @@ public class PacketCreator {
         p.writeBytes(recvIv.getBytes());
         p.writeBytes(sendIv.getBytes());
         p.writeByte(8);
+        p.writeInt(dataKey);
         return p;
     }
 

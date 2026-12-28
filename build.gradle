@@ -4,3 +4,23 @@ plugins {
     id 'org.jetbrains.kotlin.android' version '2.1.10' apply false
     id 'org.jetbrains.kotlin.plugin.compose' version '2.1.10' apply false
 }
+
+ext.readObfuscateKey = { File keyFile ->
+    if (!keyFile.isFile()) {
+        throw new GradleException("ObfuscateKey key file not found: ${keyFile}")
+    }
+    def matcher = keyFile.getText('UTF-8') =~ /(?i)\b(?:0x[0-9a-f]+|\d+)\b/
+    if (!matcher.find()) {
+        throw new GradleException("No data key found in ${keyFile}")
+    }
+    def value
+    try {
+        value = Long.decode(matcher.group())
+    } catch (NumberFormatException ignored) {
+        throw new GradleException("Invalid data key in ${keyFile}: ${matcher.group()}")
+    }
+    if (value <= 0 || value > 0xFFFFFFFFL) {
+        throw new GradleException("Data key out of 32-bit range in ${keyFile}: ${matcher.group()}")
+    }
+    return value
+}

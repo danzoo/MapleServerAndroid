@@ -32,8 +32,12 @@ public final class RyanPetQuest {
     public static final int PROGRESS_FOUND = 0;
     public static final int PROGRESS_PET = 1;
 
-    // Dog, cat, rabbit, turkey (鸡): the client/sprite ids from Item.wz/Pet and String.wz/Pet.img.
-    private static final int[] PET_ITEM_IDS = {5000001, 5000000, 5000002, 5000022};
+    // Dog, brown/black cats, pink/white/black rabbits, husky, turkey: the client/sprite ids from
+    // Item.wz/Pet and String.wz/Pet.img.
+    private static final int[] PET_ITEM_IDS = {5000001, 5000000, 5000004, 5000002, 5000005, 5000034, 5000006, 5000022};
+    // Panda (5000008) is rare: 1% chance, otherwise uniform among PET_ITEM_IDS.
+    private static final int RARE_PET_ITEM_ID = 5000008;
+    private static final int RARE_PET_CHANCE_PERCENT = 1;
 
     private static final AtomicInteger NEXT_PET_OID = new AtomicInteger(1_000_000);
     private static final Map<Integer, Session> SESSIONS = new ConcurrentHashMap<>();
@@ -75,6 +79,9 @@ public final class RyanPetQuest {
         QuestStatus qs = chr.getQuest(QUEST_ID);
         try {
             int petId = Integer.parseInt(qs.getProgress(PROGRESS_PET));
+            if (petId == RARE_PET_ITEM_ID) {
+                return petId;
+            }
             for (int allowed : PET_ITEM_IDS) {
                 if (allowed == petId) {
                     return petId;
@@ -153,7 +160,9 @@ public final class RyanPetQuest {
 
                 int petItemId = storedPetId(chr);
                 if (petItemId == 0) {
-                    petItemId = PET_ITEM_IDS[Randomizer.nextInt(PET_ITEM_IDS.length)];
+                    petItemId = Randomizer.nextInt(100) < RARE_PET_CHANCE_PERCENT
+                                        ? RARE_PET_ITEM_ID
+                                        : PET_ITEM_IDS[Randomizer.nextInt(PET_ITEM_IDS.length)];
                     chr.setQuestProgress(QUEST_ID, PROGRESS_PET, String.valueOf(petItemId));
                 }
                 int oid = NEXT_PET_OID.getAndIncrement();

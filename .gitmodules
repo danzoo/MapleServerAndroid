@@ -1,0 +1,3 @@
+[submodule "app/src/thirdparty/ObfuscateKey"]
+	path = app/src/thirdparty/ObfuscateKey
+	url = git@github.com:danzoo/ObfuscateKey.git

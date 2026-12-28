@@ -3,12 +3,42 @@ plugins {
     id 'application'
 }
 
+def obfuscateKeyFile = rootProject.file('app/src/thirdparty/ObfuscateKey/Key')
+def packetKeyFile = rootProject.file('app/src/thirdparty/ObfuscateKey/PacketKey')
+def dataKey = rootProject.readObfuscateKey(obfuscateKeyFile)
+def packetKey = rootProject.readObfuscateKey(packetKeyFile)
+def generatedDataKeyDir = layout.buildDirectory.dir('generated/source/obfuscateKey')
+def generateDataKey = tasks.register('generateDataKey') {
+    inputs.file(obfuscateKeyFile)
+    inputs.file(packetKeyFile)
+    outputs.dir(generatedDataKeyDir)
+    doLast {
+        def pkgDir = new File(generatedDataKeyDir.get().asFile, 'constants/net')
+        pkgDir.mkdirs()
+        new File(pkgDir, 'ObfuscateKey.java').text = """\
+package constants.net;
+
+public final class ObfuscateKey {
+    public static final int DATA_KEY = 0x${String.format('%08X', dataKey)};
+    public static final int PACKET_KEY = 0x${String.format('%08X', packetKey)};
+
+    private ObfuscateKey() {
+    }
+}
+"""
+    }
+}
+
 group = 'com.mapleserver'
 version = '1.0'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    dependsOn generateDataKey
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -29,6 +59,7 @@ sourceSets {
     main {
         java {
             srcDirs = ['src/main/java', '../server-core']
+            srcDir generatedDataKeyDir
         }
     }
 }

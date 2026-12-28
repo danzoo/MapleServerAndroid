@@ -1,5 +1,7 @@
 var QUESTID = 2188;
-var PET_IDS = [5000001, 5000000, 5000002, 5000022];
+var PET_IDS = [5000001, 5000000, 5000004, 5000002, 5000005, 5000034, 5000006, 5000022, 5000008];
+var PET_FOOD_ID = 2120000;
+var PET_FOOD_QTY = 100;
 
 var status = -1;
 
@@ -46,7 +48,7 @@ function action(mode, type, selection) {
                 cm.dispose();
             }
         } else {
-            cm.sendOk("多亏了你，我的小宠物已经回到身边啦。要好好照顾它哦！");
+            cm.sendOk("多亏了你，要好好照顾它哦！");
             cm.dispose();
         }
     } else if (status == 1) {
@@ -69,9 +71,15 @@ function action(mode, type, selection) {
                 cm.dispose();
                 return;
             }
+            if (!cm.canHold(PET_FOOD_ID, PET_FOOD_QTY)) {
+                cm.sendOk("你的消耗栏空间不足，腾出空位再来找我吧。");
+                cm.dispose();
+                return;
+            }
             cm.gainItem(petId, 1);
+            cm.gainItem(PET_FOOD_ID, PET_FOOD_QTY);
             cm.completeQuest(QUESTID);
-            cm.sendOk("太感谢你了！这就是我的那只宠物，现在就把它送给你吧。要好好照顾它哦！");
+            cm.sendOk("太感谢你了！这就是我的那只宠物，现在就把它送给你吧。\r\n\r\n另外这些#b宠物食品#k也一起送给你，要好好照顾它哦！");
             cm.dispose();
         } else {
             cm.dispose();
