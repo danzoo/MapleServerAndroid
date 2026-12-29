@@ -112,6 +112,19 @@ public class SkillFactory {
     private static Skill loadFromData(int id, Data data) {
         Skill ret = new Skill(id);
         boolean isBuff = false;
+        // WZ `weapon` is itemId/10000 % 100 (e.g. 30=sword 1H, 40=sword 2H);
+        // `weapon2` adds one more accepted type, mirroring the client. 5001003
+        // names its node "weapon " with a trailing space, so accept both spellings.
+        Data weaponNode = data.getChildByPath("weapon");
+        if (weaponNode == null) {
+            for (Data child : data.getChildren()) {
+                if (child.getName().equals("weapon ")) {
+                    weaponNode = child;
+                    break;
+                }
+            }
+        }
+        ret.setWeaponRequirement(DataTool.getInt(weaponNode, 0), DataTool.getInt("weapon2", data, 0));
         int skillType = DataTool.getInt("skillType", data, -1);
         String elem = DataTool.getString("elemAttr", data, null);
         if (elem != null) {

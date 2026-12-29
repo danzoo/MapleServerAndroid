@@ -25,6 +25,8 @@ import android.graphics.Point;
 import client.Character;
 import client.*;
 import client.autoban.AutobanFactory;
+import client.inventory.InventoryType;
+import client.inventory.Item;
 import client.status.MonsterStatus;
 import client.status.MonsterStatusEffect;
 import config.YamlConfig;
@@ -58,6 +60,18 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
     private static final int EXPLODED_MESO_SPREAD_DELAY = 100;
     private static final int EXPLODED_MESO_MAX_DELAY = 1000;
+
+    protected static boolean hasRequiredWeapon(Character chr, int skillid) {
+        Skill skill = SkillFactory.getSkill(skillid);
+        if (skill == null || !skill.hasWeaponRequirement()) {
+            return true;
+        }
+        Item weapon = chr.getInventory(InventoryType.EQUIPPED).getItem((short) -11);
+        if (weapon == null) {
+            return false;
+        }
+        return skill.isWeaponAllowed((weapon.getItemId() / 10000) % 100);
+    }
 
     public static class AttackInfo {
 
@@ -656,39 +670,17 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
         }
 
         Integer comboBuff = chr.getBuffedValue(BuffStat.COMBO);
-        if (comboBuff != null && comboBuff > 0) {
-            int oid = Crusader.COMBO;
-            int advcomboid = Hero.ADVANCED_COMBO;
-
-            if (comboBuff > 6) {
-                // Advanced Combo
-                StatEffect ceffect = SkillFactory.getSkill(advcomboid).getEffect(chr.getSkillLevel(advcomboid));
-                calcDmgMax = (long) Math.floor(calcDmgMax * (ceffect.getDamage() + 50) / 100 + 0.20 + (comboBuff - 5) * 0.04);
-            } else {
-                // Normal Combo
-                int skillLv = chr.getSkillLevel(oid);
-                if (skillLv <= 0 || chr.isGM()) {
-                    skillLv = SkillFactory.getSkill(oid).getMaxLevel();
-                }
-
-                if (skillLv > 0) {
-                    StatEffect ceffect = SkillFactory.getSkill(oid).getEffect(skillLv);
-                    calcDmgMax = (long) Math.floor(calcDmgMax * (ceffect.getDamage() + 50) / 100 + Math.floor((comboBuff - 1) * (skillLv / 6)) / 100);
-                }
-            }
-
-            if (GameConstants.isFinisherSkill(ret.skill)) {
-                // Finisher skills do more damage based on how many orbs the player has.
-                int orbs = comboBuff - 1;
-                if (orbs == 2) {
-                    calcDmgMax *= 1.2;
-                } else if (orbs == 3) {
-                    calcDmgMax *= 1.54;
-                } else if (orbs == 4) {
-                    calcDmgMax *= 2;
-                } else if (orbs >= 5) {
-                    calcDmgMax *= 2.5;
-                }
+        if (comboBuff != null && comboBuff > 0 && GameConstants.isFinisherSkill(ret.skill)) {
+            // Finisher skills do more damage based on how many orbs the player has.
+            int orbs = comboBuff - 1;
+            if (orbs == 2) {
+                calcDmgMax *= 1.2;
+            } else if (orbs == 3) {
+                calcDmgMax *= 1.54;
+            } else if (orbs == 4) {
+                calcDmgMax *= 2;
+            } else if (orbs >= 5) {
+                calcDmgMax *= 2.5;
             }
         }
 
@@ -698,14 +690,42 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             calcDmgMax *= (100 + ceffect.getDamage()) / 100;
         }
 
-        int bonusDmgBuff = 100;
-        for (PlayerBuffValueHolder pbvh : chr.getAllBuffs()) {
-            int bonusDmg = pbvh.effect.getDamage() - 100;
-            bonusDmgBuff += bonusDmg;
+        double comboFinalPct = 0;
+        if (comboBuff != null && comboBuff > 1) {
+            // Each held orb adds an equal share of the skill level's damage bonus as final damage.
+            int orbs = comboBuff - 1;
+            int comboId = Crusader.COMBO;
+            int comboLv = chr.getSkillLevel(comboId);
+            if (orbs > 5) {
+                int advLv = chr.getSkillLevel(Hero.ADVANCED_COMBO);
+                if (advLv > 0) {
+                    comboId = Hero.ADVANCED_COMBO;
+                    comboLv = advLv;
+                }
+            }
+            if (comboLv <= 0 || chr.isGM()) {
+                comboLv = SkillFactory.getSkill(comboId).getMaxLevel();
+            }
+            if (comboLv > 0) {
+                StatEffect ceffect = SkillFactory.getSkill(comboId).getEffect(comboLv);
+                int maxOrbs = ceffect.getX();
+                if (maxOrbs > 0) {
+                    comboFinalPct = Math.min(orbs, maxOrbs) * (ceffect.getDamage() - 100.0) / maxOrbs;
+                }
+            }
         }
 
+        double bonusDmgBuff = 100;
+        for (PlayerBuffValueHolder pbvh : chr.getAllBuffs()) {
+            if (pbvh.effect.getBuffSourceId() == Crusader.COMBO) {
+                continue;
+            }
+            bonusDmgBuff += pbvh.effect.getDamage() - 100;
+        }
+        bonusDmgBuff += comboFinalPct;
+
         if (bonusDmgBuff != 100) {
-            float dmgBuff = bonusDmgBuff / 100.0f;
+            float dmgBuff = (float) (bonusDmgBuff / 100.0);
             calcDmgMax = (long) Math.ceil(calcDmgMax * dmgBuff);
         }
 

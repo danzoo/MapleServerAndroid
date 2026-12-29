@@ -63,6 +63,10 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
         chr.getAutobanManager().spam(8);*/
 
         AttackInfo attack = parseDamage(p, chr, true, false);
+        if (!hasRequiredWeapon(chr, attack.skill)) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
 
         if (chr.isSkillBlockedByTransformation(attack.skill)) {
             c.sendPacket(PacketCreator.enableActions());

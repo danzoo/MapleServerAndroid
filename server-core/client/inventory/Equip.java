@@ -65,7 +65,7 @@ public class Equip extends Item {
         incCriticalRate(16), incCriticalDamage(17),
         incFinalDamage(18), incBossDamage(19), incIgnoreDefense(20),
         incDamageResistance(21), incKnockbackResistance(22), incStatusResistance(23),
-        incWeaponMastery(24);
+        incWeaponMastery(24), incShelter(25);
         private int value = -1;
 
         StatUpgrade(int value) {
@@ -79,11 +79,12 @@ public class Equip extends Item {
     private short str, dex, _int, luk, hp, mp, watk, matk, wdef, mdef, acc, avoid, hands, speed, jump, vicious;
     private short criticalRate, criticalDamage;
     private short finalDamage, bossDamage, ignoreDefense, damageResistance, knockbackResistance, statusResistance, weaponMastery;
+    private short shelter;
     // Net change each stat got from scrolls the player applied, in EquipStat order:
     // STR, DEX, INT, LUK, HP, MP, WATK, MATK, WDEF, MDEF, ACC, AVOID, HANDS, SPEED, JUMP,
     // CRITICAL, CRITICAL_DAMAGE, FINAL_DAMAGE, BOSS_DAMAGE, IGNORE_DEFENSE, DAMAGE_RESISTANCE,
-    // KNOCKBACK_RESISTANCE, STATUS_RESISTANCE, WEAPON_MASTERY.
-    public static final int SCROLL_DELTA_COUNT = 24;
+    // KNOCKBACK_RESISTANCE, STATUS_RESISTANCE, WEAPON_MASTERY, SHELTER.
+    public static final int SCROLL_DELTA_COUNT = 25;
     private short[] scrollDeltas = new short[SCROLL_DELTA_COUNT];
     private final List<Integer> affixIds = new ArrayList<>();
     private final List<String> affixValues = new ArrayList<>();
@@ -132,6 +133,7 @@ public class Equip extends Item {
         ret.knockbackResistance = knockbackResistance;
         ret.statusResistance = statusResistance;
         ret.weaponMastery = weaponMastery;
+        ret.shelter = shelter;
         System.arraycopy(scrollDeltas, 0, ret.scrollDeltas, 0, scrollDeltas.length);
         ret.affixIds.addAll(affixIds);
         ret.affixValues.addAll(affixValues);
@@ -257,6 +259,10 @@ public class Equip extends Item {
 
     public short getWeaponMastery() {
         return weaponMastery;
+    }
+
+    public short getShelter() {
+        return shelter;
     }
 
     public short getScrollDelta(int index) {
@@ -445,6 +451,10 @@ public class Equip extends Item {
         this.weaponMastery = weaponMastery;
     }
 
+    public void setShelter(short shelter) {
+        this.shelter = shelter;
+    }
+
     public void setVicious(short vicious) {
         this.vicious = vicious;
     }
@@ -600,6 +610,9 @@ public class Equip extends Item {
         if (weaponMastery > 0) {
             getUnitStatUpgrade(stats, StatUpgrade.incWeaponMastery, weaponMastery, false);
         }
+        if (shelter > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incShelter, shelter, false);
+        }
     }
 
     public Map<StatUpgrade, Short> getStats() {
@@ -673,6 +686,9 @@ public class Equip extends Item {
         }
         if (weaponMastery > 0) {
             stats.put(StatUpgrade.incWeaponMastery, weaponMastery);
+        }
+        if (shelter > 0) {
+            stats.put(StatUpgrade.incShelter, shelter);
         }
 
         return stats;
@@ -798,6 +814,11 @@ public class Equip extends Item {
                     statUp = Math.min(stat.getRight(), maxStat - weaponMastery);
                     weaponMastery += statUp;
                     lvupStr += "+" + statUp + "WEAPON_MASTERY ";
+                    break;
+                case incShelter:
+                    statUp = Math.min(stat.getRight(), maxStat - shelter);
+                    shelter += statUp;
+                    lvupStr += "+" + statUp + "SHELTER ";
                     break;
 
                 case incVicious:

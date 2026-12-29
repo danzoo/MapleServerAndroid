@@ -113,6 +113,7 @@ public enum ItemFactory {
         int knockbackResistanceIndex = cursor.getColumnIndex("knockbackresistance");
         int statusResistanceIndex = cursor.getColumnIndex("statusresistance");
         int weaponMasteryIndex = cursor.getColumnIndex("weaponmastery");
+        int shelterIndex = cursor.getColumnIndex("shelter");
         int viciousIndex = cursor.getColumnIndex("vicious");
         int flagIndex = cursor.getColumnIndex("flag");
         int lukIndex = cursor.getColumnIndex("luk");
@@ -156,6 +157,7 @@ public enum ItemFactory {
         equip.setKnockbackResistance((short) (knockbackResistanceIndex != -1 ? cursor.getInt(knockbackResistanceIndex) : 0));
         equip.setStatusResistance((short) (statusResistanceIndex != -1 ? cursor.getInt(statusResistanceIndex) : 0));
         equip.setWeaponMastery((short) (weaponMasteryIndex != -1 ? cursor.getInt(weaponMasteryIndex) : 0));
+        equip.setShelter((short) (shelterIndex != -1 ? cursor.getInt(shelterIndex) : 0));
         equip.setVicious((short) (viciousIndex != -1 ? cursor.getInt(viciousIndex) : 0));
         equip.setFlag((short) (flagIndex != -1 ? cursor.getInt(flagIndex) : 0));
         equip.setLuk((short) (lukIndex != -1 ? cursor.getInt(lukIndex) : 0));
@@ -348,6 +350,7 @@ public enum ItemFactory {
                             equipValues.put("knockbackresistance", equip.getKnockbackResistance());
                             equipValues.put("statusresistance", equip.getStatusResistance());
                             equipValues.put("weaponmastery", equip.getWeaponMastery());
+                            equipValues.put("shelter", equip.getShelter());
                             equipValues.put("locked", 0);
                             equipValues.put("vicious", equip.getVicious());
                             equipValues.put("itemlevel", equip.getItemLevel());
@@ -538,6 +541,7 @@ public enum ItemFactory {
                 values2.put("knockbackresistance", equip.getKnockbackResistance());
                 values2.put("statusresistance", equip.getStatusResistance());
                 values2.put("weaponmastery", equip.getWeaponMastery());
+                values2.put("shelter", equip.getShelter());
                 values2.put("vicious", equip.getVicious());
                 values2.put("itemlevel", equip.getItemLevel());
                 values2.put("itemexp", equip.getItemExp());

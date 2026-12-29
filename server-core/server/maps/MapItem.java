@@ -23,6 +23,7 @@ package server.maps;
 import android.graphics.Point;
 import client.Character;
 import client.Client;
+import client.inventory.Equip;
 import client.inventory.Item;
 import tools.PacketCreator;
 
@@ -183,6 +184,13 @@ public class MapItem extends AbstractMapObject {
 
     public final int getMeso() {
         return meso;
+    }
+
+    public final int getAffixCount() {
+        if (item instanceof Equip) {
+            return ((Equip) item).getAffixIds().size();
+        }
+        return 0;
     }
 
     public final boolean isPlayerDrop() {

@@ -51,6 +51,10 @@ public final class MagicDamageHandler extends AbstractDealDamageHandler {
 		chr.getAutobanManager().spam(8);*/
 
         AttackInfo attack = parseDamage(p, chr, false, true);
+        if (!hasRequiredWeapon(chr, attack.skill)) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
 
         if (chr.isSkillBlockedByTransformation(attack.skill)) {
             c.sendPacket(PacketCreator.enableActions());

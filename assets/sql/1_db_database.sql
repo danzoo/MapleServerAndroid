@@ -12900,6 +12900,7 @@ CREATE TABLE IF NOT EXISTS `inventoryequipment` (
 ,  `knockbackresistance` integer NOT NULL DEFAULT '0'
 ,  `statusresistance` integer NOT NULL DEFAULT '0'
 ,  `weaponmastery` integer NOT NULL DEFAULT '0'
+,  `shelter` integer NOT NULL DEFAULT '0'
 ,  `locked` integer NOT NULL DEFAULT '0'
 ,  `vicious` integer  NOT NULL DEFAULT '0'
 ,  `itemlevel` integer NOT NULL DEFAULT '1'

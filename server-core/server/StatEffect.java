@@ -402,6 +402,7 @@ public class StatEffect {
             addBuffStatPairToListIfNotZero(statups, BuffStat.AVOID, (int) ret.avoid);
             addBuffStatPairToListIfNotZero(statups, BuffStat.SPEED, (int) ret.speed);
             addBuffStatPairToListIfNotZero(statups, BuffStat.JUMP, (int) ret.jump);
+            addBuffStatPairToListIfNotZero(statups, BuffStat.SHELTER, DataTool.getInt("shelter", source, 0));
         }
 
         Data ltd = source.getChildByPath("lt");
@@ -1202,12 +1203,12 @@ public class StatEffect {
                 List<Pair<BuffStat, Integer>> dsstat = Collections.singletonList(new Pair<>(BuffStat.WIND_WALK, 0));
                 mbuff = PacketCreator.giveForeignBuff(applyto.getId(), dsstat);
             } else if (isCombo()) {
-                Integer comboCount = applyto.getBuffedValue(BuffStat.COMBO);
-                if (comboCount == null) {
-                    comboCount = 0;
-                }
+                // Every cast starts with an empty orb counter; the registered value is 1
+                // (the client draws value - 1 orbs). Sending the previous orb count on a
+                // recast kept stale orbs visible until the next attack.
+                applyto.setBuffedValue(BuffStat.COMBO, 1);
 
-                List<Pair<BuffStat, Integer>> cbstat = Collections.singletonList(new Pair<>(BuffStat.COMBO, comboCount));
+                List<Pair<BuffStat, Integer>> cbstat = Collections.singletonList(new Pair<>(BuffStat.COMBO, 1));
                 buff = PacketCreator.giveBuff((skill ? sourceid : -sourceid), localDuration, cbstat);
                 mbuff = PacketCreator.giveForeignBuff(applyto.getId(), cbstat);
             } else if (isMonsterRiding()) {

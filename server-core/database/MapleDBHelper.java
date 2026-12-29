@@ -46,7 +46,7 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         String[] columns = {
                 "finaldamage", "bossdamage", "ignoredefense", "damageresistance",
-                "knockbackresistance", "statusresistance", "weaponmastery"
+                "knockbackresistance", "statusresistance", "weaponmastery", "shelter"
         };
         java.util.Set<String> existing = new java.util.HashSet<>();
         try (android.database.Cursor cursor = db.rawQuery("PRAGMA table_info(inventoryequipment)", null)) {

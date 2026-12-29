@@ -63,6 +63,10 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
         chr.getAutobanManager().spam(8);*/
 
         AttackInfo attack = parseDamage(p, chr, false, false);
+        if (!hasRequiredWeapon(chr, attack.skill)) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
         if (attack.skill == Marauder.SHOCKWAVE && !chr.isSkillMorphed()) {
             c.sendPacket(PacketCreator.enableActions());
             return;

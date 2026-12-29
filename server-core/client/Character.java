@@ -6737,7 +6737,8 @@ public class Character extends AbstractCharacterObject {
         }
         List<Pair<BuffStat, Integer>> stat = Collections.singletonList(new Pair<>(BuffStat.COMBO, orbCount));
         setBuffedValue(BuffStat.COMBO, orbCount);
-        comboEffect.updateBuffEffectUntil(this, stat, expiration);
+        Long starttime = getBuffedStarttime(BuffStat.COMBO);
+        comboEffect.updateBuffEffectUntil(this, stat, starttime != null ? starttime : expiration, expiration);
         getMap().broadcastMessage(this, PacketCreator.giveForeignBuff(getId(), stat), false);
     }
 

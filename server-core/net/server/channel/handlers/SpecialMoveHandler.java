@@ -81,13 +81,15 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
     }
 
     /**
-     * Server-side guard: reject a booster skill unless the equipped weapon is of
-     * the required type. Prevents a modified client from bypassing the client
-     * check.
+     * Server-side guard: reject a skill unless the equipped weapon satisfies
+     * its booster family or WZ `weapon`/`weapon2` requirement. Mirrors the
+     * client's SkillData::is_weapon_allowed check.
      */
     private static boolean hasRequiredWeapon(Character chr, int skillid) {
         int[] cats = boosterWeaponCategories(skillid);
-        if (cats == null) {
+        Skill skill = SkillFactory.getSkill(skillid);
+        boolean dataRequirement = skill != null && skill.hasWeaponRequirement();
+        if (cats == null && !dataRequirement) {
             return true;
         }
         Item weapon = chr.getInventory(InventoryType.EQUIPPED).getItem((short) -11);
@@ -95,12 +97,14 @@ public final class SpecialMoveHandler extends AbstractPacketHandler {
             return false;
         }
         int cat = (weapon.getItemId() / 10000) % 100;
-        for (int allowed : cats) {
-            if (cat == allowed) {
-                return true;
+        if (cats != null) {
+            for (int allowed : cats) {
+                if (cat == allowed) {
+                    return true;
+                }
             }
         }
-        return false;
+        return dataRequirement && skill.isWeaponAllowed(cat);
     }
 
     /**

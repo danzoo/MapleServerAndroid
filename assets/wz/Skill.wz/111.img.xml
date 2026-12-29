@@ -313,6 +313,8 @@
       </imgdir>
     </imgdir>
     <imgdir name="1111003">
+      <int name="weapon" value="30"/>
+      <int name="weapon2" value="40"/>
       <imgdir name="finish">
         <imgdir name="1">
           <canvas name="0" width="37" height="51">
@@ -1190,6 +1192,8 @@
       </imgdir>
     </imgdir>
     <imgdir name="1111004">
+      <int name="weapon" value="31"/>
+      <int name="weapon2" value="41"/>
       <imgdir name="finish">
         <imgdir name="1">
           <canvas name="0" width="37" height="51">
@@ -2067,6 +2071,8 @@
       </imgdir>
     </imgdir>
     <imgdir name="1111005">
+      <int name="weapon" value="30"/>
+      <int name="weapon2" value="40"/>
       <imgdir name="finish">
         <imgdir name="1">
           <canvas name="0" width="191" height="191">
@@ -3085,6 +3091,8 @@
       </imgdir>
     </imgdir>
     <imgdir name="1111006">
+      <int name="weapon" value="31"/>
+      <int name="weapon2" value="41"/>
       <imgdir name="finish">
         <imgdir name="1">
           <canvas name="0" width="191" height="191">

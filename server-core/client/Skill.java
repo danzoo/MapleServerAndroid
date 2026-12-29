@@ -35,6 +35,8 @@ public class Skill {
     private int animationTime;
     private final int job;
     private boolean action;
+    private int requiredWeapon;
+    private int extraWeapon;
 
     public Skill(int id) {
         this.id = id;
@@ -96,6 +98,19 @@ public class Skill {
 
     public boolean isBeginnerSkill() {
         return id % 10000000 < 10000;
+    }
+
+    public void setWeaponRequirement(int requiredWeapon, int extraWeapon) {
+        this.requiredWeapon = requiredWeapon;
+        this.extraWeapon = extraWeapon;
+    }
+
+    public boolean hasWeaponRequirement() {
+        return requiredWeapon != 0;
+    }
+
+    public boolean isWeaponAllowed(int weaponCategory) {
+        return requiredWeapon == 0 || weaponCategory == requiredWeapon || weaponCategory == extraWeapon;
     }
 
     public void setAction(boolean act) {

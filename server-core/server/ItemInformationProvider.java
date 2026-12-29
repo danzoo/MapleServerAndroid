@@ -1173,7 +1173,7 @@ public class ItemInformationProvider {
             equip.getCriticalRate(), equip.getCriticalDamage(),
             equip.getFinalDamage(), equip.getBossDamage(), equip.getIgnoreDefense(),
             equip.getDamageResistance(), equip.getKnockbackResistance(),
-            equip.getStatusResistance(), equip.getWeaponMastery()
+            equip.getStatusResistance(), equip.getWeaponMastery(), equip.getShelter()
         };
     }
 
@@ -1253,6 +1253,9 @@ public class ItemInformationProvider {
                 case "Mastery":
                     nEquip.setWeaponMastery(getShortMaxIfOverflow(nEquip.getWeaponMastery() + stat.getValue().intValue()));
                     break;
+                case "Shelter":
+                    nEquip.setShelter(getShortMaxIfOverflow(nEquip.getShelter() + stat.getValue().intValue()));
+                    break;
                 case "MHP":
                     nEquip.setHp(getShortMaxIfOverflow(nEquip.getHp() + stat.getValue().intValue()));
                     break;
@@ -1318,6 +1321,8 @@ public class ItemInformationProvider {
                     nEquip.setStatusResistance((short) stat.getValue().intValue());
                 } else if (stat.getKey().equals("Mastery")) {
                     nEquip.setWeaponMastery((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("Shelter")) {
+                    nEquip.setShelter((short) stat.getValue().intValue());
                 } else if (stat.getKey().equals("MHP")) {
                     nEquip.setHp((short) stat.getValue().intValue());
                 } else if (stat.getKey().equals("MMP")) {
@@ -1371,6 +1376,7 @@ public class ItemInformationProvider {
         equip.setKnockbackResistance(getRandStat(equip.getKnockbackResistance(), 5));
         equip.setStatusResistance(getRandStat(equip.getStatusResistance(), 5));
         equip.setWeaponMastery(getRandStat(equip.getWeaponMastery(), 5));
+        equip.setShelter(getRandStat(equip.getShelter(), 5));
         if (YamlConfig.config.server.USE_EQUIP_AFFIX && equip.getAffixIds().isEmpty()) {
             int maxAffixes = Math.max(1, YamlConfig.config.server.EQUIP_AFFIX_MAX_COUNT);
             for (int i = 0; i < maxAffixes; i++) {

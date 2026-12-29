@@ -435,6 +435,7 @@ public class PacketCreator {
         p.writeShort(equip.getKnockbackResistance()); // knockback resistance
         p.writeShort(equip.getStatusResistance()); // status resistance
         p.writeShort(equip.getWeaponMastery()); // weapon mastery
+        p.writeShort(equip.getShelter()); // shelter
         p.writeString(equip.getOwner()); // owner name
         p.writeShort(equip.getFlag()); //Item Flags
 
@@ -1921,6 +1922,9 @@ public class PacketCreator {
             addExpirationTime(p, drop.getItem().getExpiration());
         }
         p.writeBool(!drop.isPlayerDrop());
+        if (drop.getMeso() == 0) {
+            p.writeByte(drop.getAffixCount());
+        }
         return p;
     }
 
@@ -1949,6 +1953,9 @@ public class PacketCreator {
             addExpirationTime(p, drop.getItem().getExpiration());
         }
         p.writeByte(drop.isPlayerDrop() ? 0 : 1); //pet EQP pickup
+        if (drop.getMeso() == 0) {
+            p.writeByte(drop.getAffixCount());
+        }
         return p;
     }
 

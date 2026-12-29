@@ -121,7 +121,9 @@ public enum BuffStat {
     MONSTER_RIDING(0x20000000000000L, true),
     SPEED_INFUSION(0x40000000000000L, true),
     HOMING_BEACON(0x80000000000000L, true),
-    MESO_MAGNET(0x200000000000000L, true);
+    MESO_MAGNET(0x200000000000000L, true),
+    // 庇护: value is the added percentage points on the post-hit invincibility window.
+    SHELTER(0x400000000000000L, true);
 
     private final long i;
     private final boolean isFirst;

@@ -207,6 +207,7 @@ public final class EquipAffix {
             case incKnockbackResistance -> equip.setKnockbackResistance(plus(equip.getKnockbackResistance(), amount));
             case incStatusResistance -> equip.setStatusResistance(plus(equip.getStatusResistance(), amount));
             case incWeaponMastery -> equip.setWeaponMastery(plus(equip.getWeaponMastery(), amount));
+            case incShelter -> equip.setShelter(plus(equip.getShelter(), amount));
             default -> throw new IllegalArgumentException("Unsupported affix stat: " + stat);
         }
     }
@@ -279,6 +280,7 @@ public final class EquipAffix {
             case incKnockbackResistance -> "击退抗性";
             case incStatusResistance -> "状态抗性";
             case incWeaponMastery -> "武器熟练度";
+            case incShelter -> "庇护";
             default -> stat.name();
         };
     }
