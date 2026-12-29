@@ -426,6 +426,15 @@ public class PacketCreator {
         p.writeShort(equip.getHands()); // hands
         p.writeShort(equip.getSpeed()); // speed
         p.writeShort(equip.getJump()); // jump
+        p.writeShort(equip.getCriticalRate()); // critical rate
+        p.writeShort(equip.getCriticalDamage()); // critical damage
+        p.writeShort(equip.getFinalDamage()); // final damage
+        p.writeShort(equip.getBossDamage()); // boss damage
+        p.writeShort(equip.getIgnoreDefense()); // ignore defense
+        p.writeShort(equip.getDamageResistance()); // damage resistance
+        p.writeShort(equip.getKnockbackResistance()); // knockback resistance
+        p.writeShort(equip.getStatusResistance()); // status resistance
+        p.writeShort(equip.getWeaponMastery()); // weapon mastery
         p.writeString(equip.getOwner()); // owner name
         p.writeShort(equip.getFlag()); //Item Flags
 
@@ -449,6 +458,50 @@ public class PacketCreator {
         p.writeInt(-1);
         for (int i = 0; i < Equip.SCROLL_DELTA_COUNT; i++) {
             p.writeShort(equip.getScrollDelta(i));
+        }
+        addAffixInfo(p, equip);
+    }
+
+    private static int[] parseAffixValues(String values, int count) {
+        int[] rolled = new int[count];
+        if (values == null || values.isEmpty()) {
+            return rolled;
+        }
+        String[] parts = values.split(",");
+        for (int i = 0; i < count && i < parts.length; i++) {
+            try {
+                rolled[i] = Integer.parseInt(parts[i].trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return rolled;
+    }
+
+    private static void addAffixInfo(OutPacket p, Equip equip) {
+        List<Integer> affixIds = equip.getAffixIds();
+        List<String> affixValues = equip.getAffixValues();
+        List<Integer> validIds = new ArrayList<>();
+        List<String> validValues = new ArrayList<>();
+        for (int i = 0; i < affixIds.size(); i++) {
+            if (EquipAffix.byId(affixIds.get(i)) != null) {
+                validIds.add(affixIds.get(i));
+                validValues.add(i < affixValues.size() ? affixValues.get(i) : "");
+            }
+        }
+        p.writeByte(validIds.size());
+        for (int i = 0; i < validIds.size(); i++) {
+            EquipAffix affix = EquipAffix.byId(validIds.get(i));
+            List<EquipAffix.Bonus> bonuses = affix.getBonuses();
+            int[] rolled = parseAffixValues(validValues.get(i), bonuses.size());
+            p.writeString(affix.getName());
+            p.writeByte(bonuses.size());
+            for (int j = 0; j < bonuses.size(); j++) {
+                EquipAffix.Bonus bonus = bonuses.get(j);
+                p.writeString(EquipAffix.statLabel(bonus.getStat()));
+                p.writeShort(bonus.getMin());
+                p.writeShort(bonus.getMax());
+                p.writeShort(rolled[j]);
+            }
         }
     }
 

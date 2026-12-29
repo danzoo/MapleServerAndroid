@@ -17,8 +17,8 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Finds this machine's current global IPv6 address at startup for {@code HOST6}/{@code LANHOST6}
- * values set to {@code auto}.
+ * Finds this machine's current global IPv6 address for {@code HOST6}/{@code LANHOST6} values set
+ * to {@code auto}; called at startup and periodically while running.
  *
  * <p>The ISP-delegated /64 prefix changes when the DHCPv6 lease renews, so any literal address
  * written into config.yaml goes stale and IPv6 clients get redirected to a dead address. Windows
@@ -32,7 +32,7 @@ public final class Ipv6Detector {
     private Ipv6Detector() {
     }
 
-    /** True when HOST6/LANHOST6 opts into startup detection instead of naming a fixed address. */
+    /** True when HOST6/LANHOST6 opts into automatic detection instead of naming a fixed address. */
     public static boolean isAuto(String value) {
         return value != null && "auto".equalsIgnoreCase(value.trim());
     }

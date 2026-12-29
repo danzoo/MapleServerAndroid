@@ -153,6 +153,10 @@ public class Server {
     private boolean online = false;
     public static long uptime = System.currentTimeMillis();
 
+    private boolean host6Auto = false;
+    private boolean lanhost6Auto = false;
+    private String autoIpv6 = null;
+
     private Context context;
 
     private Server() {
@@ -961,12 +965,13 @@ public class Server {
 
     /**
      * Replace "auto" HOST6/LANHOST6 values with this machine's current global IPv6 address.
-     * Runs once per startup because a new DHCPv6 lease can change the delegated /64 prefix.
+     * The "auto" flags are remembered so {@link #refreshAutoIpv6()} can follow a new DHCPv6 lease
+     * (the delegated /64 prefix can change while the server runs).
      */
-    private void resolveAutoIpv6() {
+    private synchronized void resolveAutoIpv6() {
         ServerConfig server = YamlConfig.config.server;
-        boolean host6Auto = Ipv6Detector.isAuto(server.HOST6);
-        boolean lanhost6Auto = Ipv6Detector.isAuto(server.LANHOST6);
+        host6Auto = Ipv6Detector.isAuto(server.HOST6);
+        lanhost6Auto = Ipv6Detector.isAuto(server.LANHOST6);
         if (!host6Auto && !lanhost6Auto) {
             return;
         }
@@ -982,13 +987,43 @@ public class Server {
             }
             return;
         }
+        applyAutoIpv6(detected);
+        log.info("Auto-detected global IPv6 address: {}", detected);
+    }
+
+    /**
+     * Re-run detection for "auto" HOST6/LANHOST6 keys. Runs periodically because the ISP prefix can
+     * change mid-run; getInetSocket reads these fields on every redirect, so updating them here is
+     * enough for new channel connections to use the new address.
+     */
+    private synchronized void refreshAutoIpv6() {
+        if (!host6Auto && !lanhost6Auto) {
+            return;
+        }
+        String detected = Ipv6Detector.detect();
+        if (detected == null) {
+            if (autoIpv6 != null) {
+                log.warn("Auto IPv6 refresh found no global IPv6 address; keeping {}", autoIpv6);
+                autoIpv6 = null;
+            }
+            return;
+        }
+        if (detected.equals(autoIpv6)) {
+            return;
+        }
+        applyAutoIpv6(detected);
+        log.info("Auto-detected global IPv6 address: {}", detected);
+    }
+
+    private void applyAutoIpv6(String detected) {
+        ServerConfig server = YamlConfig.config.server;
+        autoIpv6 = detected;
         if (host6Auto) {
             server.HOST6 = detected;
         }
         if (lanhost6Auto) {
             server.LANHOST6 = detected;
         }
-        log.info("Auto-detected global IPv6 address: {}", detected);
     }
 
     public void init() {
@@ -1115,6 +1150,7 @@ public class Server {
         TimerManager tMan = TimerManager.getInstance();
         tMan.start();
         tMan.register(tMan.purge(), YamlConfig.config.server.PURGING_INTERVAL);//Purging ftw...
+        tMan.register(this::refreshAutoIpv6, SECONDS.toMillis(30), SECONDS.toMillis(30));
         disconnectIdlesOnLoginTask(this.context);
 
         long timeLeft = getTimeLeftForNextHour();

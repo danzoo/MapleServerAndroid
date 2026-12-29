@@ -49,13 +49,13 @@ public class ServerConfig {
     //matching *6 key is empty). Keep them IPv4 literals to preserve the original four-byte packet.
     //The *6 keys are used only when the client connected over IPv6. Leave them empty to keep the
     //historical IPv4-only behaviour; set them to "auto" to detect this machine's current global
-    //IPv6 address on every startup (the ISP prefix changes when the lease renews). A port must
-    //NOT be appended to any of these values.
+    //IPv6 address at startup and periodically while running (the ISP prefix changes when the lease
+    //renews). A port must NOT be appended to any of these values.
     public String HOST;
     public String LANHOST;
     public String LOCALHOST;
-    public String HOST6;
-    public String LANHOST6;
+    public volatile String HOST6;
+    public volatile String LANHOST6;
     public String LOCALHOST6;
     public boolean GMSERVER;
 
@@ -246,6 +246,9 @@ public class ServerConfig {
     public int FAMILY_MAX_GENERATIONS;
 
     //Equipment Configuration
+    public boolean USE_EQUIP_AFFIX = true;
+    public double EQUIP_AFFIX_CHANCE = 0.25;
+    public int EQUIP_AFFIX_MAX_COUNT = 3;
     public boolean USE_EQUIPMNT_LVLUP_SLOTS;
     public boolean USE_EQUIPMNT_LVLUP_POWER;
     public boolean USE_EQUIPMNT_LVLUP_CASH;

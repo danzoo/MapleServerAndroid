@@ -37,6 +37,72 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         migrateOfflineState();
         migrateCharacterEar();
         migrateEquipScrollDeltas();
+        migrateEquipAffix();
+        migrateEquipCriticalStats();
+        migrateEquipDetailStats();
+    }
+
+    private void migrateEquipDetailStats() {
+        SQLiteDatabase db = getWritableDatabase();
+        String[] columns = {
+                "finaldamage", "bossdamage", "ignoredefense", "damageresistance",
+                "knockbackresistance", "statusresistance", "weaponmastery"
+        };
+        java.util.Set<String> existing = new java.util.HashSet<>();
+        try (android.database.Cursor cursor = db.rawQuery("PRAGMA table_info(inventoryequipment)", null)) {
+            while (cursor.moveToNext()) {
+                existing.add(cursor.getString(cursor.getColumnIndexOrThrow("name")));
+            }
+        }
+        for (String column : columns) {
+            if (!existing.contains(column)) {
+                db.execSQL("ALTER TABLE inventoryequipment ADD COLUMN " + column + " INTEGER NOT NULL DEFAULT 0");
+            }
+        }
+    }
+
+    private void migrateEquipCriticalStats() {
+        SQLiteDatabase db = getWritableDatabase();
+        boolean hasCriticalRate = false;
+        boolean hasCriticalDamage = false;
+        try (android.database.Cursor columns = db.rawQuery("PRAGMA table_info(inventoryequipment)", null)) {
+            while (columns.moveToNext()) {
+                String name = columns.getString(columns.getColumnIndexOrThrow("name"));
+                if ("criticalrate".equals(name)) {
+                    hasCriticalRate = true;
+                } else if ("criticaldamage".equals(name)) {
+                    hasCriticalDamage = true;
+                }
+            }
+        }
+        if (!hasCriticalRate) {
+            db.execSQL("ALTER TABLE inventoryequipment ADD COLUMN criticalrate INTEGER NOT NULL DEFAULT 0");
+        }
+        if (!hasCriticalDamage) {
+            db.execSQL("ALTER TABLE inventoryequipment ADD COLUMN criticaldamage INTEGER NOT NULL DEFAULT 0");
+        }
+    }
+
+    private void migrateEquipAffix() {
+        SQLiteDatabase db = getWritableDatabase();
+        boolean hasAffix = false;
+        boolean hasAffixValues = false;
+        try (android.database.Cursor columns = db.rawQuery("PRAGMA table_info(inventoryequipment)", null)) {
+            while (columns.moveToNext()) {
+                String name = columns.getString(columns.getColumnIndexOrThrow("name"));
+                if ("affix".equals(name)) {
+                    hasAffix = true;
+                } else if ("affixvalues".equals(name)) {
+                    hasAffixValues = true;
+                }
+            }
+        }
+        if (!hasAffix) {
+            db.execSQL("ALTER TABLE inventoryequipment ADD COLUMN affix TEXT NOT NULL DEFAULT ''");
+        }
+        if (!hasAffixValues) {
+            db.execSQL("ALTER TABLE inventoryequipment ADD COLUMN affixvalues TEXT NOT NULL DEFAULT ''");
+        }
     }
 
     private void migrateEquipScrollDeltas() {

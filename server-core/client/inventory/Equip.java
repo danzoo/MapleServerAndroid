@@ -32,6 +32,8 @@ import tools.PacketCreator;
 import tools.Pair;
 import tools.Randomizer;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -59,7 +61,11 @@ public class Equip extends Item {
         incDEX(0), incSTR(1), incINT(2), incLUK(3),
         incMHP(4), incMMP(5), incPAD(6), incMAD(7),
         incPDD(8), incMDD(9), incEVA(10), incACC(11),
-        incSpeed(12), incJump(13), incVicious(14), incSlot(15);
+        incSpeed(12), incJump(13), incVicious(14), incSlot(15),
+        incCriticalRate(16), incCriticalDamage(17),
+        incFinalDamage(18), incBossDamage(19), incIgnoreDefense(20),
+        incDamageResistance(21), incKnockbackResistance(22), incStatusResistance(23),
+        incWeaponMastery(24);
         private int value = -1;
 
         StatUpgrade(int value) {
@@ -71,10 +77,16 @@ public class Equip extends Item {
     private byte level, itemLevel;
     private short flag;
     private short str, dex, _int, luk, hp, mp, watk, matk, wdef, mdef, acc, avoid, hands, speed, jump, vicious;
+    private short criticalRate, criticalDamage;
+    private short finalDamage, bossDamage, ignoreDefense, damageResistance, knockbackResistance, statusResistance, weaponMastery;
     // Net change each stat got from scrolls the player applied, in EquipStat order:
-    // STR, DEX, INT, LUK, HP, MP, WATK, MATK, WDEF, MDEF, ACC, AVOID, HANDS, SPEED, JUMP.
-    public static final int SCROLL_DELTA_COUNT = 15;
+    // STR, DEX, INT, LUK, HP, MP, WATK, MATK, WDEF, MDEF, ACC, AVOID, HANDS, SPEED, JUMP,
+    // CRITICAL, CRITICAL_DAMAGE, FINAL_DAMAGE, BOSS_DAMAGE, IGNORE_DEFENSE, DAMAGE_RESISTANCE,
+    // KNOCKBACK_RESISTANCE, STATUS_RESISTANCE, WEAPON_MASTERY.
+    public static final int SCROLL_DELTA_COUNT = 24;
     private short[] scrollDeltas = new short[SCROLL_DELTA_COUNT];
+    private final List<Integer> affixIds = new ArrayList<>();
+    private final List<String> affixValues = new ArrayList<>();
     private float itemExp;
     private int ringid = -1;
     private boolean wear = false;
@@ -111,7 +123,18 @@ public class Equip extends Item {
         ret.hands = hands;
         ret.speed = speed;
         ret.jump = jump;
+        ret.criticalRate = criticalRate;
+        ret.criticalDamage = criticalDamage;
+        ret.finalDamage = finalDamage;
+        ret.bossDamage = bossDamage;
+        ret.ignoreDefense = ignoreDefense;
+        ret.damageResistance = damageResistance;
+        ret.knockbackResistance = knockbackResistance;
+        ret.statusResistance = statusResistance;
+        ret.weaponMastery = weaponMastery;
         System.arraycopy(scrollDeltas, 0, ret.scrollDeltas, 0, scrollDeltas.length);
+        ret.affixIds.addAll(affixIds);
+        ret.affixValues.addAll(affixValues);
         ret.flag = flag;
         ret.vicious = vicious;
         ret.upgradeSlots = upgradeSlots;
@@ -200,6 +223,42 @@ public class Equip extends Item {
         return jump;
     }
 
+    public short getCriticalRate() {
+        return criticalRate;
+    }
+
+    public short getCriticalDamage() {
+        return criticalDamage;
+    }
+
+    public short getFinalDamage() {
+        return finalDamage;
+    }
+
+    public short getBossDamage() {
+        return bossDamage;
+    }
+
+    public short getIgnoreDefense() {
+        return ignoreDefense;
+    }
+
+    public short getDamageResistance() {
+        return damageResistance;
+    }
+
+    public short getKnockbackResistance() {
+        return knockbackResistance;
+    }
+
+    public short getStatusResistance() {
+        return statusResistance;
+    }
+
+    public short getWeaponMastery() {
+        return weaponMastery;
+    }
+
     public short getScrollDelta(int index) {
         return scrollDeltas[index];
     }
@@ -234,6 +293,55 @@ public class Equip extends Item {
 
     public short getVicious() {
         return vicious;
+    }
+
+    public List<Integer> getAffixIds() {
+        return Collections.unmodifiableList(affixIds);
+    }
+
+    public List<String> getAffixValues() {
+        return Collections.unmodifiableList(affixValues);
+    }
+
+    public void addAffix(int id, String values) {
+        affixIds.add(id);
+        affixValues.add(values == null ? "" : values);
+    }
+
+    public String getAffixIdsString() {
+        StringBuilder sb = new StringBuilder();
+        for (Integer id : affixIds) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(id);
+        }
+        return sb.toString();
+    }
+
+    public String getAffixValuesString() {
+        return String.join(";", affixValues);
+    }
+
+    public void setAffixes(String idsCsv, String valuesCsv) {
+        affixIds.clear();
+        affixValues.clear();
+        if (idsCsv == null || idsCsv.isEmpty()) {
+            return;
+        }
+        String[] ids = idsCsv.split(",");
+        String[] values = valuesCsv == null || valuesCsv.isEmpty() ? new String[0] : valuesCsv.split(";", -1);
+        for (int i = 0; i < ids.length; i++) {
+            try {
+                int id = Integer.parseInt(ids[i].trim());
+                if (id <= 0) {
+                    continue;
+                }
+                affixIds.add(id);
+                affixValues.add(i < values.length ? values[i] : "");
+            } catch (NumberFormatException ignored) {
+            }
+        }
     }
 
     @Override
@@ -299,6 +407,42 @@ public class Equip extends Item {
 
     public void setJump(short jump) {
         this.jump = jump;
+    }
+
+    public void setCriticalRate(short criticalRate) {
+        this.criticalRate = criticalRate;
+    }
+
+    public void setCriticalDamage(short criticalDamage) {
+        this.criticalDamage = criticalDamage;
+    }
+
+    public void setFinalDamage(short finalDamage) {
+        this.finalDamage = finalDamage;
+    }
+
+    public void setBossDamage(short bossDamage) {
+        this.bossDamage = bossDamage;
+    }
+
+    public void setIgnoreDefense(short ignoreDefense) {
+        this.ignoreDefense = ignoreDefense;
+    }
+
+    public void setDamageResistance(short damageResistance) {
+        this.damageResistance = damageResistance;
+    }
+
+    public void setKnockbackResistance(short knockbackResistance) {
+        this.knockbackResistance = knockbackResistance;
+    }
+
+    public void setStatusResistance(short statusResistance) {
+        this.statusResistance = statusResistance;
+    }
+
+    public void setWeaponMastery(short weaponMastery) {
+        this.weaponMastery = weaponMastery;
     }
 
     public void setVicious(short vicious) {
@@ -429,6 +573,33 @@ public class Equip extends Item {
         if (jump > 0) {
             getUnitStatUpgrade(stats, StatUpgrade.incJump, jump, false);
         }
+        if (criticalRate > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incCriticalRate, criticalRate, false);
+        }
+        if (criticalDamage > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incCriticalDamage, criticalDamage, false);
+        }
+        if (finalDamage > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incFinalDamage, finalDamage, false);
+        }
+        if (bossDamage > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incBossDamage, bossDamage, false);
+        }
+        if (ignoreDefense > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incIgnoreDefense, ignoreDefense, false);
+        }
+        if (damageResistance > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incDamageResistance, damageResistance, false);
+        }
+        if (knockbackResistance > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incKnockbackResistance, knockbackResistance, false);
+        }
+        if (statusResistance > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incStatusResistance, statusResistance, false);
+        }
+        if (weaponMastery > 0) {
+            getUnitStatUpgrade(stats, StatUpgrade.incWeaponMastery, weaponMastery, false);
+        }
     }
 
     public Map<StatUpgrade, Short> getStats() {
@@ -475,6 +646,33 @@ public class Equip extends Item {
         }
         if (jump > 0) {
             stats.put(StatUpgrade.incJump, jump);
+        }
+        if (criticalRate > 0) {
+            stats.put(StatUpgrade.incCriticalRate, criticalRate);
+        }
+        if (criticalDamage > 0) {
+            stats.put(StatUpgrade.incCriticalDamage, criticalDamage);
+        }
+        if (finalDamage > 0) {
+            stats.put(StatUpgrade.incFinalDamage, finalDamage);
+        }
+        if (bossDamage > 0) {
+            stats.put(StatUpgrade.incBossDamage, bossDamage);
+        }
+        if (ignoreDefense > 0) {
+            stats.put(StatUpgrade.incIgnoreDefense, ignoreDefense);
+        }
+        if (damageResistance > 0) {
+            stats.put(StatUpgrade.incDamageResistance, damageResistance);
+        }
+        if (knockbackResistance > 0) {
+            stats.put(StatUpgrade.incKnockbackResistance, knockbackResistance);
+        }
+        if (statusResistance > 0) {
+            stats.put(StatUpgrade.incStatusResistance, statusResistance);
+        }
+        if (weaponMastery > 0) {
+            stats.put(StatUpgrade.incWeaponMastery, weaponMastery);
         }
 
         return stats;
@@ -555,6 +753,51 @@ public class Equip extends Item {
                     statUp = Math.min(stat.getRight(), maxStat - jump);
                     jump += statUp;
                     lvupStr += "+" + statUp + "JUMP ";
+                    break;
+                case incCriticalRate:
+                    statUp = Math.min(stat.getRight(), maxStat - criticalRate);
+                    criticalRate += statUp;
+                    lvupStr += "+" + statUp + "CRITICAL_RATE ";
+                    break;
+                case incCriticalDamage:
+                    statUp = Math.min(stat.getRight(), maxStat - criticalDamage);
+                    criticalDamage += statUp;
+                    lvupStr += "+" + statUp + "CRITICAL_DAMAGE ";
+                    break;
+                case incFinalDamage:
+                    statUp = Math.min(stat.getRight(), maxStat - finalDamage);
+                    finalDamage += statUp;
+                    lvupStr += "+" + statUp + "FINAL_DAMAGE ";
+                    break;
+                case incBossDamage:
+                    statUp = Math.min(stat.getRight(), maxStat - bossDamage);
+                    bossDamage += statUp;
+                    lvupStr += "+" + statUp + "BOSS_DAMAGE ";
+                    break;
+                case incIgnoreDefense:
+                    statUp = Math.min(stat.getRight(), maxStat - ignoreDefense);
+                    ignoreDefense += statUp;
+                    lvupStr += "+" + statUp + "IGNORE_DEFENSE ";
+                    break;
+                case incDamageResistance:
+                    statUp = Math.min(stat.getRight(), maxStat - damageResistance);
+                    damageResistance += statUp;
+                    lvupStr += "+" + statUp + "DAMAGE_RESISTANCE ";
+                    break;
+                case incKnockbackResistance:
+                    statUp = Math.min(stat.getRight(), maxStat - knockbackResistance);
+                    knockbackResistance += statUp;
+                    lvupStr += "+" + statUp + "KNOCKBACK_RESISTANCE ";
+                    break;
+                case incStatusResistance:
+                    statUp = Math.min(stat.getRight(), maxStat - statusResistance);
+                    statusResistance += statUp;
+                    lvupStr += "+" + statUp + "STATUS_RESISTANCE ";
+                    break;
+                case incWeaponMastery:
+                    statUp = Math.min(stat.getRight(), maxStat - weaponMastery);
+                    weaponMastery += statUp;
+                    lvupStr += "+" + statUp + "WEAPON_MASTERY ";
                     break;
 
                 case incVicious:

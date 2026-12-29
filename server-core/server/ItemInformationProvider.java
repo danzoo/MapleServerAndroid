@@ -1169,7 +1169,11 @@ public class ItemInformationProvider {
         return new short[] {
             equip.getStr(), equip.getDex(), equip.getInt(), equip.getLuk(), equip.getHp(), equip.getMp(),
             equip.getWatk(), equip.getMatk(), equip.getWdef(), equip.getMdef(), equip.getAcc(),
-            equip.getAvoid(), equip.getHands(), equip.getSpeed(), equip.getJump()
+            equip.getAvoid(), equip.getHands(), equip.getSpeed(), equip.getJump(),
+            equip.getCriticalRate(), equip.getCriticalDamage(),
+            equip.getFinalDamage(), equip.getBossDamage(), equip.getIgnoreDefense(),
+            equip.getDamageResistance(), equip.getKnockbackResistance(),
+            equip.getStatusResistance(), equip.getWeaponMastery()
         };
     }
 
@@ -1222,6 +1226,33 @@ public class ItemInformationProvider {
                 case "Jump":
                     nEquip.setJump(getShortMaxIfOverflow(nEquip.getJump() + stat.getValue().intValue()));
                     break;
+                case "Cri":
+                    nEquip.setCriticalRate(getShortMaxIfOverflow(nEquip.getCriticalRate() + stat.getValue().intValue()));
+                    break;
+                case "CriDmg":
+                    nEquip.setCriticalDamage(getShortMaxIfOverflow(nEquip.getCriticalDamage() + stat.getValue().intValue()));
+                    break;
+                case "FinalDmg":
+                    nEquip.setFinalDamage(getShortMaxIfOverflow(nEquip.getFinalDamage() + stat.getValue().intValue()));
+                    break;
+                case "BossDmg":
+                    nEquip.setBossDamage(getShortMaxIfOverflow(nEquip.getBossDamage() + stat.getValue().intValue()));
+                    break;
+                case "IgnoreDef":
+                    nEquip.setIgnoreDefense(getShortMaxIfOverflow(nEquip.getIgnoreDefense() + stat.getValue().intValue()));
+                    break;
+                case "DmgRes":
+                    nEquip.setDamageResistance(getShortMaxIfOverflow(nEquip.getDamageResistance() + stat.getValue().intValue()));
+                    break;
+                case "KnockRes":
+                    nEquip.setKnockbackResistance(getShortMaxIfOverflow(nEquip.getKnockbackResistance() + stat.getValue().intValue()));
+                    break;
+                case "StatusRes":
+                    nEquip.setStatusResistance(getShortMaxIfOverflow(nEquip.getStatusResistance() + stat.getValue().intValue()));
+                    break;
+                case "Mastery":
+                    nEquip.setWeaponMastery(getShortMaxIfOverflow(nEquip.getWeaponMastery() + stat.getValue().intValue()));
+                    break;
                 case "MHP":
                     nEquip.setHp(getShortMaxIfOverflow(nEquip.getHp() + stat.getValue().intValue()));
                     break;
@@ -1269,6 +1300,24 @@ public class ItemInformationProvider {
                     nEquip.setSpeed((short) stat.getValue().intValue());
                 } else if (stat.getKey().equals("Jump")) {
                     nEquip.setJump((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("Cri")) {
+                    nEquip.setCriticalRate((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("CriDmg")) {
+                    nEquip.setCriticalDamage((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("FinalDmg")) {
+                    nEquip.setFinalDamage((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("BossDmg")) {
+                    nEquip.setBossDamage((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("IgnoreDef")) {
+                    nEquip.setIgnoreDefense((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("DmgRes")) {
+                    nEquip.setDamageResistance((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("KnockRes")) {
+                    nEquip.setKnockbackResistance((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("StatusRes")) {
+                    nEquip.setStatusResistance((short) stat.getValue().intValue());
+                } else if (stat.getKey().equals("Mastery")) {
+                    nEquip.setWeaponMastery((short) stat.getValue().intValue());
                 } else if (stat.getKey().equals("MHP")) {
                     nEquip.setHp((short) stat.getValue().intValue());
                 } else if (stat.getKey().equals("MMP")) {
@@ -1313,6 +1362,26 @@ public class ItemInformationProvider {
         equip.setMdef(getRandStat(equip.getMdef(), 10));
         equip.setHp(getRandStat(equip.getHp(), 10));
         equip.setMp(getRandStat(equip.getMp(), 10));
+        equip.setCriticalRate(getRandStat(equip.getCriticalRate(), 5));
+        equip.setCriticalDamage(getRandStat(equip.getCriticalDamage(), 5));
+        equip.setFinalDamage(getRandStat(equip.getFinalDamage(), 5));
+        equip.setBossDamage(getRandStat(equip.getBossDamage(), 5));
+        equip.setIgnoreDefense(getRandStat(equip.getIgnoreDefense(), 5));
+        equip.setDamageResistance(getRandStat(equip.getDamageResistance(), 5));
+        equip.setKnockbackResistance(getRandStat(equip.getKnockbackResistance(), 5));
+        equip.setStatusResistance(getRandStat(equip.getStatusResistance(), 5));
+        equip.setWeaponMastery(getRandStat(equip.getWeaponMastery(), 5));
+        if (YamlConfig.config.server.USE_EQUIP_AFFIX && equip.getAffixIds().isEmpty()) {
+            int maxAffixes = Math.max(1, YamlConfig.config.server.EQUIP_AFFIX_MAX_COUNT);
+            for (int i = 0; i < maxAffixes; i++) {
+                if (Randomizer.nextDouble() >= YamlConfig.config.server.EQUIP_AFFIX_CHANCE) {
+                    break;
+                }
+                if (EquipAffix.applyRandom(equip) == null) {
+                    break;
+                }
+            }
+        }
         return equip;
     }
 

@@ -104,6 +104,15 @@ public enum ItemFactory {
         int hpIndex = cursor.getColumnIndex("hp");
         int intIndex = cursor.getColumnIndex("int");
         int jumpIndex = cursor.getColumnIndex("jump");
+        int criticalRateIndex = cursor.getColumnIndex("criticalrate");
+        int criticalDamageIndex = cursor.getColumnIndex("criticaldamage");
+        int finalDamageIndex = cursor.getColumnIndex("finaldamage");
+        int bossDamageIndex = cursor.getColumnIndex("bossdamage");
+        int ignoreDefenseIndex = cursor.getColumnIndex("ignoredefense");
+        int damageResistanceIndex = cursor.getColumnIndex("damageresistance");
+        int knockbackResistanceIndex = cursor.getColumnIndex("knockbackresistance");
+        int statusResistanceIndex = cursor.getColumnIndex("statusresistance");
+        int weaponMasteryIndex = cursor.getColumnIndex("weaponmastery");
         int viciousIndex = cursor.getColumnIndex("vicious");
         int flagIndex = cursor.getColumnIndex("flag");
         int lukIndex = cursor.getColumnIndex("luk");
@@ -122,6 +131,8 @@ public enum ItemFactory {
         int giftFromIndex = cursor.getColumnIndex("giftFrom");
         int ringIdIndex = cursor.getColumnIndex("ringid");
         int scrollDeltasIndex = cursor.getColumnIndex("scrolldeltas");
+        int affixIndex = cursor.getColumnIndex("affix");
+        int affixValuesIndex = cursor.getColumnIndex("affixvalues");
 
         int itemid = itemidIndex != -1 ? cursor.getInt(itemidIndex) : 0;
         short position = (short) (positionIndex != -1 ? cursor.getInt(positionIndex) : 0);
@@ -136,6 +147,15 @@ public enum ItemFactory {
         equip.setHp((short) (hpIndex != -1 ? cursor.getInt(hpIndex) : 0));
         equip.setInt((short) (intIndex != -1 ? cursor.getInt(intIndex) : 0));
         equip.setJump((short) (jumpIndex != -1 ? cursor.getInt(jumpIndex) : 0));
+        equip.setCriticalRate((short) (criticalRateIndex != -1 ? cursor.getInt(criticalRateIndex) : 0));
+        equip.setCriticalDamage((short) (criticalDamageIndex != -1 ? cursor.getInt(criticalDamageIndex) : 0));
+        equip.setFinalDamage((short) (finalDamageIndex != -1 ? cursor.getInt(finalDamageIndex) : 0));
+        equip.setBossDamage((short) (bossDamageIndex != -1 ? cursor.getInt(bossDamageIndex) : 0));
+        equip.setIgnoreDefense((short) (ignoreDefenseIndex != -1 ? cursor.getInt(ignoreDefenseIndex) : 0));
+        equip.setDamageResistance((short) (damageResistanceIndex != -1 ? cursor.getInt(damageResistanceIndex) : 0));
+        equip.setKnockbackResistance((short) (knockbackResistanceIndex != -1 ? cursor.getInt(knockbackResistanceIndex) : 0));
+        equip.setStatusResistance((short) (statusResistanceIndex != -1 ? cursor.getInt(statusResistanceIndex) : 0));
+        equip.setWeaponMastery((short) (weaponMasteryIndex != -1 ? cursor.getInt(weaponMasteryIndex) : 0));
         equip.setVicious((short) (viciousIndex != -1 ? cursor.getInt(viciousIndex) : 0));
         equip.setFlag((short) (flagIndex != -1 ? cursor.getInt(flagIndex) : 0));
         equip.setLuk((short) (lukIndex != -1 ? cursor.getInt(lukIndex) : 0));
@@ -155,6 +175,11 @@ public enum ItemFactory {
         equip.setRingId(ringIdIndex != -1 ? cursor.getInt(ringIdIndex) : 0);
         if (scrollDeltasIndex != -1) {
             equip.setScrollDeltasString(cursor.getString(scrollDeltasIndex));
+        }
+        if (affixIndex != -1 || affixValuesIndex != -1) {
+            String affixIds = affixIndex != -1 ? cursor.getString(affixIndex) : "";
+            String affixValues = affixValuesIndex != -1 ? cursor.getString(affixValuesIndex) : "";
+            equip.setAffixes(affixIds, affixValues);
         }
 
         return equip;
@@ -314,12 +339,23 @@ public enum ItemFactory {
                             equipValues.put("hands", equip.getHands());
                             equipValues.put("speed", equip.getSpeed());
                             equipValues.put("jump", equip.getJump());
+                            equipValues.put("criticalrate", equip.getCriticalRate());
+                            equipValues.put("criticaldamage", equip.getCriticalDamage());
+                            equipValues.put("finaldamage", equip.getFinalDamage());
+                            equipValues.put("bossdamage", equip.getBossDamage());
+                            equipValues.put("ignoredefense", equip.getIgnoreDefense());
+                            equipValues.put("damageresistance", equip.getDamageResistance());
+                            equipValues.put("knockbackresistance", equip.getKnockbackResistance());
+                            equipValues.put("statusresistance", equip.getStatusResistance());
+                            equipValues.put("weaponmastery", equip.getWeaponMastery());
                             equipValues.put("locked", 0);
                             equipValues.put("vicious", equip.getVicious());
                             equipValues.put("itemlevel", equip.getItemLevel());
                             equipValues.put("itemexp", equip.getItemExp());
                             equipValues.put("ringid", equip.getRingId());
                             equipValues.put("scrolldeltas", equip.getScrollDeltasString());
+                            equipValues.put("affix", equip.getAffixIdsString());
+                            equipValues.put("affixvalues", equip.getAffixValuesString());
 
                             if (con.insert("inventoryequipment", null, equipValues) == -1) {
                                 throw new RuntimeException("Inserting data into inventoryequipment failed.");
@@ -493,14 +529,25 @@ public enum ItemFactory {
                 values2.put("hands", equip.getHands());
                 values2.put("speed", equip.getSpeed());
                 values2.put("jump", equip.getJump());
+                values2.put("criticalrate", equip.getCriticalRate());
+                values2.put("criticaldamage", equip.getCriticalDamage());
+                values2.put("finaldamage", equip.getFinalDamage());
+                values2.put("bossdamage", equip.getBossDamage());
+                values2.put("ignoredefense", equip.getIgnoreDefense());
+                values2.put("damageresistance", equip.getDamageResistance());
+                values2.put("knockbackresistance", equip.getKnockbackResistance());
+                values2.put("statusresistance", equip.getStatusResistance());
+                values2.put("weaponmastery", equip.getWeaponMastery());
                 values2.put("vicious", equip.getVicious());
                 values2.put("itemlevel", equip.getItemLevel());
                 values2.put("itemexp", equip.getItemExp());
                 values2.put("ringid", equip.getRingId());
                 values2.put("scrolldeltas", equip.getScrollDeltasString());
+                values2.put("affix", equip.getAffixIdsString());
+                values2.put("affixvalues", equip.getAffixValuesString());
                 // Equipment
                 if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
-                    rowId = con.insert("inventoryequipment", null, values);
+                    rowId = con.insert("inventoryequipment", null, values2);
                     if (rowId == -1) {
                         throw new RuntimeException("Inserting data into inventoryequipment failed.");
                     }

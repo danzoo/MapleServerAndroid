@@ -12891,12 +12891,23 @@ CREATE TABLE IF NOT EXISTS `inventoryequipment` (
 ,  `hands` integer NOT NULL DEFAULT '0'
 ,  `speed` integer NOT NULL DEFAULT '0'
 ,  `jump` integer NOT NULL DEFAULT '0'
+,  `criticalrate` integer NOT NULL DEFAULT '0'
+,  `criticaldamage` integer NOT NULL DEFAULT '0'
+,  `finaldamage` integer NOT NULL DEFAULT '0'
+,  `bossdamage` integer NOT NULL DEFAULT '0'
+,  `ignoredefense` integer NOT NULL DEFAULT '0'
+,  `damageresistance` integer NOT NULL DEFAULT '0'
+,  `knockbackresistance` integer NOT NULL DEFAULT '0'
+,  `statusresistance` integer NOT NULL DEFAULT '0'
+,  `weaponmastery` integer NOT NULL DEFAULT '0'
 ,  `locked` integer NOT NULL DEFAULT '0'
 ,  `vicious` integer  NOT NULL DEFAULT '0'
 ,  `itemlevel` integer NOT NULL DEFAULT '1'
 ,  `itemexp` integer  NOT NULL DEFAULT '0'
 ,  `ringid` integer NOT NULL DEFAULT '-1'
 ,  `scrolldeltas` TEXT NOT NULL DEFAULT ''
+,  `affix` TEXT NOT NULL DEFAULT ''
+,  `affixvalues` TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS `inventoryitems` (
   `inventoryitemid` integer  NOT NULL PRIMARY KEY AUTOINCREMENT
