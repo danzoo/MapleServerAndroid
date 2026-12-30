@@ -98,7 +98,7 @@ public class ItemDropCommand extends Command {
         }
 
         Item toDrop;
-        if (ItemConstants.getInventoryType(itemId) == InventoryType.EQUIP) {
+        if (ItemConstants.isEquipment(itemId)) {
             toDrop = ii.getEquipById(itemId);
         } else {
             toDrop = new Item(itemId, (short) 0, quantity);

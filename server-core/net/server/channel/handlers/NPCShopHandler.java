@@ -62,7 +62,7 @@ public final class NPCShopHandler extends AbstractPacketHandler {
         }
         case 2: { // recharge ;)
 
-            byte slot = (byte) p.readShort();
+            short slot = p.readShort();
             c.getPlayer().getShop().recharge(c, slot);
             break;
         }

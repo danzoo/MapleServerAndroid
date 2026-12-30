@@ -616,7 +616,7 @@ public class Inventory implements Iterable<Item> {
         boolean isRing = false;
         Equip equip = null;
         for (Item item : list()) {
-            if (item.getInventoryType().equals(InventoryType.EQUIP)) {
+            if (item instanceof Equip) {
                 equip = (Equip) item;
                 isRing = equip.getRingId() > -1;
             }

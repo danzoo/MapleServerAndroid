@@ -24,6 +24,7 @@ import android.content.ContentValues;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
+import constants.inventory.ItemConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tools.DatabaseConnection;
@@ -237,7 +238,10 @@ public enum ItemFactory {
                     InventoryType mit = InventoryType.getByType((byte) cursor.getShort(inventorytypeIdx));
 
                     int petid = -1;
-                    if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
+                    int itemidIdx = cursor.getColumnIndex("itemid");
+                    int itemid = itemidIdx != -1 ? cursor.getInt(itemidIdx) : 0;
+                    if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)
+                            || ItemConstants.isEquipment(itemid)) {
                         items.add(new Pair<>(loadEquipFromResultSet(cursor), mit));
                     } else {
                         int petidIdx = cursor.getColumnIndex("petid");
@@ -248,7 +252,6 @@ public enum ItemFactory {
                             }
                         }
 
-                        int itemidIdx = cursor.getColumnIndex("itemid");
                         int positionIdx = cursor.getColumnIndex("position");
                         int quantityIdx = cursor.getColumnIndex("quantity");
 
@@ -319,7 +322,7 @@ public enum ItemFactory {
                             throw new RuntimeException("Inserting data into inventoryitems failed.");
                         }
 
-                        if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
+                        if (item instanceof Equip) {
                             ContentValues equipValues = new ContentValues();
                             equipValues.put("inventoryitemid", newRowId);
 
@@ -403,13 +406,15 @@ public enum ItemFactory {
                     int inventorytypeIdx = cursor.getColumnIndex("inventorytype");
                     if (inventorytypeIdx != -1) {
                         InventoryType mit = InventoryType.getByType((byte) cursor.getInt(inventorytypeIdx));
+                        int itemidIdx = cursor.getColumnIndex("itemid");
+                        int itemid = itemidIdx != -1 ? cursor.getInt(itemidIdx) : 0;
 
-                        if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
+                        if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)
+                                || ItemConstants.isEquipment(itemid)) {
                             items.add(new Pair<>(loadEquipFromResultSet(cursor), mit));
                         } else {
                             if (bundles > 0) {
                                 int petidIdx = cursor.getColumnIndex("petid");
-                                int itemidIdx = cursor.getColumnIndex("itemid");
                                 int positionIdx = cursor.getColumnIndex("position");
                                 int quantityIdx = cursor.getColumnIndex("quantity");
                                 int ownerIdx = cursor.getColumnIndex("owner");
@@ -514,8 +519,8 @@ public enum ItemFactory {
                 ContentValues values2 = new ContentValues();
                 values2.put("inventoryitemid", genKey);
 
-                Equip equip = (Equip) item;
-                values2.put("upgradeslots", equip.getUpgradeSlots());
+                if (item instanceof Equip equip) {
+                    values2.put("upgradeslots", equip.getUpgradeSlots());
                 values2.put("level", equip.getLevel());
                 values2.put("str", equip.getStr());
                 values2.put("dex", equip.getDex());
@@ -549,12 +554,9 @@ public enum ItemFactory {
                 values2.put("scrolldeltas", equip.getScrollDeltasString());
                 values2.put("affix", equip.getAffixIdsString());
                 values2.put("affixvalues", equip.getAffixValuesString());
-                // Equipment
-                if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
-                    rowId = con.insert("inventoryequipment", null, values2);
-                    if (rowId == -1) {
-                        throw new RuntimeException("Inserting data into inventoryequipment failed.");
-                    }
+                if (con.insert("inventoryequipment", null, values2) == -1) {
+                    throw new RuntimeException("Inserting data into inventoryequipment failed.");
+                }
                 }
             }
         } finally {

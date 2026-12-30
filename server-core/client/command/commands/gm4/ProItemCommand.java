@@ -57,8 +57,7 @@ public class ProItemCommand extends Command {
         short stat = (short) Math.max(0, Short.parseShort(params[1]));
         short spdjmp = params.length >= 3 ? (short) Math.max(0, Short.parseShort(params[2])) : 0;
 
-        InventoryType type = ItemConstants.getInventoryType(itemid);
-        if (type.equals(InventoryType.EQUIP)) {
+        if (ItemConstants.isEquipment(itemid)) {
             Item it = ii.getEquipById(itemid);
             it.setOwner(player.getName());
 

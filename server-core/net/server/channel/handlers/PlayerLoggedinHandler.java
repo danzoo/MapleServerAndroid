@@ -32,6 +32,7 @@ import config.YamlConfig;
 import constants.game.GameConstants;
 import net.AbstractPacketHandler;
 import net.packet.InPacket;
+import net.packet.Packet;
 import net.server.PlayerBuffValueHolder;
 import net.server.Server;
 import net.server.channel.Channel;
@@ -225,7 +226,9 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
                 player.silentApplyDiseases(diseases);
             }
 
-            c.sendPacket(PacketCreator.getCharInfo(player));
+            for (Packet infoPacket : PacketCreator.getCharInfoPackets(player)) {
+                c.sendPacket(infoPacket);
+            }
             // PLAYER_MAP_TRANSFER confirms the first fully visible game frame, not just SET_FIELD parsing.
             if (!player.isHidden()) {
                 if (player.isGM() && YamlConfig.config.server.USE_AUTOHIDE_GM) {

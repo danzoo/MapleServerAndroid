@@ -772,7 +772,7 @@ public class MapleMap {
                                 delay);
                     }
                 } else {
-                    if (ItemConstants.getInventoryType(de.itemId) == InventoryType.EQUIP) {
+                    if (ItemConstants.isEquipment(de.itemId)) {
                         idrop = ii.randomizeStats((Equip) ii.getEquipById(de.itemId), mob.getId());
                     } else {
                         idrop = new Item(de.itemId, (short) 0, (short) (de.Maximum != 1 ? Randomizer.nextInt(de.Maximum - de.Minimum) + de.Minimum : 1));
@@ -801,7 +801,7 @@ public class MapleMap {
                     pos.x = mobpos + ((d % 2 == 0) ? (25 * (d + 1) / 2) : -(25 * (d / 2)));
                 }
                 if (de.itemId != 0) {
-                    if (ItemConstants.getInventoryType(de.itemId) == InventoryType.EQUIP) {
+                    if (ItemConstants.isEquipment(de.itemId)) {
                         idrop = ii.randomizeStats((Equip) ii.getEquipById(de.itemId), mob.getId());
                     } else {
                         idrop = new Item(de.itemId, (short) 0, (short) (de.Maximum != 1 ? Randomizer.nextInt(de.Maximum - de.Minimum) + de.Minimum : 1));

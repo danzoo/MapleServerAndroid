@@ -48,7 +48,7 @@ public final class ItemMoveHandler extends AbstractPacketHandler {
         if (src < 0 && action > 0) {
             InventoryManipulator.unequip(c, src, action);
         } else if (action < 0) {
-            InventoryManipulator.equip(c, src, action);
+            InventoryManipulator.equip(c, type, src, action);
         } else if (action == 0) {
             InventoryManipulator.drop(c, type, src, quantity);
         } else {

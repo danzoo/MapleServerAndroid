@@ -371,11 +371,14 @@ public class PacketCreator {
         if (!zeroPosition) {
             if (equip != null) {
                 if (pos < 0) {
-                    pos *= -1;
+                    pos = (short) -pos;
+                    if (pos > 100) {
+                        pos -= 100;
+                    }
                 }
-                p.writeShort(pos > 100 ? pos - 100 : pos);
+                p.writeShort(pos);
             } else {
-                p.writeByte(pos);
+                p.writeShort(pos);
             }
         }
         p.writeByte(itemType);
@@ -532,38 +535,17 @@ public class PacketCreator {
         for (Item item : equippedCash) {
             addItemInfo(p, item);
         }
-        p.writeShort(0); // start of equip inventory
-        for (Item item : chr.getInventory(InventoryType.EQUIP).list()) {
-            addItemInfo(p, item);
-        }
+        p.writeShort(0); // end of equipped cash section
+        // Unequipped inventory tabs are deferred into CHAR_INFO_PART packets; write the empty
+        // section terminators here so SET_FIELD stays small regardless of inventory size.
+        // The Int(0) covers the EQUIP section terminator plus the client's 2-byte skip.
         p.writeInt(0);
-        for (Item item : chr.getInventory(InventoryType.USE).list()) {
-            addItemInfo(p, item);
-        }
-        p.writeByte(0);
-        for (Item item : chr.getInventory(InventoryType.SETUP).list()) {
-            addItemInfo(p, item);
-        }
-        p.writeByte(0);
-        for (Item item : chr.getInventory(InventoryType.ETC).list()) {
-            addItemInfo(p, item);
-        }
-        p.writeByte(0);
-        for (Item item : chr.getInventory(InventoryType.SCROLL).list()) {
-            addItemInfo(p, item);
-        }
-        p.writeByte(0);
-        for (Item item : chr.getInventory(InventoryType.ORE).list()) {
-            addItemInfo(p, item);
-        }
-        p.writeByte(0);
-        for (Item item : chr.getInventory(InventoryType.CASH).list()) {
-            addItemInfo(p, item);
+        for (int i = 0; i < 6; i++) {
+            p.writeShort(0);
         }
     }
 
     private static void addSkillInfo(OutPacket p, Character chr) {
-        p.writeByte(0); // start of skills
         Map<Skill, SkillEntry> skills = chr.getSkills();
         int skillsSize = skills.size();
         // We don't want to include any hidden skill in this, so subtract them from the size list and ignore them.
@@ -1049,7 +1031,13 @@ public class PacketCreator {
      * @param chr The character to get info about.
      * @return The character info packet.
      */
-    public static Packet getCharInfo(Character chr) {
+    // Character info is split so no single packet has to exceed the 16-bit (65535 byte)
+    // framing limit: SET_FIELD carries equipped items and skill/quest state, and the
+    // unequipped inventory tabs follow as CHAR_INFO_PART packets. Each part carries the
+    // number of parts still to come, so the client can keep the screen black until the
+    // whole character has arrived.
+    public static List<Packet> getCharInfoPackets(Character chr) {
+        List<Packet> parts = buildCharInfoParts(chr);
         final OutPacket p = OutPacket.create(SendOpcode.SET_FIELD);
         p.writeInt(chr.getClient().getChannel() - 1);
         p.writeByte(1);
@@ -1060,7 +1048,59 @@ public class PacketCreator {
         }
         addCharacterInfo(p, chr);
         p.writeLong(getTime(System.currentTimeMillis()));
-        return p;
+        p.writeShort(parts.size());
+        List<Packet> packets = new ArrayList<>(parts.size() + 1);
+        packets.add(p);
+        packets.addAll(parts);
+        return packets;
+    }
+
+    private static final int CHAR_INFO_PART_MAX_BYTES = 8192;
+    private static final int CHAR_INFO_PART_MAX_ITEMS = 128;
+
+    private static List<Packet> buildCharInfoParts(Character chr) {
+        List<byte[]> entries = new ArrayList<>();
+        InventoryType[] types = { InventoryType.EQUIP, InventoryType.USE, InventoryType.SETUP,
+                InventoryType.ETC, InventoryType.SCROLL, InventoryType.ORE, InventoryType.CASH };
+        for (InventoryType type : types) {
+            for (Item item : chr.getInventory(type).list()) {
+                OutPacket entry = new ByteBufOutPacket();
+                entry.writeByte(type.getType());
+                entry.writeShort(item.getPosition());
+                addItemInfo(entry, item, true);
+                entries.add(entry.getBytes());
+            }
+        }
+
+        List<List<byte[]>> chunks = new ArrayList<>();
+        int index = 0;
+        while (index < entries.size()) {
+            List<byte[]> chunk = new ArrayList<>();
+            int bytes = 0;
+            while (index < entries.size() && chunk.size() < CHAR_INFO_PART_MAX_ITEMS) {
+                byte[] entry = entries.get(index);
+                if (!chunk.isEmpty() && bytes + entry.length > CHAR_INFO_PART_MAX_BYTES) {
+                    break;
+                }
+                chunk.add(entry);
+                bytes += entry.length;
+                index++;
+            }
+            chunks.add(chunk);
+        }
+
+        List<Packet> packets = new ArrayList<>(chunks.size());
+        for (int i = 0; i < chunks.size(); i++) {
+            List<byte[]> chunk = chunks.get(i);
+            OutPacket p = OutPacket.create(SendOpcode.CHAR_INFO_PART);
+            p.writeShort(chunks.size() - i - 1);
+            p.writeByte(chunk.size());
+            for (byte[] entry : chunk) {
+                p.writeBytes(entry);
+            }
+            packets.add(p);
+        }
+        return packets;
     }
 
     /**
@@ -3704,10 +3744,15 @@ public class PacketCreator {
     }
 
     // Only send for a pickup request that explicitly opted in with the 0x7f marker.
+    // 0xfd: retry later; 0xfc: the bag is full so the drop cannot be picked up.
     public static Packet pickupRejected(int mapId, int oid, int retryAfterMs) {
+        return pickupRejected(mapId, oid, retryAfterMs, false);
+    }
+
+    public static Packet pickupRejected(int mapId, int oid, int retryAfterMs, boolean inventoryFull) {
         OutPacket p = OutPacket.create(SendOpcode.SHOW_STATUS_INFO);
         p.writeByte(0);
-        p.writeByte(0xfd);
+        p.writeByte(inventoryFull ? 0xfc : 0xfd);
         p.writeInt(mapId);
         p.writeInt(oid);
         p.writeInt(Math.max(100, Math.min(5000, retryAfterMs)));
@@ -5228,7 +5273,8 @@ public class PacketCreator {
     }
 
     public static Packet owlOfMinerva(Client c, int itemId, List<Pair<PlayerShopItem, AbstractMapObject>> hmsAvailable) {
-        byte itemType = ItemConstants.getInventoryType(itemId).getType();
+        boolean equipItem = ItemConstants.isEquipment(itemId);
+        byte itemType = equipItem ? InventoryType.EQUIP.getType() : ItemConstants.getInventoryType(itemId).getType();
 
         OutPacket p = OutPacket.create(SendOpcode.SHOP_SCANNER_RESULT);
         p.writeByte(6);
@@ -7100,8 +7146,8 @@ public class PacketCreator {
         boolean isGift = giftMessage != null;
         boolean isRing = false;
         Equip equip = null;
-        if (item.getInventoryType().equals(InventoryType.EQUIP)) {
-            equip = (Equip) item;
+        if (item instanceof Equip equipItem) {
+            equip = equipItem;
             isRing = equip.getRingId() > -1;
         }
         p.writeLong(item.getPetId() > -1 ? item.getPetId() : isRing ? equip.getRingId() : item.getCashId());

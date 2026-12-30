@@ -849,13 +849,13 @@
             <vector name="origin" x="21" y="48"/>
           </canvas>
         </imgdir>
-        <int name="count" value="8"/>
+        <int name="count" value="30"/>
         <int name="duration" value="500"/>
         <int name="fall" value="150"/>
-        <int name="interval" value="90"/>
         <int name="start" value="0"/>
         <int name="x" value="85"/>
         <int name="y" value="230"/>
+        <int name="interval" value="22"/>
       </imgdir>
       <int name="weapon" value="45"/>
     </imgdir>

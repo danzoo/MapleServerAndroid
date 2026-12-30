@@ -23,6 +23,7 @@ package server.maps;
 
 import client.Character;
 import client.Client;
+import client.inventory.Equip;
 import client.inventory.Inventory;
 import client.inventory.InventoryType;
 import client.inventory.Item;
@@ -265,7 +266,7 @@ public class PlayerShop extends AbstractMapObject {
                 if (quantity < 1 || !pItem.isExist() || pItem.getBundles() < quantity) {
                     c.sendPacket(PacketCreator.enableActions());
                     return false;
-                } else if (newItem.getInventoryType().equals(InventoryType.EQUIP) && newItem.getQuantity() > 1) {
+                } else if (newItem instanceof Equip && newItem.getQuantity() > 1) {
                     c.sendPacket(PacketCreator.enableActions());
                     return false;
                 }

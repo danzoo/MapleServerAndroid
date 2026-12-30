@@ -24,6 +24,7 @@ package constants.inventory;
 import client.inventory.InventoryType;
 import config.YamlConfig;
 import constants.id.ItemId;
+import server.ItemInformationProvider;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -204,6 +205,8 @@ public final class ItemConstants {
             ret = InventoryType.SCROLL;
         } else if (isOreItem(itemId)) {
             ret = InventoryType.ORE;
+        } else if (isEquipment(itemId) && ItemInformationProvider.getInstance().isCash(itemId)) {
+            ret = InventoryType.CASH;
         } else {
             final byte type = (byte) (itemId / 1000000);
             if (type >= 1 && type <= 5) {

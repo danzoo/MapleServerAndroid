@@ -130,7 +130,7 @@ public final class MTSHandler extends AbstractPacketHandler {
                         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
                         String date = sellEnd.format(formatter);
 
-                        if (!i.getInventoryType().equals(InventoryType.EQUIP)) {
+                        if (!(i instanceof Equip)) {
                             Item item = i;
                             ContentValues values = new ContentValues();
                             values.put("tab", 1);

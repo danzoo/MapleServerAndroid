@@ -80,7 +80,7 @@ public class InventoryManipulator {
 
     private static boolean addByIdInternal(Client c, Character chr, InventoryType type, Inventory inv, int itemId, short quantity, String owner, int petid, short flag, long expiration) {
         ItemInformationProvider ii = ItemInformationProvider.getInstance();
-        if (!type.equals(InventoryType.EQUIP)) {
+        if (!ItemConstants.isEquipment(itemId)) {
             short slotMax = ii.getSlotMax(c, itemId);
             List<Item> existing = inv.listById(itemId);
             if (!ItemConstants.isRechargeable(itemId) && petid == -1) {
@@ -197,7 +197,7 @@ public class InventoryManipulator {
         }
         short quantity = item.getQuantity();
 
-        if (!type.equals(InventoryType.EQUIP)) {
+        if (!(item instanceof Equip)) {
             short slotMax = ii.getSlotMax(c, itemid);
             List<Item> existing = inv.listById(itemid);
             if (!ItemConstants.isRechargeable(itemid) && petId == -1) {
@@ -301,7 +301,7 @@ public class InventoryManipulator {
             }
         }
 
-        if (!type.equals(InventoryType.EQUIP)) {
+        if (!ItemConstants.isEquipment(itemid)) {
             short slotMax = ii.getSlotMax(c, itemid);
             List<Item> existing = inv.listById(itemid);
 
@@ -356,7 +356,7 @@ public class InventoryManipulator {
             }
         }
 
-        if (!type.equals(InventoryType.EQUIP)) {
+        if (!ItemConstants.isEquipment(itemid)) {
             short slotMax = ii.getSlotMax(c, itemid);
             final int numSlotsNeeded;
 
@@ -522,15 +522,30 @@ public class InventoryManipulator {
         c.sendPacket(PacketCreator.modifyInventory(true, mods));
     }
 
-    public static void equip(Client c, short src, short dst) {
+    private static boolean unequipWorn(Client c, Character chr, Item worn) {
+        Inventory destInv = chr.getInventory(worn.getInventoryType());
+        if (destInv.isFull()) {
+            c.sendPacket(PacketCreator.getInventoryFull());
+            c.sendPacket(PacketCreator.getShowInventoryFull());
+            return false;
+        }
+        unequip(c, worn.getPosition(), destInv.getNextFreeSlot());
+        return true;
+    }
+
+    public static void equip(Client c, InventoryType type, short src, short dst) {
         ItemInformationProvider ii = ItemInformationProvider.getInstance();
 
         Character chr = c.getPlayer();
-        Inventory eqpInv = chr.getInventory(InventoryType.EQUIP);
+        if (type != InventoryType.EQUIP && type != InventoryType.CASH) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
+        Inventory srcInv = chr.getInventory(type);
         Inventory eqpdInv = chr.getInventory(InventoryType.EQUIPPED);
 
-        Equip source = (Equip) eqpInv.getItem(src);
-        if (source == null || !ii.canWearEquipment(chr, source, dst)) {
+        Item sourceItem = srcInv.getItem(src);
+        if (!(sourceItem instanceof Equip source) || !ii.canWearEquipment(chr, source, dst)) {
             c.sendPacket(PacketCreator.enableActions());
             return;
         } else if (chr.getJob() != Job.GOD &&
@@ -550,45 +565,33 @@ public class InventoryManipulator {
         case -6: // unequip the overall
             Item top = eqpdInv.getItem((short) -5);
             if (top != null && ItemConstants.isOverall(top.getItemId())) {
-                if (eqpInv.isFull()) {
-                    c.sendPacket(PacketCreator.getInventoryFull());
-                    c.sendPacket(PacketCreator.getShowInventoryFull());
+                if (!unequipWorn(c, chr, top)) {
                     return;
                 }
-                unequip(c, (byte) -5, eqpInv.getNextFreeSlot());
             }
             break;
         case -5:
             final Item bottom = eqpdInv.getItem((short) -6);
             if (bottom != null && ItemConstants.isOverall(source.getItemId())) {
-                if (eqpInv.isFull()) {
-                    c.sendPacket(PacketCreator.getInventoryFull());
-                    c.sendPacket(PacketCreator.getShowInventoryFull());
+                if (!unequipWorn(c, chr, bottom)) {
                     return;
                 }
-                unequip(c, (byte) -6, eqpInv.getNextFreeSlot());
             }
             break;
         case -10: // check if weapon is two-handed
             Item weapon = eqpdInv.getItem((short) -11);
             if (weapon != null && ii.isTwoHanded(weapon.getItemId())) {
-                if (eqpInv.isFull()) {
-                    c.sendPacket(PacketCreator.getInventoryFull());
-                    c.sendPacket(PacketCreator.getShowInventoryFull());
+                if (!unequipWorn(c, chr, weapon)) {
                     return;
                 }
-                unequip(c, (byte) -11, eqpInv.getNextFreeSlot());
             }
             break;
         case -11:
             Item shield = eqpdInv.getItem((short) -10);
             if (shield != null && ii.isTwoHanded(source.getItemId())) {
-                if (eqpInv.isFull()) {
-                    c.sendPacket(PacketCreator.getInventoryFull());
-                    c.sendPacket(PacketCreator.getShowInventoryFull());
+                if (!unequipWorn(c, chr, shield)) {
                     return;
                 }
-                unequip(c, (byte) -10, eqpInv.getNextFreeSlot());
             }
             break;
         case -18:
@@ -599,8 +602,8 @@ public class InventoryManipulator {
         }
 
         //1112413, 1112414, 1112405 (Lilin's Ring)
-        source = (Equip) eqpInv.getItem(src);
-        eqpInv.removeSlot(src);
+        source = (Equip) srcInv.getItem(src);
+        srcInv.removeSlot(src);
 
         Equip target;
         eqpdInv.lockInventory();
@@ -635,7 +638,7 @@ public class InventoryManipulator {
 
         if (target != null) {
             target.setPosition(src);
-            eqpInv.addItemFromDB(target);
+            srcInv.addItemFromDB(target);
         }
         if (chr.getBuffedValue(BuffStat.BOOSTER) != null && ItemConstants.isWeapon(source.getItemId())) {
             chr.cancelBuffStats(BuffStat.BOOSTER);
@@ -648,18 +651,23 @@ public class InventoryManipulator {
 
     public static void unequip(Client c, short src, short dst) {
         Character chr = c.getPlayer();
-        Inventory eqpInv = chr.getInventory(InventoryType.EQUIP);
         Inventory eqpdInv = chr.getInventory(InventoryType.EQUIPPED);
 
         Equip source = (Equip) eqpdInv.getItem(src);
-        Equip target = (Equip) eqpInv.getItem(dst);
-        if (dst < 0) {
+        if (dst < 0 || source == null) {
             return;
         }
-        if (source == null) {
-            return;
+        // Cash equipment goes back to the Cash tab; ordinary gear goes to the Equip tab.
+        Inventory destInv = chr.getInventory(source.getInventoryType());
+        if (dst == 0 || dst > destInv.getSlotLimit()) {
+            dst = destInv.getNextFreeSlot();
+            if (dst == -1) {
+                c.sendPacket(PacketCreator.getInventoryFull());
+                c.sendPacket(PacketCreator.getShowInventoryFull());
+                return;
+            }
         }
-        if (target != null && src <= 0) {
+        if (destInv.getItem(dst) != null) {
             c.sendPacket(PacketCreator.getInventoryFull());
             return;
         }
@@ -675,15 +683,8 @@ public class InventoryManipulator {
             eqpdInv.unlockInventory();
         }
 
-        if (target != null) {
-            eqpInv.removeSlot(dst);
-        }
         source.setPosition(dst);
-        eqpInv.addItemFromDB(source);
-        if (target != null) {
-            target.setPosition(src);
-            eqpdInv.addItemFromDB(target);
-        }
+        destInv.addItemFromDB(source);
         c.sendPacket(PacketCreator.modifyInventory(true, Collections.singletonList(new ModifyInventory(2, source, src))));
         chr.equipChanged();
     }

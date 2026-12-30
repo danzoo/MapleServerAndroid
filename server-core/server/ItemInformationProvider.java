@@ -373,7 +373,7 @@ public class ItemInformationProvider {
         if (item != null) {
             Data smEntry = item.getChildByPath("info/slotMax");
             if (smEntry == null) {
-                if (ItemConstants.getInventoryType(itemId).getType() == InventoryType.EQUIP.getType()) {
+                if (ItemConstants.isEquipment(itemId)) {
                     ret = 1;
                 } else {
                     ret = 100;

@@ -73,7 +73,7 @@ public class ItemRequirement extends AbstractQuestRequirement {
                 count += item.getQuantity();
             }
             //Weird stuff, nexon made some quests only available when wearing gm clothes. This enables us to accept it ><
-            if (iType.equals(InventoryType.EQUIP) && !ItemConstants.isMedal(itemId)) {
+            if (ItemConstants.isEquipment(itemId) && !ItemConstants.isMedal(itemId)) {
                 if (chr.isGM()) {
                     for (Item item : chr.getInventory(InventoryType.EQUIPPED).listById(itemId)) {
                         count += item.getQuantity();

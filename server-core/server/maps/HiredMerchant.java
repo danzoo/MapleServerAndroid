@@ -27,6 +27,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import client.Character;
 import client.Client;
+import client.inventory.Equip;
 import client.inventory.Inventory;
 import client.inventory.InventoryType;
 import client.inventory.Item;
@@ -289,7 +290,7 @@ public class HiredMerchant extends AbstractMapObject {
             if (quantity < 1 || !pItem.isExist() || pItem.getBundles() < quantity) {
                 c.sendPacket(PacketCreator.enableActions());
                 return;
-            } else if (newItem.getInventoryType().equals(InventoryType.EQUIP) && newItem.getQuantity() > 1) {
+            } else if (newItem instanceof Equip && newItem.getQuantity() > 1) {
                 c.sendPacket(PacketCreator.enableActions());
                 return;
             }
@@ -432,7 +433,7 @@ public class HiredMerchant extends AbstractMapObject {
             if (check(c.getPlayer(), copyItems) && !timeout) {
                 for (PlayerShopItem mpsi : copyItems) {
                     if (mpsi.isExist()) {
-                        if (mpsi.getItem().getInventoryType().equals(InventoryType.EQUIP)) {
+                        if (mpsi.getItem() instanceof Equip) {
                             InventoryManipulator.addFromDrop(c, mpsi.getItem(), false);
                         } else {
                             InventoryManipulator.addById(c, mpsi.getItem().getItemId(), (short) (mpsi.getBundles() * mpsi.getItem().getQuantity()), mpsi.getItem().getOwner(), -1, mpsi.getItem().getFlag(), mpsi.getItem().getExpiration());

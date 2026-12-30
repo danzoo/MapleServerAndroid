@@ -124,6 +124,7 @@ public class Character extends AbstractCharacterObject {
 
     private static final String LEVEL_200 = "[Congrats] %s has reached Level %d! Congratulate %s on such an amazing achievement!";
     public static final int NAME_FIELD_BYTES = 20;
+    public static final long INVENTORY_SLOT_LIMIT = 1400;
     private static final String[] BLOCKED_NAMES = {"admin", "owner", "moderator", "intern", "donor", "administrator", "FREDRICK", "help", "helper", "alert", "notice", "maplestory", "fuck", "wizet", "fucking", "negro", "fuk", "fuc", "penis", "pussy", "asshole", "gay",
             "nigger", "homo", "suck", "cum", "shit", "shitty", "condom", "security", "official", "rape", "nigga", "sex", "tit", "boner", "orgy", "clit", "asshole", "fatass", "bitch", "support", "gamemaster", "cock", "gaay", "gm",
             "operate", "master", "sysop", "party", "GameMaster", "community", "message", "event", "test", "meso", "Scania", "yata", "AsiaSoft", "henesys"};
@@ -354,11 +355,11 @@ public class Character extends AbstractCharacterObject {
         savedLocations = new SavedLocation[SavedLocationType.values().length];
 
         for (InventoryType type : InventoryType.values()) {
-            byte b = 84;
-            if (type == InventoryType.CASH) {
-                b = 126;
-            }
-            inventory[type.ordinal()] = new Inventory(this, type, b);
+            long limit = (type == InventoryType.UNDEFINED
+                    || type == InventoryType.EQUIPPED
+                    || type == InventoryType.CANHOLD)
+                    ? 128 : INVENTORY_SLOT_LIMIT;
+            inventory[type.ordinal()] = new Inventory(this, type, limit);
         }
         inventory[InventoryType.CANHOLD.ordinal()] = new InventoryProof(this);
 
@@ -421,10 +422,10 @@ public class Character extends AbstractCharacterObject {
         ret.accountid = c.getAccID();
         ret.buddylist = new BuddyList(20);
         ret.maplemount = null;
-        ret.getInventory(InventoryType.EQUIP).setSlotLimit(84);
-        ret.getInventory(InventoryType.USE).setSlotLimit(84);
-        ret.getInventory(InventoryType.SETUP).setSlotLimit(84);
-        ret.getInventory(InventoryType.ETC).setSlotLimit(84);
+        ret.getInventory(InventoryType.EQUIP).setSlotLimit(INVENTORY_SLOT_LIMIT);
+        ret.getInventory(InventoryType.USE).setSlotLimit(INVENTORY_SLOT_LIMIT);
+        ret.getInventory(InventoryType.SETUP).setSlotLimit(INVENTORY_SLOT_LIMIT);
+        ret.getInventory(InventoryType.ETC).setSlotLimit(INVENTORY_SLOT_LIMIT);
 
         // Select a keybinding method
         int[] selectedKey;
@@ -1939,9 +1940,13 @@ public class Character extends AbstractCharacterObject {
     }
 
     private void reportPickupRejection(MapItem mapitem, long retryAfterMs, boolean reportRejection) {
+        reportPickupRejection(mapitem, retryAfterMs, reportRejection, false);
+    }
+
+    private void reportPickupRejection(MapItem mapitem, long retryAfterMs, boolean reportRejection, boolean inventoryFull) {
         if (reportRejection) {
             int retry = (int) Math.max(100L, Math.min(5000L, retryAfterMs));
-            sendPacket(PacketCreator.pickupRejected(getMapId(), mapitem.getObjectId(), retry));
+            sendPacket(PacketCreator.pickupRejected(getMapId(), mapitem.getObjectId(), retry, inventoryFull));
         }
     }
 
@@ -2079,7 +2084,7 @@ public class Character extends AbstractCharacterObject {
 
                     this.getMap().pickItemDrop(pickupPacket, mapitem);
                 } else if (!hasSpaceInventory) {
-                    reportPickupRejection(mapitem, 5000, reportRejection);
+                    reportPickupRejection(mapitem, 5000, reportRejection, true);
                     sendPacket(PacketCreator.getInventoryFull());
                     sendPacket(PacketCreator.getShowInventoryFull());
                 }
@@ -7924,29 +7929,22 @@ public class Character extends AbstractCharacterObject {
 
                 wserv = Server.getInstance().getWorld(ret.world);
 
-                int equipSlotsIdx = cursor.getColumnIndex("equipslots");
-                int useSlotsIdx = cursor.getColumnIndex("useslots");
-                int setupSlotsIdx = cursor.getColumnIndex("setupslots");
-                int etcSlotsIdx = cursor.getColumnIndex("etcslots");
-
-                if (equipSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.EQUIP).setSlotLimit(cursor.getLong(equipSlotsIdx));
-                }
-                if (useSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.USE).setSlotLimit(cursor.getLong(useSlotsIdx));
-                }
-                if (setupSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.SETUP).setSlotLimit(cursor.getLong(setupSlotsIdx));
-                }
-                if (etcSlotsIdx != -1) {
-                    ret.getInventory(InventoryType.ETC).setSlotLimit(cursor.getLong(etcSlotsIdx));
-                }
+                ret.getInventory(InventoryType.EQUIP).setSlotLimit(INVENTORY_SLOT_LIMIT);
+                ret.getInventory(InventoryType.USE).setSlotLimit(INVENTORY_SLOT_LIMIT);
+                ret.getInventory(InventoryType.SETUP).setSlotLimit(INVENTORY_SLOT_LIMIT);
+                ret.getInventory(InventoryType.ETC).setSlotLimit(INVENTORY_SLOT_LIMIT);
 
                 short sandboxCheck = 0x0;
                 for (Pair<Item, InventoryType> item : ItemFactory.INVENTORY.loadItems(ret.id, !channelserver)) {
                     sandboxCheck |= item.getLeft().getFlag();
 
-                    ret.getInventory(item.getRight()).addItemFromDB(item.getLeft());
+                    // Legacy rows may still file cash equipment under EQUIP; place every stored item
+                    // in the tab its id currently resolves to (equipped items stay equipped).
+                    InventoryType storedTab = item.getRight();
+                    if (!storedTab.equals(InventoryType.EQUIPPED)) {
+                        storedTab = item.getLeft().getInventoryType();
+                    }
+                    ret.getInventory(storedTab).addItemFromDB(item.getLeft());
                     Item itemz = item.getLeft();
                     if (itemz.getPetId() > -1) {
                         Pet pet = itemz.getPet();
@@ -7957,11 +7955,10 @@ public class Character extends AbstractCharacterObject {
                     }
 
                     InventoryType mit = item.getRight();
-                    if (mit.equals(InventoryType.EQUIP) || mit.equals(InventoryType.EQUIPPED)) {
-                        Equip equip = (Equip) item.getLeft();
+                    if (itemz instanceof Equip equip) {
                         if (equip.getRingId() > -1) {
                             Ring ring = Ring.loadFromDb(equip.getRingId());
-                            if (item.getRight().equals(InventoryType.EQUIPPED)) {
+                            if (mit.equals(InventoryType.EQUIPPED)) {
                                 ring.equip();
                             }
 
@@ -10340,11 +10337,11 @@ public class Character extends AbstractCharacterObject {
     }
 
     public long getSlots(int type) {
-        return type == InventoryType.CASH.getType() ? 126 : inventory[type].getSlotLimit();
+        return inventory[type].getSlotLimit();
     }
 
     public boolean canGainSlots(int type, int slots) {
-        return true;
+        return slots > 0 && inventory[type].getSlotLimit() + slots <= INVENTORY_SLOT_LIMIT;
     }
 
     public boolean gainSlots(int type, int slots) {
@@ -10367,7 +10364,8 @@ public class Character extends AbstractCharacterObject {
     private long gainSlotsInternal(int type, int slots) {
         inventory[type].lockInventory();
         try {
-            long newLimit = inventory[type].getSlotLimit() + slots;
+            long newLimit = Math.max(0, Math.min(INVENTORY_SLOT_LIMIT,
+                    inventory[type].getSlotLimit() + slots));
             inventory[type].setSlotLimit(newLimit);
             return newLimit;
         } finally {

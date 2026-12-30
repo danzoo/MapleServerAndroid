@@ -176,7 +176,7 @@ public class ReactorActionManager extends AbstractPlayerInteraction {
                 } else {
                     Item drop;
 
-                    if (ItemConstants.getInventoryType(d.itemId) != InventoryType.EQUIP) {
+                    if (!ItemConstants.isEquipment(d.itemId)) {
                         drop = new Item(d.itemId, (short) 0, (short) 1);
                     } else {
                         drop = ii.randomizeStats((Equip) ii.getEquipById(d.itemId));
@@ -203,7 +203,7 @@ public class ReactorActionManager extends AbstractPlayerInteraction {
                 } else {
                     final Item drop;
 
-                    if (ItemConstants.getInventoryType(d.itemId) != InventoryType.EQUIP) {
+                    if (!ItemConstants.isEquipment(d.itemId)) {
                         drop = new Item(d.itemId, (short) 0, (short) 1);
                     } else {
                         ItemInformationProvider ii = ItemInformationProvider.getInstance();

@@ -171,7 +171,7 @@ public class CashShop {
                 petid = Pet.createPet(itemId);
             }
 
-            if (ItemConstants.getInventoryType(itemId).equals(InventoryType.EQUIP)) {
+            if (ItemConstants.isEquipment(itemId)) {
                 item = ItemInformationProvider.getInstance().getEquipById(itemId);
             } else {
                 item = new Item(itemId, (byte) 0, count, petid);
@@ -374,7 +374,7 @@ public class CashShop {
         boolean isRing;
         Equip equip = null;
         for (Item item : getInventory()) {
-            if (item.getInventoryType().equals(InventoryType.EQUIP)) {
+            if (item instanceof Equip) {
                 equip = (Equip) item;
                 isRing = equip.getRingId() > -1;
             } else {
@@ -464,7 +464,7 @@ public class CashShop {
                         Item item = cItem.toItem();
                         Equip equip = null;
                         item.setGiftFrom(from);
-                        if (item.getInventoryType().equals(InventoryType.EQUIP)) {
+                        if (item instanceof Equip) {
                             equip = (Equip) item;
                             equip.setRingId(ringid);
                             gifts.add(new Pair<>(equip, message));

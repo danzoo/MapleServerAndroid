@@ -625,7 +625,7 @@ public class AbstractPlayerInteraction {
 
             ItemInformationProvider ii = ItemInformationProvider.getInstance();
 
-            if (ItemConstants.getInventoryType(id).equals(InventoryType.EQUIP)) {
+            if (ItemConstants.isEquipment(id)) {
                 item = ii.getEquipById(id);
 
                 if (item != null) {
@@ -654,7 +654,7 @@ public class AbstractPlayerInteraction {
                 c.getPlayer().dropMessage(1, "Your inventory is full. Please remove an item from your " + ItemConstants.getInventoryType(id).name() + " inventory.");
                 return null;
             }
-            if (ItemConstants.getInventoryType(id) == InventoryType.EQUIP) {
+            if (ItemConstants.isEquipment(id)) {
                 if (randomStats) {
                     InventoryManipulator.addFromDrop(c, ii.randomizeStats((Equip) item), false, petId);
                 } else {
@@ -885,7 +885,7 @@ public class AbstractPlayerInteraction {
             cl.sendPacket(PacketCreator.getShowItemGain(id, (short) -possessed, true));
         }
 
-        if (invType == InventoryType.EQUIP) {
+        if (ItemConstants.isEquipment(id)) {
             if (cl.getPlayer().getInventory(InventoryType.EQUIPPED).countById(id) > 0) {
                 InventoryManipulator.removeById(cl, InventoryType.EQUIPPED, id, 1, true, false);
                 cl.sendPacket(PacketCreator.getShowItemGain(id, (short) -1, true));

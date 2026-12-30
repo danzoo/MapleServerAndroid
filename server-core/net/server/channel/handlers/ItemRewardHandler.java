@@ -44,7 +44,7 @@ import java.util.List;
 public final class ItemRewardHandler extends AbstractPacketHandler {
     @Override
     public final void handlePacket(InPacket p, Client c) {
-        byte slot = (byte) p.readShort();
+        short slot = p.readShort();
         int itemId = p.readInt(); // will load from xml I don't care.
 
         Item it = c.getPlayer().getInventory(InventoryType.USE).getItem(slot);   // null check here thanks to Thora
@@ -60,7 +60,7 @@ public final class ItemRewardHandler extends AbstractPacketHandler {
                 break;
             }
             if (Randomizer.nextInt(rewards.getLeft()) < reward.prob) {//Is it even possible to get an item with prob 1?
-                if (ItemConstants.getInventoryType(reward.itemid) == InventoryType.EQUIP) {
+                if (ItemConstants.isEquipment(reward.itemid)) {
                     final Item item = ii.getEquipById(reward.itemid);
                     if (reward.period != -1) {
                         // TODO is this a bug, meant to be 60 * 60 * 1000?
