@@ -52,6 +52,8 @@ android {
                 srcDirs = ['../assets']
             }
         }
+        test {
+        }
     }
 
     defaultConfig {

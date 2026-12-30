@@ -745,12 +745,20 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
         boolean shadowPartner = chr.getBuffEffect(BuffStat.SHADOWPARTNER) != null;
 
+        boolean fixedDamage = false;
         if (ret.skill != 0) {
-            int fixed = ret.getAttackEffect(chr, SkillFactory.getSkill(ret.skill)).getFixDamage();
+            StatEffect attackEffect = ret.getAttackEffect(chr, SkillFactory.getSkill(ret.skill));
+            int fixed = attackEffect != null ? attackEffect.getFixDamage() : 0;
             if (fixed > 0) {
                 calcDmgMax = fixed;
+                fixedDamage = true;
             }
         }
+
+        // Matches the client's remaining_defense: points count triple, 100% still ignores all.
+        final double ignoreDefense =
+                Math.max(0, Math.min(100, chr.getTotalIgnoreDefense())) / 100.0;
+        final double remainingDefense = Math.pow(1.0 - ignoreDefense, 3.0);
         for (int i = 0; i < ret.numAttacked; i++) {
             int oid = p.readInt();
             p.skip(4);
@@ -822,6 +830,13 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                 }
             }
 
+            final int monsterDefense = monster != null
+                    ? (magic ? monster.getStats().getMDDamage() : monster.getStats().getPDDamage())
+                    : 0;
+            final int levelDelta = monster != null
+                    ? Math.max(0, monster.getStats().getLevel() - chr.getLevel())
+                    : 0;
+
             for (int j = 0; j < ret.numDamage; j++) {
                 int damage = p.readInt();
                 long hitDmgMax = calcDmgMax;
@@ -836,6 +851,14 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     if (j >= ret.numDamage / 2) {
                         hitDmgMax *= 0.5;
                     }
+                }
+
+                if (!fixedDamage) {
+                    // Mirror the client's mob defense formula so the cap reflects the same hit.
+                    double defended = magic
+                            ? hitDmgMax - (1.0 + 0.01 * levelDelta) * monsterDefense * remainingDefense * 0.5
+                            : hitDmgMax * (1.0 - 0.01 * levelDelta) - monsterDefense * remainingDefense * 0.5;
+                    hitDmgMax = Math.max(1L, (long) defended);
                 }
 
                 if (ret.skill == Marksman.SNIPE) {

@@ -27,6 +27,7 @@ import constants.game.ExpTable;
 import constants.inventory.ItemConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import server.EquipAffix;
 import server.ItemInformationProvider;
 import tools.PacketCreator;
 import tools.Pair;
@@ -343,7 +344,7 @@ public class Equip extends Item {
                 if (id <= 0) {
                     continue;
                 }
-                affixIds.add(id);
+                affixIds.add(EquipAffix.normalizeId(id));
                 affixValues.add(i < values.length ? values[i] : "");
             } catch (NumberFormatException ignored) {
             }

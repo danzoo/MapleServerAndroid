@@ -1353,6 +1353,10 @@ public class ItemInformationProvider {
     }
 
     public Equip randomizeStats(Equip equip) {
+        return randomizeStats(equip, -1);
+    }
+
+    public Equip randomizeStats(Equip equip, int mobId) {
         equip.setStr(getRandStat(equip.getStr(), 5));
         equip.setDex(getRandStat(equip.getDex(), 5));
         equip.setInt(getRandStat(equip.getInt(), 5));
@@ -1378,12 +1382,9 @@ public class ItemInformationProvider {
         equip.setWeaponMastery(getRandStat(equip.getWeaponMastery(), 5));
         equip.setShelter(getRandStat(equip.getShelter(), 5));
         if (YamlConfig.config.server.USE_EQUIP_AFFIX && equip.getAffixIds().isEmpty()) {
-            int maxAffixes = Math.max(1, YamlConfig.config.server.EQUIP_AFFIX_MAX_COUNT);
-            for (int i = 0; i < maxAffixes; i++) {
-                if (Randomizer.nextDouble() >= YamlConfig.config.server.EQUIP_AFFIX_CHANCE) {
-                    break;
-                }
-                if (EquipAffix.applyRandom(equip) == null) {
+            int affixCount = EquipAffix.rollCount(EquipAffix.weightsForMob(mobId));
+            for (int i = 0; i < affixCount; i++) {
+                if (EquipAffix.applyRandom(equip, mobId) == null) {
                     break;
                 }
             }

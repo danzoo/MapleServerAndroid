@@ -5,13 +5,6 @@ import java.util.Map;
 
 public class ServerConfig {
 
-    //Database Configuration
-    public String DB_URL_FORMAT;
-    public String DB_HOST;
-    public String DB_USER;
-    public String DB_PASS;
-    public int INIT_CONNECTION_POOL_TIMEOUT;
-
     //Login Configuration
     public int WORLDS;
     public int WLDLIST_SIZE;
@@ -57,7 +50,6 @@ public class ServerConfig {
     public volatile String HOST6;
     public volatile String LANHOST6;
     public String LOCALHOST6;
-    public boolean GMSERVER;
 
     //Other configuration
     public boolean SHUTDOWNHOOK;
@@ -100,13 +92,11 @@ public class ServerConfig {
     public boolean USE_ENFORCE_HPMP_SWAP;
     public boolean USE_ENFORCE_MOB_LEVEL_RANGE;
     public boolean USE_ENFORCE_JOB_LEVEL_RANGE;
-    public boolean USE_ENFORCE_JOB_SP_RANGE;
     public boolean USE_ENFORCE_ITEM_SUGGESTION;
     public boolean USE_ENFORCE_UNMERCHABLE_CASH;
     public boolean USE_ENFORCE_UNMERCHABLE_PET;
     public boolean USE_ENFORCE_MERCHANT_SAVE;
     public boolean USE_ENFORCE_MDOOR_POSITION;
-    public boolean USE_SPAWN_CLEAN_MDOOR;
     public boolean USE_SPAWN_RELEVANT_LOOT;
     public boolean USE_ERASE_PERMIT_ON_OPENSHOP;
     public boolean USE_ERASE_UNTRADEABLE_DROP;
@@ -168,7 +158,6 @@ public class ServerConfig {
     public int MAX_EVENT_LEVELS;
     public long BLOCK_NPC_RACE_CONDT;
     public int TOT_MOB_QUEST_REQUIREMENT;
-    public int MOB_REACTOR_REFRESH_TIME;
     public int PARTY_SEARCH_REENTRY_LIMIT;
     public long NAME_CHANGE_COOLDOWN;
     public long WORLD_TRANSFER_COOLDOWN = NAME_CHANGE_COOLDOWN;//Cooldown for world tranfers, default is same as name change (30 days).
@@ -178,7 +167,6 @@ public class ServerConfig {
     public int ITEM_EXPIRE_TIME;
     public int KITE_EXPIRE_TIME;
     public int ITEM_MONITOR_TIME;
-    public int LOCK_MONITOR_TIME;
 
     //Map Monitor Configuration
     public int ITEM_EXPIRE_CHECK;
@@ -247,8 +235,6 @@ public class ServerConfig {
 
     //Equipment Configuration
     public boolean USE_EQUIP_AFFIX = true;
-    public double EQUIP_AFFIX_CHANCE = 0.25;
-    public int EQUIP_AFFIX_MAX_COUNT = 3;
     public boolean USE_EQUIPMNT_LVLUP_SLOTS;
     public boolean USE_EQUIPMNT_LVLUP_POWER;
     public boolean USE_EQUIPMNT_LVLUP_CASH;
@@ -272,7 +258,6 @@ public class ServerConfig {
 
     //Pet Auto-Pot Configuration
     public boolean USE_COMPULSORY_AUTOPOT;
-    public boolean USE_EQUIPS_ON_AUTOPOT;
     public double PET_AUTOHP_RATIO;
     public double PET_AUTOMP_RATIO;
 

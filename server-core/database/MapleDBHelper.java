@@ -1,12 +1,15 @@
 package database;
 
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import net.server.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import server.EquipAffix;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 
 public class MapleDBHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "cosmic";
@@ -40,6 +43,69 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         migrateEquipAffix();
         migrateEquipCriticalStats();
         migrateEquipDetailStats();
+        migrateEquipAffixTables();
+        migrateEquipAffixStatLabels();
+        EquipAffix.loadFromDatabase(getWritableDatabase());
+    }
+
+    private void migrateEquipAffixStatLabels() {
+        SQLiteDatabase db = getWritableDatabase();
+        if (!tableExists(db, "equip_affix_bonuses")) {
+            return;
+        }
+        db.execSQL("UPDATE equip_affix_bonuses SET stat = '力量' WHERE stat = 'STR'");
+        db.execSQL("UPDATE equip_affix_bonuses SET stat = '敏捷' WHERE stat = 'DEX'");
+        db.execSQL("UPDATE equip_affix_bonuses SET stat = '智力' WHERE stat = 'INT'");
+        db.execSQL("UPDATE equip_affix_bonuses SET stat = '幸运' WHERE stat = 'LUK'");
+    }
+
+    private void migrateEquipAffixTables() {
+        SQLiteDatabase db = getWritableDatabase();
+        if (tableExists(db, "equip_affix_affixes")) {
+            return;
+        }
+        db.beginTransaction();
+        try {
+            runSqlAsset(db, "sql/equip_affix_init.sql");
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    private boolean tableExists(SQLiteDatabase db, String tableName) {
+        try (Cursor cursor = db.rawQuery(
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?", new String[]{tableName})) {
+            return cursor.moveToFirst();
+        }
+    }
+
+    private void runSqlAsset(SQLiteDatabase db, String assetPath) {
+        try (InputStream in = Server.getInstance().getContext().getAssets().open(assetPath);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            StringBuilder statement = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("--")) {
+                    continue;
+                }
+                statement.append(line).append('\n');
+                if (trimmed.endsWith(";")) {
+                    int end = statement.length() - 2;
+                    while (end >= 0 && Character.isWhitespace(statement.charAt(end))) {
+                        end--;
+                    }
+                    db.execSQL(statement.substring(0, end).toString());
+                    statement.setLength(0);
+                }
+            }
+            if (!statement.toString().trim().isEmpty()) {
+                db.execSQL(statement.toString().trim());
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to read SQL asset: " + assetPath, e);
+        }
     }
 
     private void migrateEquipDetailStats() {

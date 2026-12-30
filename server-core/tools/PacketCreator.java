@@ -481,19 +481,19 @@ public class PacketCreator {
     private static void addAffixInfo(OutPacket p, Equip equip) {
         List<Integer> affixIds = equip.getAffixIds();
         List<String> affixValues = equip.getAffixValues();
-        List<Integer> validIds = new ArrayList<>();
-        List<String> validValues = new ArrayList<>();
+        List<Integer> order = new ArrayList<>();
         for (int i = 0; i < affixIds.size(); i++) {
             if (EquipAffix.byId(affixIds.get(i)) != null) {
-                validIds.add(affixIds.get(i));
-                validValues.add(i < affixValues.size() ? affixValues.get(i) : "");
+                order.add(i);
             }
         }
-        p.writeByte(validIds.size());
-        for (int i = 0; i < validIds.size(); i++) {
-            EquipAffix affix = EquipAffix.byId(validIds.get(i));
+        order.sort(Comparator.comparingInt(i -> affixIds.get(i)));
+        p.writeByte(order.size());
+        for (int index : order) {
+            EquipAffix affix = EquipAffix.byId(affixIds.get(index));
+            String values = index < affixValues.size() ? affixValues.get(index) : "";
             List<EquipAffix.Bonus> bonuses = affix.getBonuses();
-            int[] rolled = parseAffixValues(validValues.get(i), bonuses.size());
+            int[] rolled = parseAffixValues(values, bonuses.size());
             p.writeString(affix.getName());
             p.writeByte(bonuses.size());
             for (int j = 0; j < bonuses.size(); j++) {

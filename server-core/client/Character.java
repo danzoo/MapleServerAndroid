@@ -5837,6 +5837,16 @@ public class Character extends AbstractCharacterObject {
         return localwatk;
     }
 
+    public int getTotalIgnoreDefense() {
+        int total = 0;
+        for (Item item : getInventory(InventoryType.EQUIPPED)) {
+            if (item instanceof Equip equip) {
+                total += equip.getIgnoreDefense();
+            }
+        }
+        return total;
+    }
+
     /**
      * Make the given USE stack the projectile the player picked with 使用. Only a claw, bow or
      * crossbow wearer can choose the matching ammo; a star stays unused until its level gate is

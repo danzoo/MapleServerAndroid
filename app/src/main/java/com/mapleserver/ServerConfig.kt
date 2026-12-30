@@ -39,18 +39,6 @@ data class WorldProperties(
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class ServerConfiguration(
-    // Database Configuration
-    @JsonProperty("DB_URL_FORMAT")
-    var DB_URL_FORMAT: String,
-    @JsonProperty("DB_HOST")
-    var DB_HOST: String,
-    @JsonProperty("DB_USER")
-    var DB_USER: String,
-    @JsonProperty("DB_PASS")
-    var DB_PASS: String,
-    @JsonProperty("INIT_CONNECTION_POOL_TIMEOUT")
-    var INIT_CONNECTION_POOL_TIMEOUT: Int,
-
     // Login Configuration
     @JsonProperty("WORLDS")
     var WORLDS: Int,
@@ -112,8 +100,6 @@ data class ServerConfiguration(
     var LANHOST6: String? = null,
     @JsonProperty("LOCALHOST6")
     var LOCALHOST6: String? = null,
-    @JsonProperty("GMSERVER")
-    var GMSERVER: Boolean,
 
     // Other configuration
     @JsonProperty("SHUTDOWNHOOK")
@@ -219,9 +205,6 @@ data class ServerConfiguration(
     @JsonProperty("USE_ENFORCE_JOB_LEVEL_RANGE")
     var USE_ENFORCE_JOB_LEVEL_RANGE: Boolean,
 
-    @JsonProperty("USE_ENFORCE_JOB_SP_RANGE")
-    var USE_ENFORCE_JOB_SP_RANGE: Boolean,
-
     @JsonProperty("USE_ENFORCE_ITEM_SUGGESTION")
     var USE_ENFORCE_ITEM_SUGGESTION: Boolean,
 
@@ -236,9 +219,6 @@ data class ServerConfiguration(
 
     @JsonProperty("USE_ENFORCE_MDOOR_POSITION")
     var USE_ENFORCE_MDOOR_POSITION: Boolean,
-
-    @JsonProperty("USE_SPAWN_CLEAN_MDOOR")
-    var USE_SPAWN_CLEAN_MDOOR: Boolean,
 
     @JsonProperty("USE_SPAWN_RELEVANT_LOOT")
     var USE_SPAWN_RELEVANT_LOOT: Boolean,
@@ -355,8 +335,6 @@ data class ServerConfiguration(
     var BLOCK_NPC_RACE_CONDT: Int,
     @JsonProperty("TOT_MOB_QUEST_REQUIREMENT")
     var TOT_MOB_QUEST_REQUIREMENT: Int,
-    @JsonProperty("MOB_REACTOR_REFRESH_TIME")
-    var MOB_REACTOR_REFRESH_TIME: Int,
     @JsonProperty("PARTY_SEARCH_REENTRY_LIMIT")
     var PARTY_SEARCH_REENTRY_LIMIT: Int,
     @JsonProperty("NAME_CHANGE_COOLDOWN")
@@ -373,8 +351,6 @@ data class ServerConfiguration(
     var KITE_EXPIRE_TIME: Long,
     @JsonProperty("ITEM_MONITOR_TIME")
     var ITEM_MONITOR_TIME: Long,
-    @JsonProperty("LOCK_MONITOR_TIME")
-    var LOCK_MONITOR_TIME: Long,
 
     // Map Monitor Configuration
     @JsonProperty("ITEM_EXPIRE_CHECK")
@@ -515,8 +491,6 @@ data class ServerConfiguration(
     // Pet Auto-Pot Configuration
     @JsonProperty("USE_COMPULSORY_AUTOPOT")
     var USE_COMPULSORY_AUTOPOT: Boolean,
-    @JsonProperty("USE_EQUIPS_ON_AUTOPOT")
-    var USE_EQUIPS_ON_AUTOPOT: Boolean,
     @JsonProperty("PET_AUTOHP_RATIO")
     var PET_AUTOHP_RATIO: Double,
     @JsonProperty("PET_AUTOMP_RATIO")

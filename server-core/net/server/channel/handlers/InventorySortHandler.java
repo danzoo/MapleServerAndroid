@@ -334,7 +334,17 @@ public final class InventorySortHandler extends AbstractPacketHandler {
             inventory.unlockInventory();
         }
 
-        c.sendPacket(PacketCreator.modifyInventory(true, mods));
+        // Each sort carries 2*N modifications (every stack removed, then re-added) and the count
+        // on the wire is one signed byte: a tab with 64+ stacks would overflow it and the client
+        // would read a negative count and drop every modification, leaving the sort with no effect.
+        final int modsPerPacket = 127;
+        for (int start = 0; start < mods.size(); start += modsPerPacket) {
+            int end = Math.min(start + modsPerPacket, mods.size());
+            c.sendPacket(PacketCreator.modifyInventory(true, mods.subList(start, end)));
+        }
+        if (mods.isEmpty()) {
+            c.sendPacket(PacketCreator.modifyInventory(true, mods));
+        }
         c.sendPacket(PacketCreator.finishedSort2(invType));
         c.sendPacket(PacketCreator.enableActions());
     }
