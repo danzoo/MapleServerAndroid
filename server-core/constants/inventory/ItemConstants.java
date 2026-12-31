@@ -48,6 +48,8 @@ public final class ItemConstants {
     public final static short PET_COME = 0x80;
     public final static short ACCOUNT_SHARING = 0x100;
     public final static short MERGE_UNTRADEABLE = 0x200;
+    // Marks a pet functional equip (1812xxx) as active while it stays in its bag tab.
+    public final static short PET_ACTIVE = 0x400;
 
     public final static boolean EXPIRING_ITEMS = true;
     public final static Set<Integer> permanentItemids = new HashSet<>();
@@ -258,6 +260,13 @@ public final class ItemConstants {
 
     public static boolean isEquipment(int itemId) {
         return itemId < 2000000 && itemId != 0;
+    }
+
+    // Pet functional items (magnet, pickup pouch, auto pot packs, wing boots, telescope, magic
+    // scale, item ignore) stay in the bag while active and apply to every pet, unlike the
+    // appearance pieces that are worn in the pet equip slots.
+    public static boolean isPetFunctionalEquip(int itemId) {
+        return itemId / 10000 == 181;
     }
 
     public static boolean isFishingChair(int itemId) {

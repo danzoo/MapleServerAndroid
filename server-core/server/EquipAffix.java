@@ -41,19 +41,19 @@ public final class EquipAffix {
         ONE_HANDED_SWORD("单手剑"),
         ONE_HANDED_AXE("单手斧"),
         ONE_HANDED_BLUNT("单手钝器"),
-        DAGGER("短剑"),
+        DAGGER("匕首"),
         WAND("短杖"),
         STAFF("长杖"),
         TWO_HANDED_SWORD("双手剑"),
         TWO_HANDED_AXE("双手斧"),
         TWO_HANDED_BLUNT("双手钝器"),
         SPEAR("长枪"),
-        POLEARM("矛"),
+        POLEARM("长矛"),
         BOW("弓"),
         CROSSBOW("弩"),
         CLAW("拳套"),
         KNUCKLE("指虎"),
-        GUN("短枪");
+        GUN("火枪");
 
         private final String label;
 

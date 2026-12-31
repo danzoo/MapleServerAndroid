@@ -545,6 +545,20 @@ public class InventoryManipulator {
         Inventory eqpdInv = chr.getInventory(InventoryType.EQUIPPED);
 
         Item sourceItem = srcInv.getItem(src);
+        if (sourceItem instanceof Equip petFunctional
+                && ItemConstants.isPetFunctionalEquip(petFunctional.getItemId())) {
+            // Functional pet items toggle in place: the item stays in the bag and the active flag
+            // decides whether every pet may use it.
+            short flag = petFunctional.getFlag();
+            boolean active = (flag & ItemConstants.PET_ACTIVE) == 0;
+            petFunctional.setFlag((short) (active
+                    ? (flag | ItemConstants.PET_ACTIVE)
+                    : (flag & ~ItemConstants.PET_ACTIVE)));
+            chr.refreshPetFunctionalEquips();
+            c.sendPacket(PacketCreator.modifyInventory(true,
+                    Collections.singletonList(new ModifyInventory(4, petFunctional))));
+            return;
+        }
         if (!(sourceItem instanceof Equip source) || !ii.canWearEquipment(chr, source, dst)) {
             c.sendPacket(PacketCreator.enableActions());
             return;

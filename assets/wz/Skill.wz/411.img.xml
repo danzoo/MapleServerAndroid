@@ -3180,6 +3180,7 @@
           <vector name="rb" x="-30" y="10"/>
         </imgdir>
       </imgdir>
+      <int name="weapon" value="47"/>
     </imgdir>
     <imgdir name="4111006">
       <canvas name="icon" width="32" height="32">

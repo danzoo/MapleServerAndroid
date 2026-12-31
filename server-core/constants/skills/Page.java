@@ -27,8 +27,7 @@ package constants.skills;
 public class Page {
     public static final int SWORD_MASTERY = 10000;
     public static final int BW_MASTERY = 1200001;
-    public static final int FINAL_ATTACK_SWORD = 10003;
-    public static final int FINAL_ATTACK_BW = 1200003;
+    public static final int FINAL_ATTACK = 10003;
     public static final int SWORD_BOOSTER = 11004;
     public static final int BW_BOOSTER = 1201005;
     public static final int THREATEN = 1201006;

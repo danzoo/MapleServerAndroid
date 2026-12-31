@@ -14,7 +14,7 @@ public final class SharedSkillIds {
         ENTRIES.put(10000, new int[] { 110, 120 });  // 精准剑
         ENTRIES.put(10001, new int[] { 111, 121 });  // 魔力恢复
         ENTRIES.put(10002, new int[] { 111, 121 });  // 盾防精通
-        ENTRIES.put(10003, new int[] { 110, 120 });  // 终极剑
+        ENTRIES.put(10003, new int[] { 110, 120 });  // 终极武装
         ENTRIES.put(10004, new int[] { 112, 122, 132 });  // 阿基里斯, 4th job
         ENTRIES.put(10005, new int[] { 112, 122 });  // 寒冰掌, 4th job
         ENTRIES.put(11001, new int[] { 112, 122, 132 });  // 磁石, 4th job

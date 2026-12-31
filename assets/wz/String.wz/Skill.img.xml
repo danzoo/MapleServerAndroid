@@ -467,40 +467,6 @@
     <string name="h9" value="斧系列武器的熟练度+35%，命中率+9                    "/>
     <string name="name" value="精准斧"/>
   </imgdir>
-  <imgdir name="1100003">
-    <string name="desc" value="[最高等级 : 30]\n第一次攻击后发动连续攻击\n(必须装备单手斧，双手斧)\n必需技能 : #c精准斧等级3以上#"/>
-    <string name="h1" value="出现概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="出现概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="出现概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="出现概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="出现概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="出现概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="出现概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="出现概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="出现概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="出现概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="出现概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="出现概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="出现概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="出现概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="出现概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="出现概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="出现概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="出现概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="出现概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="出现概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="出现概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="出现概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="出现概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="出现概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="出现概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="出现概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="出现概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="出现概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="出现概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="出现概率18%，发挥145%的最终攻击                    "/>
-    <string name="name" value="终极斧"/>
-  </imgdir>
   <imgdir name="1101005">
     <string name="desc" value="[最高等级 : 20]\n攻击速度提升两个等级\n(装备单手斧，双手斧）\n必需技能：#c精准斧等级5以上#"/>
     <string name="h1" value="消耗HP29和MP29, 持续10秒                    "/>
@@ -908,40 +874,6 @@
     <string name="h8" value="钝器系列武器的熟练度+30%，命中率+8                    "/>
     <string name="h9" value="钝器系列武器的熟练度+35%，命中率+9                    "/>
     <string name="name" value="精准钝器"/>
-  </imgdir>
-  <imgdir name="1200003">
-    <string name="desc" value="[最高等级 : 30]\n第一次攻击后发动连续攻击\n(必须装备单手钝器或双手钝器)\n必需技能: #c精准钝器等级3以上#"/>
-    <string name="h1" value="概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="概率18%，发挥145%的最终攻击                    "/>
-    <string name="name" value="终极钝器"/>
   </imgdir>
   <imgdir name="1201005">
     <string name="desc" value="[最高等级 : 20]\n攻击速度提升两个等级\n(必须装备单手钝器或双手钝器)\n必需技能: #c精准钝器等级5#"/>
@@ -1448,72 +1380,38 @@
     <string name="name" value="精准矛"/>
   </imgdir>
   <imgdir name="1300002">
-    <string name="desc" value="[最高等级 : 30]\n第一次攻击后发动连续攻击\n(必须装备枪)\n必需技能: #c精准枪等级3以上#"/>
-    <string name="h1" value="出现概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="出现概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="出现概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="出现概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="出现概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="出现概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="出现概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="出现概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="出现概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="出现概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="出现概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="出现概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="出现概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="出现概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="出现概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="出现概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="出现概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="出现概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="出现概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="出现概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="出现概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="出现概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="出现概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="出现概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="出现概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="出现概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="出现概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="出现概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="出现概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="出现概率18%，发挥145%的最终攻击                    "/>
-    <string name="name" value="终极枪"/>
-  </imgdir>
-  <imgdir name="1300003">
-    <string name="desc" value="[最高等级 : 30]\n第一次攻击后发动连续攻击\n(必须装备矛)\n必需技能: #c精准矛等级3以上#"/>
-    <string name="h1" value="出现概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="出现概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="出现概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="出现概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="出现概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="出现概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="出现概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="出现概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="出现概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="出现概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="出现概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="出现概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="出现概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="出现概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="出现概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="出现概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="出现概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="出现概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="出现概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="出现概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="出现概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="出现概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="出现概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="出现概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="出现概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="出现概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="出现概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="出现概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="出现概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="出现概率18%，发挥145%的最终攻击                    "/>
-    <string name="name" value="终极矛"/>
+    <string name="desc" value="[最高等级 : 30]\n最终伤害增加\n(必须装备长枪或长矛)"/>
+    <string name="h1" value="最终伤害增加1%                    "/>
+    <string name="h10" value="最终伤害增加10%                    "/>
+    <string name="h11" value="最终伤害增加11%                    "/>
+    <string name="h12" value="最终伤害增加12%                    "/>
+    <string name="h13" value="最终伤害增加13%                    "/>
+    <string name="h14" value="最终伤害增加14%                    "/>
+    <string name="h15" value="最终伤害增加15%                    "/>
+    <string name="h16" value="最终伤害增加16%                    "/>
+    <string name="h17" value="最终伤害增加17%                    "/>
+    <string name="h18" value="最终伤害增加18%                    "/>
+    <string name="h19" value="最终伤害增加19%                    "/>
+    <string name="h2" value="最终伤害增加2%                    "/>
+    <string name="h20" value="最终伤害增加20%                    "/>
+    <string name="h21" value="最终伤害增加21%                    "/>
+    <string name="h22" value="最终伤害增加22%                    "/>
+    <string name="h23" value="最终伤害增加23%                    "/>
+    <string name="h24" value="最终伤害增加24%                    "/>
+    <string name="h25" value="最终伤害增加25%                    "/>
+    <string name="h26" value="最终伤害增加26%                    "/>
+    <string name="h27" value="最终伤害增加27%                    "/>
+    <string name="h28" value="最终伤害增加28%                    "/>
+    <string name="h29" value="最终伤害增加29%                    "/>
+    <string name="h3" value="最终伤害增加3%                    "/>
+    <string name="h30" value="最终伤害增加30%                    "/>
+    <string name="h4" value="最终伤害增加4%                    "/>
+    <string name="h5" value="最终伤害增加5%                    "/>
+    <string name="h6" value="最终伤害增加6%                    "/>
+    <string name="h7" value="最终伤害增加7%                    "/>
+    <string name="h8" value="最终伤害增加8%                    "/>
+    <string name="h9" value="最终伤害增加9%                    "/>
+    <string name="name" value="终极长兵"/>
   </imgdir>
   <imgdir name="1301004">
     <string name="desc" value="[最高等级 : 20]\n攻击速度提升两个等级\n(必须装备枪)\n必需技能: #c精准枪等级5以上#"/>
@@ -3374,9 +3272,7 @@
     <string name="name" value="精准箭"/>
   </imgdir>
   <imgdir name="3000001">
-    <string name="desc" value="[最高等级 : 20]
-永久增加暴击率和暴击伤害(装备弓弩类武器)
-必需技能 : #c精准箭等级3以上#"/>
+    <string name="desc" value="[最高等级 : 20]&amp;#x0A;永久增加暴击率和暴击伤害(装备弓弩类武器)&amp;#x0A;必需技能 : #c精准箭等级3以上#"/>
     <string name="h1" value="暴击率增加21%，暴击伤害增加13%"/>
     <string name="h10" value="暴击率增加30%，暴击伤害增加40%"/>
     <string name="h11" value="暴击率增加31%，暴击伤害增加43%"/>
@@ -3484,37 +3380,37 @@
     <string name="name" value="精准弓"/>
   </imgdir>
   <imgdir name="3100001">
-    <string name="desc" value="[最高等级 : 30]\n使用攻击技能后一定几率发动连续攻击\n（必须装备弓）.\n必要技能 : #c精准弓３级以上#"/>
-    <string name="h1" value="出现概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="出现概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="出现概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="出现概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="出现概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="出现概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="出现概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="出现概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="出现概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="出现概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="出现概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="出现概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="出现概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="出现概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="出现概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="出现概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="出现概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="出现概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="出现概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="出现概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="出现概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="出现概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="出现概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="出现概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="出现概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="出现概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="出现概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="出现概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="出现概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="出现概率18%，发挥145%的最终攻击                    "/>
+    <string name="desc" value="[最高等级 : 30]\n最终伤害增加\n（必须装备弓）.\n必要技能 : #c精准弓３级以上#"/>
+    <string name="h1" value="最终伤害增加1%                    "/>
+    <string name="h10" value="最终伤害增加10%                    "/>
+    <string name="h11" value="最终伤害增加11%                    "/>
+    <string name="h12" value="最终伤害增加12%                    "/>
+    <string name="h13" value="最终伤害增加13%                    "/>
+    <string name="h14" value="最终伤害增加14%                    "/>
+    <string name="h15" value="最终伤害增加15%                    "/>
+    <string name="h16" value="最终伤害增加16%                    "/>
+    <string name="h17" value="最终伤害增加17%                    "/>
+    <string name="h18" value="最终伤害增加18%                    "/>
+    <string name="h19" value="最终伤害增加19%                    "/>
+    <string name="h2" value="最终伤害增加2%                    "/>
+    <string name="h20" value="最终伤害增加20%                    "/>
+    <string name="h21" value="最终伤害增加21%                    "/>
+    <string name="h22" value="最终伤害增加22%                    "/>
+    <string name="h23" value="最终伤害增加23%                    "/>
+    <string name="h24" value="最终伤害增加24%                    "/>
+    <string name="h25" value="最终伤害增加25%                    "/>
+    <string name="h26" value="最终伤害增加26%                    "/>
+    <string name="h27" value="最终伤害增加27%                    "/>
+    <string name="h28" value="最终伤害增加28%                    "/>
+    <string name="h29" value="最终伤害增加29%                    "/>
+    <string name="h3" value="最终伤害增加3%                    "/>
+    <string name="h30" value="最终伤害增加30%                    "/>
+    <string name="h4" value="最终伤害增加4%                    "/>
+    <string name="h5" value="最终伤害增加5%                    "/>
+    <string name="h6" value="最终伤害增加6%                    "/>
+    <string name="h7" value="最终伤害增加7%                    "/>
+    <string name="h8" value="最终伤害增加8%                    "/>
+    <string name="h9" value="最终伤害增加9%                    "/>
     <string name="name" value="终极弓"/>
   </imgdir>
   <imgdir name="3101002">
@@ -3916,37 +3812,37 @@
     <string name="name" value="精准弩"/>
   </imgdir>
   <imgdir name="3200001">
-    <string name="desc" value="[最高等级 : 30]\n第一次攻击后发动连续攻击\n(必须装备弩)\n必需技能 : #c精准弩等级3以上#"/>
-    <string name="h1" value="出现概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="出现概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="出现概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="出现概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="出现概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="出现概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="出现概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="出现概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="出现概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="出现概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="出现概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="出现概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="出现概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="出现概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="出现概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="出现概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="出现概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="出现概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="出现概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="出现概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="出现概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="出现概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="出现概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="出现概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="出现概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="出现概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="出现概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="出现概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="出现概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="出现概率18%，发挥145%的最终攻击                    "/>
+    <string name="desc" value="[最高等级 : 30]\n最终伤害增加\n(必须装备弩)\n必需技能 : #c精准弩等级3以上#"/>
+    <string name="h1" value="最终伤害增加1%                    "/>
+    <string name="h10" value="最终伤害增加10%                    "/>
+    <string name="h11" value="最终伤害增加11%                    "/>
+    <string name="h12" value="最终伤害增加12%                    "/>
+    <string name="h13" value="最终伤害增加13%                    "/>
+    <string name="h14" value="最终伤害增加14%                    "/>
+    <string name="h15" value="最终伤害增加15%                    "/>
+    <string name="h16" value="最终伤害增加16%                    "/>
+    <string name="h17" value="最终伤害增加17%                    "/>
+    <string name="h18" value="最终伤害增加18%                    "/>
+    <string name="h19" value="最终伤害增加19%                    "/>
+    <string name="h2" value="最终伤害增加2%                    "/>
+    <string name="h20" value="最终伤害增加20%                    "/>
+    <string name="h21" value="最终伤害增加21%                    "/>
+    <string name="h22" value="最终伤害增加22%                    "/>
+    <string name="h23" value="最终伤害增加23%                    "/>
+    <string name="h24" value="最终伤害增加24%                    "/>
+    <string name="h25" value="最终伤害增加25%                    "/>
+    <string name="h26" value="最终伤害增加26%                    "/>
+    <string name="h27" value="最终伤害增加27%                    "/>
+    <string name="h28" value="最终伤害增加28%                    "/>
+    <string name="h29" value="最终伤害增加29%                    "/>
+    <string name="h3" value="最终伤害增加3%                    "/>
+    <string name="h30" value="最终伤害增加30%                    "/>
+    <string name="h4" value="最终伤害增加4%                    "/>
+    <string name="h5" value="最终伤害增加5%                    "/>
+    <string name="h6" value="最终伤害增加6%                    "/>
+    <string name="h7" value="最终伤害增加7%                    "/>
+    <string name="h8" value="最终伤害增加8%                    "/>
+    <string name="h9" value="最终伤害增加9%                    "/>
     <string name="name" value="终极弩"/>
   </imgdir>
   <imgdir name="3201002">
@@ -6823,38 +6719,38 @@
     <string name="name" value="盾防精通"/>
   </imgdir>
   <imgdir name="10003">
-    <string name="desc" value="[最高等级 : 30]\n第一次攻击后发动连续攻击\n(必须装备单手剑或双手剑)\n必需技能 : #c精准剑等级3以上#"/>
-    <string name="h1" value="出现概率2%，发挥105%的最终攻击                    "/>
-    <string name="h10" value="出现概率20%，发挥150%的最终攻击                    "/>
-    <string name="h11" value="出现概率22%，发挥155%的最终攻击                    "/>
-    <string name="h12" value="出现概率24%，发挥160%的最终攻击                    "/>
-    <string name="h13" value="出现概率26%，发挥165%的最终攻击                    "/>
-    <string name="h14" value="出现概率28%，发挥170%的最终攻击                    "/>
-    <string name="h15" value="出现概率30%，发挥175%的最终攻击                    "/>
-    <string name="h16" value="出现概率32%，发挥180%的最终攻击                    "/>
-    <string name="h17" value="出现概率34%，发挥185%的最终攻击                    "/>
-    <string name="h18" value="出现概率36%，发挥190%的最终攻击                    "/>
-    <string name="h19" value="出现概率38%，发挥195%的最终攻击                    "/>
-    <string name="h2" value="出现概率4%，发挥110%的最终攻击                    "/>
-    <string name="h20" value="出现概率40%，发挥200%的最终攻击                    "/>
-    <string name="h21" value="出现概率42%，发挥205%的最终攻击                    "/>
-    <string name="h22" value="出现概率44%，发挥210%的最终攻击                    "/>
-    <string name="h23" value="出现概率46%，发挥215%的最终攻击                    "/>
-    <string name="h24" value="出现概率48%，发挥220%的最终攻击                    "/>
-    <string name="h25" value="出现概率50%，发挥225%的最终攻击                    "/>
-    <string name="h26" value="出现概率52%，发挥230%的最终攻击                    "/>
-    <string name="h27" value="出现概率54%，发挥235%的最终攻击                    "/>
-    <string name="h28" value="出现概率56%，发挥240%的最终攻击                    "/>
-    <string name="h29" value="出现概率58%，发挥245%的最终攻击                    "/>
-    <string name="h3" value="出现概率6%，发挥115%的最终攻击                    "/>
-    <string name="h30" value="出现概率60%，发挥250%的最终攻击                    "/>
-    <string name="h4" value="出现概率8%，发挥120%的最终攻击                    "/>
-    <string name="h5" value="出现概率10%，发挥125%的最终攻击                    "/>
-    <string name="h6" value="出现概率12%，发挥130%的最终攻击                    "/>
-    <string name="h7" value="出现概率14%，发挥135%的最终攻击                    "/>
-    <string name="h8" value="出现概率16%，发挥140%的最终攻击                    "/>
-    <string name="h9" value="出现概率18%，发挥145%的最终攻击                    "/>
-    <string name="name" value="终极剑"/>
+    <string name="desc" value="[最高等级 : 30]\n最终伤害增加\n(必须装备单手剑、双手剑、单手斧、双手斧、单手钝器或双手钝器)"/>
+    <string name="h1" value="最终伤害增加1%                    "/>
+    <string name="h10" value="最终伤害增加10%                    "/>
+    <string name="h11" value="最终伤害增加11%                    "/>
+    <string name="h12" value="最终伤害增加12%                    "/>
+    <string name="h13" value="最终伤害增加13%                    "/>
+    <string name="h14" value="最终伤害增加14%                    "/>
+    <string name="h15" value="最终伤害增加15%                    "/>
+    <string name="h16" value="最终伤害增加16%                    "/>
+    <string name="h17" value="最终伤害增加17%                    "/>
+    <string name="h18" value="最终伤害增加18%                    "/>
+    <string name="h19" value="最终伤害增加19%                    "/>
+    <string name="h2" value="最终伤害增加2%                    "/>
+    <string name="h20" value="最终伤害增加20%                    "/>
+    <string name="h21" value="最终伤害增加21%                    "/>
+    <string name="h22" value="最终伤害增加22%                    "/>
+    <string name="h23" value="最终伤害增加23%                    "/>
+    <string name="h24" value="最终伤害增加24%                    "/>
+    <string name="h25" value="最终伤害增加25%                    "/>
+    <string name="h26" value="最终伤害增加26%                    "/>
+    <string name="h27" value="最终伤害增加27%                    "/>
+    <string name="h28" value="最终伤害增加28%                    "/>
+    <string name="h29" value="最终伤害增加29%                    "/>
+    <string name="h3" value="最终伤害增加3%                    "/>
+    <string name="h30" value="最终伤害增加30%                    "/>
+    <string name="h4" value="最终伤害增加4%                    "/>
+    <string name="h5" value="最终伤害增加5%                    "/>
+    <string name="h6" value="最终伤害增加6%                    "/>
+    <string name="h7" value="最终伤害增加7%                    "/>
+    <string name="h8" value="最终伤害增加8%                    "/>
+    <string name="h9" value="最终伤害增加9%                    "/>
+    <string name="name" value="终极武装"/>
   </imgdir>
   <imgdir name="10004">
     <string name="desc" value="永久强化盔甲,减弱伤害值."/>

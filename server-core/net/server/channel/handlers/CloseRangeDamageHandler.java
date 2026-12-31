@@ -71,6 +71,10 @@ public final class CloseRangeDamageHandler extends AbstractDealDamageHandler {
             c.sendPacket(PacketCreator.enableActions());
             return;
         }
+        if (attack.skill == DragonKnight.DRAGON_ROAR && chr.getHp() * 2 <= chr.getCurrentMaxHp()) {
+            c.sendPacket(PacketCreator.enableActions());
+            return;
+        }
         if (chr.isSkillBlockedByTransformation(attack.skill)) {
             c.sendPacket(PacketCreator.enableActions());
             return;

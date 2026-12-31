@@ -7944,8 +7944,23 @@ public class Character extends AbstractCharacterObject {
                     if (!storedTab.equals(InventoryType.EQUIPPED)) {
                         storedTab = item.getLeft().getInventoryType();
                     }
-                    ret.getInventory(storedTab).addItemFromDB(item.getLeft());
                     Item itemz = item.getLeft();
+
+                    // Pet functional equips (1812xxx) used to be saved in the pet equip slots; move
+                    // those back into the cash bag as active so they stay framed in the bag. Items
+                    // already in a bag keep their saved active flag (the player may have unequipped them).
+                    if (itemz instanceof Equip && ItemConstants.isPetFunctionalEquip(itemz.getItemId())
+                            && storedTab.equals(InventoryType.EQUIPPED)) {
+                        itemz.setFlag((short) (itemz.getFlag() | ItemConstants.PET_ACTIVE));
+                        Inventory cashInv = ret.getInventory(InventoryType.CASH);
+                        short freeSlot = cashInv.getNextFreeSlot();
+                        if (freeSlot != -1) {
+                            itemz.setPosition(freeSlot);
+                            storedTab = InventoryType.CASH;
+                        }
+                    }
+
+                    ret.getInventory(storedTab).addItemFromDB(itemz);
                     if (itemz.getPetId() > -1) {
                         Pet pet = itemz.getPet();
                         if (pet != null && pet.isSummoned()) {
@@ -7966,6 +7981,8 @@ public class Character extends AbstractCharacterObject {
                         }
                     }
                 }
+
+                ret.refreshPetFunctionalEquips();
 
                 if ((sandboxCheck & ItemConstants.SANDBOX) == ItemConstants.SANDBOX) {
                     ret.setHasSandboxItem();
@@ -8230,11 +8247,20 @@ public class Character extends AbstractCharacterObject {
                 loadedQuestStatus.clear();
 
                 // Skills
+                boolean mergedFinalAttack = false;
                 try (Cursor ps = con.rawQuery("SELECT skillid,skilllevel,masterlevel,expiration FROM skills WHERE characterid = ?", new String[]{String.valueOf(charid)})) {
                     while (ps.moveToNext()) {
                         int skillidIdx = ps.getColumnIndex("skillid");
                         if (skillidIdx != -1) {
                             int skillId = ps.getInt(skillidIdx);
+                            // 终极斧/终极钝器 → 终极武装 (10003); 终极矛 → 终极长兵 (1300002).
+                            if (skillId == 1100003 || skillId == 1200003) {
+                                skillId = Fighter.FINAL_ATTACK;
+                                mergedFinalAttack = true;
+                            } else if (skillId == 1300003) {
+                                skillId = Spearman.FINAL_ATTACK;
+                                mergedFinalAttack = true;
+                            }
                             Skill pSkill = SkillFactory.getSkill(skillId);
 
                             if (pSkill != null) {
@@ -8246,11 +8272,17 @@ public class Character extends AbstractCharacterObject {
                                     int masterLevel = ps.getInt(masterlevelIdx);
                                     long expiration = ps.getLong(expirationIdx);
 
-                                    ret.skills.put(pSkill, new SkillEntry(skillLevel, masterLevel, expiration));
+                                    SkillEntry existing = ret.skills.get(pSkill);
+                                    if (existing == null || skillLevel > existing.skillevel) {
+                                        ret.skills.put(pSkill, new SkillEntry(skillLevel, masterLevel, expiration));
+                                    }
                                 }
                             }
                         }
                     }
+                }
+                if (mergedFinalAttack) {
+                    con.delete("skills", "characterid = ? AND skillid IN (1100003, 1200003, 1300003)", new String[]{String.valueOf(charid)});
                 }
 
                 // Cooldowns (load)
@@ -11394,51 +11426,63 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void equippedItem(Equip equip) {
-        int itemid = equip.getItemId();
-
-        if (itemid == ItemId.PENDANT_OF_THE_SPIRIT) {
+        if (equip.getItemId() == ItemId.PENDANT_OF_THE_SPIRIT) {
             this.equipPendantOfSpirit();
-        } else if (itemid == ItemId.MESO_MAGNET) {
-            equippedMesoMagnet = true;
-        } else if (itemid == ItemId.ITEM_POUCH) {
-            equippedItemPouch = true;
-        } else if (itemid == ItemId.ITEM_IGNORE) {
-            equippedPetItemIgnore = true;
-        } else if (itemid == ItemId.AUTO_HP_POT) {
-            equippedAutoHpPot = true;
-        } else if (itemid == ItemId.AUTO_MP_POT) {
-            equippedAutoMpPot = true;
-        } else if (itemid == ItemId.PET_WING_BOOTS) {
-            equippedPetWingBoots = true;
-        } else if (itemid == ItemId.PET_TELESCOPE) {
-            equippedPetTelescope = true;
-        } else if (itemid == ItemId.PET_MAGIC_SCALE) {
-            equippedPetMagicScale = true;
         }
     }
 
     public void unequippedItem(Equip equip) {
-        int itemid = equip.getItemId();
-
-        if (itemid == ItemId.PENDANT_OF_THE_SPIRIT) {
+        if (equip.getItemId() == ItemId.PENDANT_OF_THE_SPIRIT) {
             this.unequipPendantOfSpirit();
-        } else if (itemid == ItemId.MESO_MAGNET) {
-            equippedMesoMagnet = false;
-        } else if (itemid == ItemId.ITEM_POUCH) {
-            equippedItemPouch = false;
-        } else if (itemid == ItemId.ITEM_IGNORE) {
-            equippedPetItemIgnore = false;
-        } else if (itemid == ItemId.AUTO_HP_POT) {
-            equippedAutoHpPot = false;
-        } else if (itemid == ItemId.AUTO_MP_POT) {
-            equippedAutoMpPot = false;
-        } else if (itemid == ItemId.PET_WING_BOOTS) {
-            equippedPetWingBoots = false;
-        } else if (itemid == ItemId.PET_TELESCOPE) {
-            equippedPetTelescope = false;
-        } else if (itemid == ItemId.PET_MAGIC_SCALE) {
-            equippedPetMagicScale = false;
         }
+    }
+
+    // Pet functional items (1812xxx) live in the bag with ItemConstants.PET_ACTIVE set and apply
+    // to every summoned pet, so their flags are derived from the inventory instead of worn slots.
+    public void refreshPetFunctionalEquips() {
+        boolean mesoMagnet = false;
+        boolean itemPouch = false;
+        boolean petItemIgnore = false;
+        boolean autoHpPot = false;
+        boolean autoMpPot = false;
+        boolean petWingBoots = false;
+        boolean petTelescope = false;
+        boolean petMagicScale = false;
+
+        for (InventoryType tab : new InventoryType[]{InventoryType.CASH, InventoryType.EQUIP, InventoryType.EQUIPPED}) {
+            Inventory inv = getInventory(tab);
+            if (inv == null) {
+                continue;
+            }
+
+            for (Item it : inv.list()) {
+                if ((it.getFlag() & ItemConstants.PET_ACTIVE) == 0) {
+                    continue;
+                }
+
+                switch (it.getItemId()) {
+                    case ItemId.MESO_MAGNET -> mesoMagnet = true;
+                    case ItemId.ITEM_POUCH -> itemPouch = true;
+                    case ItemId.ITEM_IGNORE -> petItemIgnore = true;
+                    case ItemId.AUTO_HP_POT -> autoHpPot = true;
+                    case ItemId.AUTO_MP_POT -> autoMpPot = true;
+                    case ItemId.PET_WING_BOOTS -> petWingBoots = true;
+                    case ItemId.PET_TELESCOPE -> petTelescope = true;
+                    case ItemId.PET_MAGIC_SCALE -> petMagicScale = true;
+                    default -> {
+                    }
+                }
+            }
+        }
+
+        equippedMesoMagnet = mesoMagnet;
+        equippedItemPouch = itemPouch;
+        equippedPetItemIgnore = petItemIgnore;
+        equippedAutoHpPot = autoHpPot;
+        equippedAutoMpPot = autoMpPot;
+        equippedPetWingBoots = petWingBoots;
+        equippedPetTelescope = petTelescope;
+        equippedPetMagicScale = petMagicScale;
     }
 
     public boolean isEquippedMesoMagnet() {

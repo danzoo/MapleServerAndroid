@@ -2647,6 +2647,10 @@ public class PacketCreator {
                     }
                     break;
                 }
+                case 4: {//update item flags (pet functional items toggling in the bag)
+                    p.writeShort(mod.getItem().getFlag());
+                    break;
+                }
             }
             mod.clear();
         }
@@ -3699,11 +3703,12 @@ public class PacketCreator {
     public static Packet getKeymap(Map<Integer, KeyBinding> keybindings) {
         final OutPacket p = OutPacket.create(SendOpcode.KEYMAP);
         p.writeByte(0);
-        // 198, not the original 90: ids 100-131 carry the client's 32 virtual quick-slot cells,
-        // ids 132-155 the controller's 24 slots and ids 160-197 the on-screen pad's 19 layout and
-        // 19 style rows, all stored per character. The packet is positional, so this has to reach
-        // as far as the client's read loop.
-        for (int x = 0; x < 198; x++) {
+        // 210, not the original 90: ids 100-131 carry the client's 32 virtual quick-slot cells,
+        // ids 132-155 the controller's original 24 slots, ids 160-197 the on-screen pad's original
+        // 19 layout and 19 style rows, ids 198-201 the screen-only buttons' controller slots and
+        // ids 202-209 those buttons' own layout and style rows, all stored per character. The
+        // packet is positional, so this has to reach as far as the client's read loop.
+        for (int x = 0; x < 210; x++) {
             KeyBinding binding = keybindings.get(x);
             if (binding != null) {
                 p.writeByte(binding.getType());
@@ -5995,20 +6000,6 @@ public class PacketCreator {
     public static Packet enableReport() { // thanks to snow
         OutPacket p = OutPacket.create(SendOpcode.CLAIM_STATUS_CHANGED);
         p.writeByte(1);
-        return p;
-    }
-
-    public static Packet giveFinalAttack(int skillid, int time) { // packets found thanks to lailainoob
-        final OutPacket p = OutPacket.create(SendOpcode.GIVE_BUFF);
-        p.writeLong(0);
-        p.writeShort(0);
-        p.writeByte(0);//some 80 and 0 bs DIRECTION
-        p.writeByte(0x80);//let's just do 80, then 0
-        p.writeInt(0);
-        p.writeShort(1);
-        p.writeInt(skillid);
-        p.writeInt(time);
-        p.writeInt(0);
         return p;
     }
 

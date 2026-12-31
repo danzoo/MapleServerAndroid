@@ -32,6 +32,7 @@ import client.inventory.manipulator.InventoryManipulator;
 import client.status.MonsterStatus;
 import client.status.MonsterStatusEffect;
 import config.YamlConfig;
+import constants.game.GameConstants;
 import constants.id.ItemId;
 import constants.id.MapId;
 import constants.inventory.ItemConstants;
@@ -646,6 +647,7 @@ public class StatEffect {
                 case Buccaneer.SNATCH:
                 case Buccaneer.BARRAGE:
                 case Gunslinger.BLANK_SHOT:
+                case NightLord.NINJA_STORM:
                     monsterStatus.put(MonsterStatus.STUN, 1);
                     break;
                 case NightLord.TAUNT:
@@ -860,7 +862,7 @@ public class StatEffect {
             }
         }
         SummonMovementType summonMovementType = getSummonMovementType();
-        if (overTime || isCygnusFA() || summonMovementType != null) {
+        if (overTime || summonMovementType != null) {
             if (summonMovementType != null && pos != null) {
                 if (summonMovementType.getValue() == SummonMovementType.STATIONARY.getValue()) {
                     applyto.cancelBuffStats(BuffStat.PUPPET);
@@ -1344,7 +1346,7 @@ public class StatEffect {
     }
 
     private int alchemistModifyVal(Character chr, int val, boolean withX) {
-        if (!skill && (chr.getJob().isA(Job.HERMIT))) {
+        if (!skill && GameConstants.isInJobTree(Hermit.ALCHEMIST, chr.getJob().getId())) {
             StatEffect alchemistEffect = getAlchemistEffect(chr);
             if (alchemistEffect != null) {
                 return (int) (val * ((withX ? alchemistEffect.getX() : alchemistEffect.getY()) / 100.0));
@@ -1383,7 +1385,6 @@ public class StatEffect {
             case FPWizard.SLOW:
             case FPMage.SEAL:
             case Priest.DOOM:
-            case Hermit.SHADOW_WEB:
             case NightLord.NINJA_AMBUSH:
             case Crusader.ARMOR_CRASH:
             case Priest.DISPEL:
@@ -1569,10 +1570,6 @@ public class StatEffect {
 
     private boolean isInfusion() {
         return skill && (sourceid == Buccaneer.SPEED_INFUSION || sourceid == Corsair.SPEED_INFUSION);
-    }
-
-    private boolean isCygnusFA() {
-        return false;
     }
 
     private boolean isHyperBody() {

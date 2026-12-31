@@ -329,6 +329,10 @@ public class Inventory implements Iterable<Item> {
             ThreadManager.getInstance().newTask(() -> owner.updateCouponRates());
         }
 
+        if (owner != null && ItemConstants.isPetFunctionalEquip(item.getItemId())) {
+            owner.refreshPetFunctionalEquips();
+        }
+
         return slotId;
     }
 
@@ -343,6 +347,10 @@ public class Inventory implements Iterable<Item> {
         if (ItemConstants.isRateCoupon(item.getItemId())) {
             ThreadManager.getInstance().newTask(() -> owner.updateCouponRates());
         }
+
+        if (owner != null && ItemConstants.isPetFunctionalEquip(item.getItemId())) {
+            owner.refreshPetFunctionalEquips();
+        }
     }
 
     public void removeSlot(short slot) {
@@ -356,6 +364,10 @@ public class Inventory implements Iterable<Item> {
 
         if (item != null && ItemConstants.isRateCoupon(item.getItemId())) {
             ThreadManager.getInstance().newTask(() -> owner.updateCouponRates());
+        }
+
+        if (item != null && owner != null && ItemConstants.isPetFunctionalEquip(item.getItemId())) {
+            owner.refreshPetFunctionalEquips();
         }
     }
 

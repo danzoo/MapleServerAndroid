@@ -58,7 +58,6 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
     private static final Logger log = LoggerFactory.getLogger(AbstractDealDamageHandler.class);
 
-    private static final int EXPLODED_MESO_SPREAD_DELAY = 100;
     private static final int EXPLODED_MESO_MAX_DELAY = 1000;
 
     protected static boolean hasRequiredWeapon(Character chr, int skillid) {
@@ -168,6 +167,10 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     player.sendPacket(PacketCreator.enableActions());
                     return;
                 }
+                if (attack.skill == DragonKnight.DRAGON_ROAR && player.getHp() * 2 <= player.getCurrentMaxHp()) {
+                    player.sendPacket(PacketCreator.enableActions());
+                    return;
+                }
                 if (player.isSkillBlockedByTransformation(attack.skill)) {
                     player.sendPacket(PacketCreator.enableActions());
                     return;
@@ -188,10 +191,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                             // The impact-centred lt/rb skills (Arrow Bomb / Inferno / Blizzard)
                             // have WZ mobCount 6, but their blast rectangle can legitimately
                             // cover more mobs; the client now sends every mob in the rectangle.
-                            if (attack.skill == Page.FINAL_ATTACK_BW || attack.skill == Page.FINAL_ATTACK_SWORD || attack.skill == Fighter.FINAL_ATTACK_SWORD
-                                    || attack.skill == Fighter.FINAL_ATTACK_AXE || attack.skill == Spearman.FINAL_ATTACK_SPEAR || attack.skill == Spearman.FINAL_ATTACK_POLEARM
-                                    || attack.skill == Hunter.FINAL_ATTACK || attack.skill == Crossbowman.FINAL_ATTACK
-                                    || attack.skill == Hunter.ARROW_BOMB || attack.skill == Ranger.INFERNO
+                            if (attack.skill == Hunter.ARROW_BOMB || attack.skill == Ranger.INFERNO
                                     || attack.skill == Sniper.BLIZZARD) {
 
                                 mobCount = 15;//:(
@@ -214,7 +214,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             int totDamage = 0;
 
             if (attack.skill == ChiefBandit.MESO_EXPLOSION) {
-                removeExplodedMesos(map, attack);
+                removeExplodedMesos(map, player, attack, attackEffect.getAttackCount());
             }
             for (Map.Entry<Integer, AttackTarget> target : attack.targets.entrySet()) {
                 final Monster monster = map.getMonsterByOid(target.getKey());
@@ -910,9 +910,12 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
     }
 
     private AttackInfo parseMesoExplosion(InPacket p, AttackInfo attackInfo) {
-        p.skip(6);
+        p.readByte();
+        attackInfo.speed = p.readByte();
+        p.skip(4);
 
         Map<Integer, List<Integer>> targetDamage = new HashMap<>();
+        Map<Integer, Point> targetPositions = new HashMap<>();
         for (int i = 0; i < attackInfo.numAttacked; i++) {
             int mobOid = p.readInt();
             p.skip(4);
@@ -926,6 +929,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             }
             p.skip(4);
             targetDamage.put(mobOid, allDamageNumbers);
+            targetPositions.put(mobOid, nextPos);
         }
 
         p.skip(4);
@@ -943,30 +947,42 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
         attackInfo.attackDelay = attackDelay;
 
         Map<Integer, AttackTarget> targets = new HashMap<>();
-        targetDamage.forEach((id, damage) -> targets.put(id, new AttackTarget(attackDelay, null, damage)));
+        targetDamage.forEach((id, damage) -> targets.put(id, new AttackTarget(attackDelay, targetPositions.get(id), damage)));
         attackInfo.targets = targets;
         return attackInfo;
     }
 
-    private void removeExplodedMesos(MapleMap map, AttackInfo attack) {
-        int index = 0;
+    private static boolean ownsExplodedMeso(MapItem mapItem, Character player) {
+        if (mapItem.getOwnerId() == player.getId()) {
+            return true;
+        }
+        int partyId = player.getPartyId();
+        return partyId != -1 && mapItem.getPartyOwnerId() == partyId;
+    }
+
+    private void removeExplodedMesos(MapleMap map, Character player, AttackInfo attack, int maxMesos) {
+        int removed = 0;
+        // Every selected meso detonates on the same strike frame; no staggered removal delays.
+        int delay = Math.max(0, Math.min(attack.attackDelay, EXPLODED_MESO_MAX_DELAY));
         for (Integer mesoId : attack.explodedMesos) {
+            if (removed >= maxMesos) {
+                break;
+            }
             MapObject mapobject = map.getMapObject(mesoId);
             if (!(mapobject instanceof MapItem mapItem)) {
-                return;
+                continue;
             }
-            if (mapItem.getMeso() == 0) {
-                return;
+            if (mapItem.getMeso() <= 0 || !ownsExplodedMeso(mapItem, player)) {
+                continue;
             }
 
             mapItem.lockItem();
             try {
                 if (mapItem.isPickedUp()) {
-                    return;
+                    continue;
                 }
-                int delay = attack.attackDelay + (index++ % 5) * EXPLODED_MESO_SPREAD_DELAY;
-                delay = Math.min(delay, EXPLODED_MESO_MAX_DELAY);
                 map.pickItemDrop(PacketCreator.removeExplodedMesoFromMap(mapItem.getObjectId(), (short) delay), mapItem);
+                removed++;
             } finally {
                 mapItem.unlockItem();
             }
