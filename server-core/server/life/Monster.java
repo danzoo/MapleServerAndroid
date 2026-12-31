@@ -1450,7 +1450,7 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public boolean canUseSkill(MobSkill toUse, boolean apply) {
-        if (toUse == null || isBuffed(MonsterStatus.SEAL_SKILL)) {
+        if (toUse == null || isBuffed(MonsterStatus.SEAL) || isBuffed(MonsterStatus.SEAL_SKILL)) {
             return false;
         }
 
@@ -1523,6 +1523,10 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public int canUseAttack(int attackPos, boolean isSkill) {
+        if (isBuffed(MonsterStatus.SEAL) || isBuffed(MonsterStatus.SEAL_SKILL)) {
+            return -1;
+        }
+
         monsterLock.lock();
         try {
             if (usedAttacks.contains(attackPos)) {

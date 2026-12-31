@@ -488,9 +488,6 @@ public class StatEffect {
                 case Magician.MAGIC_GUARD:
                     statups.add(new Pair<>(BuffStat.MAGIC_GUARD, x));
                     break;
-                case Cleric.INVINCIBLE:
-                    statups.add(new Pair<>(BuffStat.INVINCIBLE, x));
-                    break;
                 case Priest.HOLY_SYMBOL:
                 case SuperGM.HOLY_SYMBOL:
                     statups.add(new Pair<>(BuffStat.HOLY_SYMBOL, x));

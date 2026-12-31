@@ -2782,27 +2782,27 @@
     <string name="name" value="群体治愈"/>
   </imgdir>
   <imgdir name="2301003">
-    <string name="desc" value="[最高等级 : 20]\n减轻受到物理攻击的伤害.\n（对魔法攻击无效）\n必要技能 : #c群体治愈等级5以上#"/>
-    <string name="h1" value="消耗MP15, 持续15秒，物理伤害-11%（持续15秒）                    "/>
-    <string name="h10" value="消耗MP15, 持续150秒，物理伤害-20%（持续150秒）                    "/>
-    <string name="h11" value="消耗MP30, 持续165秒，物理伤害-21%（持续165秒）                    "/>
-    <string name="h12" value="消耗MP30, 持续180秒，物理伤害-22%（持续180秒）                    "/>
-    <string name="h13" value="消耗MP30, 持续195秒，物理伤害-23%（持续195秒）                    "/>
-    <string name="h14" value="消耗MP30, 持续210秒，物理伤害-24%（持续210秒）                    "/>
-    <string name="h15" value="消耗MP30, 持续225秒，物理伤害-25%（持续225秒）                    "/>
-    <string name="h16" value="消耗MP30, 持续240秒，物理伤害-26%（持续240秒）                    "/>
-    <string name="h17" value="消耗MP30, 持续255秒，物理伤害-27%（持续255秒）                    "/>
-    <string name="h18" value="消耗MP30, 持续270秒，物理伤害-28%（持续270秒）                    "/>
-    <string name="h19" value="消耗MP30, 持续285秒，物理伤害-29%（持续285秒）                    "/>
-    <string name="h2" value="消耗MP15, 持续30秒，物理伤害-12%（持续30秒）                    "/>
-    <string name="h20" value="消耗MP30, 持续300秒，物理伤害-30%（持续300秒）                    "/>
-    <string name="h3" value="消耗MP15, 持续45秒，物理伤害-13%（持续45秒）                    "/>
-    <string name="h4" value="消耗MP15, 持续60秒，物理伤害-14%（持续60秒）                    "/>
-    <string name="h5" value="消耗MP15, 持续75秒，物理伤害-15%（持续75秒）                    "/>
-    <string name="h6" value="消耗MP15, 持续90秒，物理伤害-16%（持续90秒）                    "/>
-    <string name="h7" value="消耗MP15, 持续105秒，物理伤害-17%（持续105秒）                    "/>
-    <string name="h8" value="消耗MP15, 持续120秒，物理伤害-18%（持续120秒）                    "/>
-    <string name="h9" value="消耗MP15, 持续135秒，物理伤害-19%（持续135秒）                    "/>
+    <string name="desc" value="[最高等级 : 20]\n持续时间内增加庇护属性，延长受击后的无敌时间.\n必要技能 : #c群体治愈等级5以上#"/>
+    <string name="h1" value="消耗MP15, 持续15秒，庇护+3%                    "/>
+    <string name="h10" value="消耗MP15, 持续150秒，庇护+30%                    "/>
+    <string name="h11" value="消耗MP30, 持续165秒，庇护+33%                    "/>
+    <string name="h12" value="消耗MP30, 持续180秒，庇护+36%                    "/>
+    <string name="h13" value="消耗MP30, 持续195秒，庇护+39%                    "/>
+    <string name="h14" value="消耗MP30, 持续210秒，庇护+42%                    "/>
+    <string name="h15" value="消耗MP30, 持续225秒，庇护+45%                    "/>
+    <string name="h16" value="消耗MP30, 持续240秒，庇护+48%                    "/>
+    <string name="h17" value="消耗MP30, 持续255秒，庇护+51%                    "/>
+    <string name="h18" value="消耗MP30, 持续270秒，庇护+54%                    "/>
+    <string name="h19" value="消耗MP30, 持续285秒，庇护+57%                    "/>
+    <string name="h2" value="消耗MP15, 持续30秒，庇护+6%                    "/>
+    <string name="h20" value="消耗MP30, 持续300秒，庇护+60%                    "/>
+    <string name="h3" value="消耗MP15, 持续45秒，庇护+9%                    "/>
+    <string name="h4" value="消耗MP15, 持续60秒，庇护+12%                    "/>
+    <string name="h5" value="消耗MP15, 持续75秒，庇护+15%                    "/>
+    <string name="h6" value="消耗MP15, 持续90秒，庇护+18%                    "/>
+    <string name="h7" value="消耗MP15, 持续105秒，庇护+21%                    "/>
+    <string name="h8" value="消耗MP15, 持续120秒，庇护+24%                    "/>
+    <string name="h9" value="消耗MP15, 持续135秒，庇护+27%                    "/>
     <string name="name" value="神之保护"/>
   </imgdir>
   <imgdir name="2301004">
