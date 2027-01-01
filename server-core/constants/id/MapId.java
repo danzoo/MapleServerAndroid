@@ -81,6 +81,48 @@ public class MapId {
     public static final int ORBIS_STATION = 200000161;
     public static final int FROM_ORBIS_TO_EREVE = 200090020;
 
+    // Orbis <-> Ellinia ferries (Boats event): boarding waiting rooms, ride maps and arrival points
+    public static final int BOAT_TO_ORBIS_WAITING_ROOM = 101000301;
+    public static final int BOAT_TO_ORBIS = 200090010;
+    public static final int BOAT_TO_ORBIS_CABIN = 200090011;
+    public static final int ELLINIA_BOAT_DOCK = 101000300;
+    public static final int BOAT_TO_ELLINIA_WAITING_ROOM = 200000112;
+    public static final int BOAT_TO_ELLINIA = 200090000;
+    public static final int BOAT_TO_ELLINIA_CABIN = 200090001;
+    public static final int ORBIS_BOAT_DOCK = 200000100;
+
+    public static boolean isBoatPassengerMap(int mapId) {
+        return isOrbisBoundBoat(mapId) || isElliniaBoundBoat(mapId);
+    }
+
+    public static boolean isBoatWaitingRoom(int mapId) {
+        return mapId == BOAT_TO_ORBIS_WAITING_ROOM || mapId == BOAT_TO_ELLINIA_WAITING_ROOM;
+    }
+
+    public static int getBoatArrivalMap(int mapId) {
+        return isOrbisBoundBoat(mapId) ? ORBIS_BOAT_DOCK : ELLINIA_BOAT_DOCK;
+    }
+
+    public static int getBoatArrivalPortal(int mapId) {
+        return isOrbisBoundBoat(mapId) ? 0 : 1;
+    }
+
+    public static int getBoatDeckMap(int mapId) {
+        return isOrbisBoundBoat(mapId) ? BOAT_TO_ORBIS : BOAT_TO_ELLINIA;
+    }
+
+    public static int getBoatCabinMap(int mapId) {
+        return isOrbisBoundBoat(mapId) ? BOAT_TO_ORBIS_CABIN : BOAT_TO_ELLINIA_CABIN;
+    }
+
+    private static boolean isOrbisBoundBoat(int mapId) {
+        return mapId == BOAT_TO_ORBIS_WAITING_ROOM || mapId == BOAT_TO_ORBIS || mapId == BOAT_TO_ORBIS_CABIN;
+    }
+
+    private static boolean isElliniaBoundBoat(int mapId) {
+        return mapId == BOAT_TO_ELLINIA_WAITING_ROOM || mapId == BOAT_TO_ELLINIA || mapId == BOAT_TO_ELLINIA_CABIN;
+    }
+
     // Aran
     public static final int ARAN_TUTORIAL_START = 914000000;
     public static final int ARAN_TUTORIAL_MAX = 914000500;

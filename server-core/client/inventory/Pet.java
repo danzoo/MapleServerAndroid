@@ -44,11 +44,16 @@ import java.util.List;
  * @author Matze
  */
 public class Pet extends Item {
+    public static final int SOURCE_NORMAL = 0;
+    public static final int SOURCE_RYAN = 1;
+
     private String name;
     private int uniqueid;
     private int tameness = 0;
     private byte level = 1;
     private int fullness = 100;
+    private long acquiredAt;
+    private int acquireSource;
     private int Fh;
     private Point pos;
     private int stance;
@@ -79,7 +84,7 @@ public class Pet extends Item {
     public static Pet loadFromDb(int itemid, short position, int petid) {
         Pet ret = new Pet(itemid, position, petid);
         SQLiteDatabase con = DatabaseConnection.getConnection();
-        try (Cursor cursor = con.rawQuery("SELECT name, level, closeness, fullness, summoned, flag FROM pets WHERE petid = ?",
+        try (Cursor cursor = con.rawQuery("SELECT name, level, closeness, fullness, summoned, flag, acquired_at, acquired_source FROM pets WHERE petid = ?",
                 new String[]{String.valueOf(petid)})) { // Get the pet details...
             if (cursor.moveToFirst()) {
                 int nameIdx = cursor.getColumnIndex("name");
@@ -88,6 +93,8 @@ public class Pet extends Item {
                 int fullnessIdx = cursor.getColumnIndex("fullness");
                 int summonedIdx = cursor.getColumnIndex("summoned");
                 int flagIdx = cursor.getColumnIndex("flag");
+                int acquiredAtIdx = cursor.getColumnIndex("acquired_at");
+                int acquireSourceIdx = cursor.getColumnIndex("acquired_source");
 
                 if (nameIdx != -1 && closenessIdx >= 0 && levelIdx >= 0 && fullnessIdx >= 0 && summonedIdx >= 0 && flagIdx >= 0) {
                     ret.setName(cursor.getString(nameIdx));
@@ -96,6 +103,12 @@ public class Pet extends Item {
                     ret.setFullness(Math.min(cursor.getInt(fullnessIdx), 100));
                     ret.setSummoned(cursor.getInt(summonedIdx) == 1);
                     ret.setPetAttribute(cursor.getInt(flagIdx));
+                    if (acquiredAtIdx >= 0) {
+                        ret.setAcquiredAt(cursor.getLong(acquiredAtIdx));
+                    }
+                    if (acquireSourceIdx >= 0) {
+                        ret.setAcquireSource(cursor.getInt(acquireSourceIdx));
+                    }
                 }
             }
             return ret;
@@ -122,13 +135,15 @@ public class Pet extends Item {
     public void saveToDb() {
         SQLiteDatabase con = DatabaseConnection.getConnection();
         try {
-             con.execSQL("UPDATE pets SET name = ?, level = ?, closeness = ?, fullness = ?, summoned = ?, flag = ? WHERE petid = ?", new String[]{
+             con.execSQL("UPDATE pets SET name = ?, level = ?, closeness = ?, fullness = ?, summoned = ?, flag = ?, acquired_at = ?, acquired_source = ? WHERE petid = ?", new String[]{
                      getName(),
                      String.valueOf(getLevel()),
                      String.valueOf(getTameness()),
                      String.valueOf(getFullness()),
                      isSummoned() ? "1" : "0",
                      String.valueOf(getPetAttribute()),
+                     String.valueOf(getAcquiredAt()),
+                     String.valueOf(getAcquireSource()),
                      String.valueOf(getUniqueId())
              });
         } catch (SQLiteException e) {
@@ -137,12 +152,18 @@ public class Pet extends Item {
     }
 
     public static int createPet(int itemid) {
+        return createPet(itemid, SOURCE_NORMAL);
+    }
+
+    public static int createPet(int itemid, int source) {
         SQLiteDatabase con = DatabaseConnection.getConnection();
         try {
             int ret = CashIdGenerator.generateCashId();
-             con.execSQL("INSERT INTO pets (petid, name, level, closeness, fullness, summoned, flag) VALUES (?, ?, 1, 0, 100, 0, 0)", new String[]{
+             con.execSQL("INSERT INTO pets (petid, name, level, closeness, fullness, summoned, flag, acquired_at, acquired_source) VALUES (?, ?, 1, 0, 100, 0, 0, ?, ?)", new String[]{
                      String.valueOf(ret),
-                     ItemInformationProvider.getInstance().getName(itemid)
+                     ItemInformationProvider.getInstance().getName(itemid),
+                     String.valueOf(System.currentTimeMillis()),
+                     String.valueOf(source)
              });
             return ret;
         } catch (SQLiteException e) {
@@ -155,12 +176,13 @@ public class Pet extends Item {
         SQLiteDatabase con = DatabaseConnection.getConnection();
         try {
             int ret = CashIdGenerator.generateCashId();
-            con.execSQL("INSERT INTO pets (petid, name, level, closeness, fullness, summoned, flag) VALUES (?, ?, ?, ?, ?, 0, 0)", new String[]{
+            con.execSQL("INSERT INTO pets (petid, name, level, closeness, fullness, summoned, flag, acquired_at, acquired_source) VALUES (?, ?, ?, ?, ?, 0, 0, ?, 0)", new String[]{
                     String.valueOf(ret),
                     ItemInformationProvider.getInstance().getName(itemid),
                     String.valueOf(level),
                     String.valueOf(tameness),
-                    String.valueOf(fullness)
+                    String.valueOf(fullness),
+                    String.valueOf(System.currentTimeMillis())
             });
             return ret;
         } catch (SQLiteException e) {
@@ -262,6 +284,22 @@ public class Pet extends Item {
 
     public void setFullness(int fullness) {
         this.fullness = fullness;
+    }
+
+    public long getAcquiredAt() {
+        return acquiredAt;
+    }
+
+    public void setAcquiredAt(long acquiredAt) {
+        this.acquiredAt = acquiredAt;
+    }
+
+    public int getAcquireSource() {
+        return acquireSource;
+    }
+
+    public void setAcquireSource(int acquireSource) {
+        this.acquireSource = acquireSource;
     }
 
     public int getFh() {

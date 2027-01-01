@@ -1,7 +1,8 @@
 var QUESTID = 2188;
-var PET_IDS = [5000001, 5000000, 5000004, 5000002, 5000005, 5000034, 5000006, 5000022, 5000008];
+var PET_IDS = [5000001, 5000000, 5000004, 5000002, 5000005, 5000034, 5000006, 5000022, 5000653, 5000008];
 var PET_FOOD_ID = 2120000;
 var PET_FOOD_QTY = 100;
+var PET_SOURCE_RYAN = 1;
 
 var status = -1;
 
@@ -76,7 +77,7 @@ function action(mode, type, selection) {
                 cm.dispose();
                 return;
             }
-            cm.gainItem(petId, 1);
+            cm.gainPetItem(petId, PET_SOURCE_RYAN);
             cm.gainItem(PET_FOOD_ID, PET_FOOD_QTY);
             cm.completeQuest(QUESTID);
             cm.sendOk("太感谢你了！这就是我的那只宠物，现在就把它送给你吧。\r\n\r\n另外这些#b宠物食品#k也一起送给你，要好好照顾它哦！");

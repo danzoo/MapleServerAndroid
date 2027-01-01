@@ -399,6 +399,8 @@ public class PacketCreator {
             p.writeShort(0); // PetSkill
             p.writeInt(18000); // RemainLife
             p.writeShort(0); // attribute
+            p.writeLong(pet.getAcquiredAt());
+            p.writeByte((byte) pet.getAcquireSource());
             return;
         }
         if (equip == null) {

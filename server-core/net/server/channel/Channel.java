@@ -447,7 +447,7 @@ public final class Channel {
     // Drop an entry here once its map goes back into Assets\v209\img_develop.
     private static final Set<String> DISABLED_EVENTS = new HashSet<>(Arrays.asList(
             // ride & instance transports
-            "AirPlane", "Boats", "Cabin", "Elevator", "Genie", "RockSpirit", "RockSpiritVIP",
+            "AirPlane", "Cabin", "Elevator", "Genie", "RockSpirit", "RockSpiritVIP",
             "Subway", "Trains", "q3239"));
 
     private static String[] getEvents() {

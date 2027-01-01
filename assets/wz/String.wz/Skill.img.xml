@@ -3273,26 +3273,26 @@
   </imgdir>
   <imgdir name="3000001">
     <string name="desc" value="[最高等级 : 20]&amp;#x0A;永久增加暴击率和暴击伤害(装备弓弩类武器)&amp;#x0A;必需技能 : #c精准箭等级3以上#"/>
-    <string name="h1" value="暴击率增加21%，暴击伤害增加13%"/>
-    <string name="h10" value="暴击率增加30%，暴击伤害增加40%"/>
-    <string name="h11" value="暴击率增加31%，暴击伤害增加43%"/>
-    <string name="h12" value="暴击率增加32%，暴击伤害增加46%"/>
-    <string name="h13" value="暴击率增加33%，暴击伤害增加49%"/>
-    <string name="h14" value="暴击率增加34%，暴击伤害增加52%"/>
-    <string name="h15" value="暴击率增加35%，暴击伤害增加55%"/>
-    <string name="h16" value="暴击率增加36%，暴击伤害增加58%"/>
-    <string name="h17" value="暴击率增加37%，暴击伤害增加61%"/>
-    <string name="h18" value="暴击率增加38%，暴击伤害增加64%"/>
-    <string name="h19" value="暴击率增加39%，暴击伤害增加67%"/>
-    <string name="h2" value="暴击率增加22%，暴击伤害增加16%"/>
-    <string name="h20" value="暴击率增加40%，暴击伤害增加70%"/>
-    <string name="h3" value="暴击率增加23%，暴击伤害增加19%"/>
-    <string name="h4" value="暴击率增加24%，暴击伤害增加22%"/>
-    <string name="h5" value="暴击率增加25%，暴击伤害增加25%"/>
-    <string name="h6" value="暴击率增加26%，暴击伤害增加28%"/>
-    <string name="h7" value="暴击率增加27%，暴击伤害增加31%"/>
-    <string name="h8" value="暴击率增加28%，暴击伤害增加34%"/>
-    <string name="h9" value="暴击率增加29%，暴击伤害增加37%"/>
+    <string name="h1" value="暴击率增加1%，暴击伤害增加1%"/>
+    <string name="h10" value="暴击率增加10%，暴击伤害增加10%"/>
+    <string name="h11" value="暴击率增加11%，暴击伤害增加11%"/>
+    <string name="h12" value="暴击率增加12%，暴击伤害增加12%"/>
+    <string name="h13" value="暴击率增加13%，暴击伤害增加13%"/>
+    <string name="h14" value="暴击率增加14%，暴击伤害增加14%"/>
+    <string name="h15" value="暴击率增加15%，暴击伤害增加15%"/>
+    <string name="h16" value="暴击率增加16%，暴击伤害增加16%"/>
+    <string name="h17" value="暴击率增加17%，暴击伤害增加17%"/>
+    <string name="h18" value="暴击率增加18%，暴击伤害增加18%"/>
+    <string name="h19" value="暴击率增加19%，暴击伤害增加19%"/>
+    <string name="h2" value="暴击率增加2%，暴击伤害增加2%"/>
+    <string name="h20" value="暴击率增加20%，暴击伤害增加20%"/>
+    <string name="h3" value="暴击率增加3%，暴击伤害增加3%"/>
+    <string name="h4" value="暴击率增加4%，暴击伤害增加4%"/>
+    <string name="h5" value="暴击率增加5%，暴击伤害增加5%"/>
+    <string name="h6" value="暴击率增加6%，暴击伤害增加6%"/>
+    <string name="h7" value="暴击率增加7%，暴击伤害增加7%"/>
+    <string name="h8" value="暴击率增加8%，暴击伤害增加8%"/>
+    <string name="h9" value="暴击率增加9%，暴击伤害增加9%"/>
     <string name="name" value="强力箭"/>
   </imgdir>
   <imgdir name="3000002">
@@ -4299,36 +4299,36 @@
   </imgdir>
   <imgdir name="4100001">
     <string name="desc" value="[最高等级 : 30]\n永久增加暴击率和暴击伤害(装备拳套类武器)\n必需技能 : #c精准暗器等级3以上#"/>
-    <string name="h1" value="暴击率增加21%，暴击伤害增加13%"/>
-    <string name="h10" value="暴击率增加30%，暴击伤害增加40%"/>
-    <string name="h11" value="暴击率增加31%，暴击伤害增加43%"/>
-    <string name="h12" value="暴击率增加32%，暴击伤害增加46%"/>
-    <string name="h13" value="暴击率增加33%，暴击伤害增加49%"/>
-    <string name="h14" value="暴击率增加34%，暴击伤害增加52%"/>
-    <string name="h15" value="暴击率增加35%，暴击伤害增加55%"/>
-    <string name="h16" value="暴击率增加36%，暴击伤害增加58%"/>
-    <string name="h17" value="暴击率增加37%，暴击伤害增加61%"/>
-    <string name="h18" value="暴击率增加38%，暴击伤害增加64%"/>
-    <string name="h19" value="暴击率增加39%，暴击伤害增加67%"/>
-    <string name="h2" value="暴击率增加22%，暴击伤害增加16%"/>
-    <string name="h20" value="暴击率增加40%，暴击伤害增加70%"/>
-    <string name="h21" value="暴击率增加41%，暴击伤害增加73%"/>
-    <string name="h22" value="暴击率增加42%，暴击伤害增加76%"/>
-    <string name="h23" value="暴击率增加43%，暴击伤害增加79%"/>
-    <string name="h24" value="暴击率增加44%，暴击伤害增加82%"/>
-    <string name="h25" value="暴击率增加45%，暴击伤害增加85%"/>
-    <string name="h26" value="暴击率增加46%，暴击伤害增加88%"/>
-    <string name="h27" value="暴击率增加47%，暴击伤害增加91%"/>
-    <string name="h28" value="暴击率增加48%，暴击伤害增加94%"/>
-    <string name="h29" value="暴击率增加49%，暴击伤害增加97%"/>
-    <string name="h3" value="暴击率增加23%，暴击伤害增加19%"/>
-    <string name="h30" value="暴击率增加50%，暴击伤害增加100%"/>
-    <string name="h4" value="暴击率增加24%，暴击伤害增加22%"/>
-    <string name="h5" value="暴击率增加25%，暴击伤害增加25%"/>
-    <string name="h6" value="暴击率增加26%，暴击伤害增加28%"/>
-    <string name="h7" value="暴击率增加27%，暴击伤害增加31%"/>
-    <string name="h8" value="暴击率增加28%，暴击伤害增加34%"/>
-    <string name="h9" value="暴击率增加29%，暴击伤害增加37%"/>
+    <string name="h1" value="暴击率增加1%，暴击伤害增加1%"/>
+    <string name="h10" value="暴击率增加10%，暴击伤害增加10%"/>
+    <string name="h11" value="暴击率增加11%，暴击伤害增加11%"/>
+    <string name="h12" value="暴击率增加12%，暴击伤害增加12%"/>
+    <string name="h13" value="暴击率增加13%，暴击伤害增加13%"/>
+    <string name="h14" value="暴击率增加14%，暴击伤害增加14%"/>
+    <string name="h15" value="暴击率增加15%，暴击伤害增加15%"/>
+    <string name="h16" value="暴击率增加16%，暴击伤害增加16%"/>
+    <string name="h17" value="暴击率增加17%，暴击伤害增加17%"/>
+    <string name="h18" value="暴击率增加18%，暴击伤害增加18%"/>
+    <string name="h19" value="暴击率增加19%，暴击伤害增加19%"/>
+    <string name="h2" value="暴击率增加2%，暴击伤害增加2%"/>
+    <string name="h20" value="暴击率增加20%，暴击伤害增加20%"/>
+    <string name="h21" value="暴击率增加21%，暴击伤害增加21%"/>
+    <string name="h22" value="暴击率增加22%，暴击伤害增加22%"/>
+    <string name="h23" value="暴击率增加23%，暴击伤害增加23%"/>
+    <string name="h24" value="暴击率增加24%，暴击伤害增加24%"/>
+    <string name="h25" value="暴击率增加25%，暴击伤害增加25%"/>
+    <string name="h26" value="暴击率增加26%，暴击伤害增加26%"/>
+    <string name="h27" value="暴击率增加27%，暴击伤害增加27%"/>
+    <string name="h28" value="暴击率增加28%，暴击伤害增加28%"/>
+    <string name="h29" value="暴击率增加29%，暴击伤害增加29%"/>
+    <string name="h3" value="暴击率增加3%，暴击伤害增加3%"/>
+    <string name="h30" value="暴击率增加30%，暴击伤害增加30%"/>
+    <string name="h4" value="暴击率增加4%，暴击伤害增加4%"/>
+    <string name="h5" value="暴击率增加5%，暴击伤害增加5%"/>
+    <string name="h6" value="暴击率增加6%，暴击伤害增加6%"/>
+    <string name="h7" value="暴击率增加7%，暴击伤害增加7%"/>
+    <string name="h8" value="暴击率增加8%，暴击伤害增加8%"/>
+    <string name="h9" value="暴击率增加9%，暴击伤害增加9%"/>
     <string name="name" value="强力投掷"/>
     <string name="h31" value="出现比率50%，攻击力202%"/>
     <string name="h32" value="出现比率51%，攻击力204%"/>

@@ -343,7 +343,7 @@ public final class GmCommandsLv4 {
                                 // nothing to store, the pickup effect already ran
                             } else if (ItemId.isNxCard(drop.getItemId())) {
                                 target.getCashShop().gainCash(1, drop.getItemId() == ItemId.NX_CARD_100 ? 100 : 250);
-                            } else if (drop.getItemId() >= 5000000 && drop.getItemId() <= 5000100) {
+                            } else if (ItemId.isPet(drop.getItemId())) {
                                 int petId = Pet.createPet(drop.getItemId());
                                 if (petId == -1) {
                                     left++;

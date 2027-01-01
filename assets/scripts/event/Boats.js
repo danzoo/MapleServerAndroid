@@ -14,6 +14,25 @@ var invasionStartTime = 3 * 60 * 1000; //The time to balrog ship approach
 var invasionDelayTime = 1 * 60 * 1000; //The time to balrog ship approach
 var invasionDelay = 5 * 1000; //The time that spawn balrog
 
+// Trips run on wall-clock rounds of beginTime + rideTime (15 minutes), so the dock
+// clock and the schedule always agree: boarding opens at :00/:15/:30/:45, the ship
+// leaves 5 minutes later and arrives exactly on the next round.
+var slotBase = 0;
+
+function nowMs() {
+    return new Date().getTime();
+}
+
+function delayUntil(timestamp) {
+    var delay = timestamp - nowMs();
+    return delay > 0 ? delay : 0;
+}
+
+function currentSlotBase() {
+    var cycle = beginTime + rideTime;
+    return Math.floor(nowMs() / cycle) * cycle;
+}
+
 function init() {
     closeTime = em.getTransportationTime(closeTime);
     beginTime = em.getTransportationTime(beginTime);
@@ -33,17 +52,35 @@ function init() {
 
     Ellinia_docked.setDocked(true);
     Orbis_docked.setDocked(true);
+    em.setProperty("haveBalrog", "false");
 
-    scheduleNew();
+    slotBase = currentSlotBase();
+    var offset = nowMs() - slotBase;
+    if (offset < closeTime) {
+        startBoarding();
+    } else if (offset < beginTime) {
+        stopentry();
+        em.setProperty("docked", "true");
+        em.schedule("takeoff", delayUntil(slotBase + beginTime));
+    } else {
+        stopentry();
+        em.setProperty("docked", "false");
+        Ellinia_docked.broadcastShip(false);
+        Orbis_docked.broadcastShip(false);
+        em.schedule("arrived", delayUntil(slotBase + beginTime + rideTime));
+    }
+}
+
+function startBoarding() {
+    em.setProperty("docked", "true");
+    em.setProperty("entry", "true");
+    em.schedule("stopentry", delayUntil(slotBase + closeTime));
+    em.schedule("takeoff", delayUntil(slotBase + beginTime));
 }
 
 function scheduleNew() {
-    em.setProperty("docked", "true");
-
-    em.setProperty("entry", "true");
-    em.setProperty("haveBalrog", "false");
-    em.schedule("stopentry", closeTime);
-    em.schedule("takeoff", beginTime);
+    slotBase += beginTime + rideTime;
+    startBoarding();
 }
 
 function stopentry() {
@@ -63,7 +100,7 @@ function takeoff() {
     if (Math.random() < 0.42) {
         em.schedule("approach", (invasionStartTime + Math.trunc((Math.random() * invasionDelayTime))));
     }
-    em.schedule("arrived", rideTime);
+    em.schedule("arrived", delayUntil(slotBase + beginTime + rideTime));
 }
 
 function arrived() {
@@ -71,6 +108,10 @@ function arrived() {
     Orbis_Boat_Cabin.warpEveryone(Orbis_Station.getId(), 0);
     Boat_to_Ellinia.warpEveryone(Ellinia_docked.getId(), 1);
     Ellinia_Boat_Cabin.warpEveryone(Ellinia_docked.getId(), 1);
+    Boat_to_Orbis.moveOfflinePassengersTo(Orbis_Station.getId(), 0);
+    Orbis_Boat_Cabin.moveOfflinePassengersTo(Orbis_Station.getId(), 0);
+    Boat_to_Ellinia.moveOfflinePassengersTo(Ellinia_docked.getId(), 1);
+    Ellinia_Boat_Cabin.moveOfflinePassengersTo(Ellinia_docked.getId(), 1);
     Orbis_docked.broadcastShip(true);
     Ellinia_docked.broadcastShip(true);
     Boat_to_Orbis.broadcastEnemyShip(false);

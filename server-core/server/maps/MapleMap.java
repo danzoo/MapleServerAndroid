@@ -23,6 +23,8 @@ package server.maps;
 
 import android.graphics.Point;
 import android.graphics.Rect;
+import android.content.ContentValues;
+import android.database.sqlite.SQLiteException;
 import client.BuffStat;
 import client.Character;
 import client.Client;
@@ -61,6 +63,7 @@ import server.partyquest.CarnivalFactory;
 import server.partyquest.CarnivalFactory.MCSkill;
 import server.partyquest.GuardianSpawnPoint;
 import server.quest.RyanPetQuest;
+import tools.DatabaseConnection;
 import tools.PacketCreator;
 import tools.Pair;
 import tools.Randomizer;
@@ -92,6 +95,8 @@ public class MapleMap {
     private static final long SLOW_KILL_NANOS = MILLISECONDS.toNanos(250);
     private static final List<MapObjectType> rangedMapobjectTypes = Arrays.asList(MapObjectType.SHOP, MapObjectType.ITEM, MapObjectType.NPC, MapObjectType.MONSTER, MapObjectType.DOOR, MapObjectType.SUMMON, MapObjectType.REACTOR);
     private static final Map<Integer, Pair<Integer, Integer>> dropBoundsCache = new HashMap<>(100);
+    // How far a drop's fan-out x is kept from the ends of the platform it is clamped onto.
+    private static final int PLATFORM_DROP_MARGIN = 8;
 
     // Longest a mob death and its loot may be held back to line up with the blow that caused it.
     // The length comes out of the attacker's own packet, so it is not something to trust outright.
@@ -118,6 +123,11 @@ public class MapleMap {
     private Map<Integer, Foothold> footholdsById = Collections.emptyMap();
     private Pair<Integer, Integer> xLimits;  // caches the min and max x's with available footholds
     private final Rect mapArea = new Rect();
+    // Bounds of the walkable footholds. mapArea is the WZ view rectangle (what the camera shows);
+    // on many maps it is narrower than the terrain or starts below its highest platforms, so drop
+    // placement is measured against the terrain itself instead.
+    private final Rect terrainBounds = new Rect();
+    private boolean hasTerrainBounds = false;
     private final int mapid;
     private final AtomicInteger runningOid = new AtomicInteger(1000000001);
     private final int returnMapId;
@@ -528,9 +538,11 @@ public class MapleMap {
     }
 
     /**
-     * Projects the original fan-out x onto the dropper's connected platform. Returns null when
-     * that x is past either end, so the normal downward search can land it on a lower platform.
-     * This must run before a generic search can clamp x or replace it with the fallback point.
+     * Projects the fan-out x onto the dropper's connected platform, clamped back inside the
+     * platform ends so loot dropped by a monster standing on a ledge rests on that ledge instead
+     * of sailing past the end and falling onto a lower platform, often off screen and out of
+     * pickup reach. Returns null only when the dropper has no walkable platform under it, leaving
+     * the generic downward search to pick a landing spot.
      */
     private Point pointOnPlatform(final Point dropper, final Point dropPos) {
         // A standing point is a whole pixel while a slope puts the surface a fraction off it, so
@@ -559,17 +571,28 @@ public class MapleMap {
             platform.add(fh);
         }
 
-        if (dropPos.x < left || dropPos.x > right) {
-            return null;
+        int dropX = dropPos.x;
+        if (dropX < left || dropX > right) {
+            // A short platform must not turn the two margins into an inverted clamp range.
+            int margin = Math.min(PLATFORM_DROP_MARGIN, Math.max(0, (right - left) / 2));
+            dropX = Math.max(left + margin, Math.min(right - margin, dropX));
         }
 
         for (Foothold fh : platform) {
-            if (fh.getX1() <= dropPos.x && fh.getX2() >= dropPos.x) {
-                return new Point(dropPos.x, footingY(fh, dropPos.x));
+            if (fh.getX1() <= dropX && fh.getX2() >= dropX) {
+                return new Point(dropX, footingY(fh, dropX));
             }
         }
 
         return null;
+    }
+
+    // Terrain bounds rather than mapArea: the latter is the WZ view rectangle and can be
+    // narrower than the footholds, whose lowest/highest platforms would then be rejected.
+    private boolean onTerrain(int x, int y) {
+        return !hasTerrainBounds
+                || (x >= terrainBounds.left && x <= terrainBounds.right
+                    && y >= terrainBounds.top && y <= terrainBounds.bottom);
     }
 
     public void generateMapDropRangeCache() {
@@ -580,10 +603,12 @@ public class MapleMap {
             if (bounds != null) {
                 xLimits = bounds;
             } else {
-                // assuming MINIMAP always have an equal-greater picture representation of the map area (players won't walk beyond the area known by the minimap).
-                Point lp = new Point(mapArea.left, mapArea.top);
-                Point rp = new Point(mapArea.left + mapArea.width(), mapArea.top);
-                Point fallback = new Point(mapArea.left + (mapArea.width() / 2), mapArea.top);
+                int boundLeft = hasTerrainBounds ? terrainBounds.left : mapArea.left;
+                int boundTop = hasTerrainBounds ? terrainBounds.top : mapArea.top;
+                int boundRight = hasTerrainBounds ? terrainBounds.right : mapArea.left + mapArea.width();
+                Point lp = new Point(boundLeft, boundTop);
+                Point rp = new Point(boundRight, boundTop);
+                Point fallback = new Point(boundLeft + (boundRight - boundLeft) / 2, boundTop);
 
                 lp = bsearchDropPos(lp, fallback);  // approximated leftmost fh node position
                 rp = bsearchDropPos(rp, fallback);  // approximated rightmost fh node position
@@ -636,7 +661,7 @@ public class MapleMap {
             ret = bsearchDropPos(initial, fallback);
         }
 
-        if (!mapArea.contains(ret.x, ret.y)) { // found drop pos outside the map :O
+        if (!onTerrain(ret.x, ret.y)) { // found drop pos outside the map :O
             return fallback;
         }
 
@@ -649,7 +674,7 @@ public class MapleMap {
      */
     public Point calcDropPos(final Point initial, final Point fallback, final Point dropper) {
         Point platformPos = pointOnPlatform(dropper, initial);
-        if (platformPos != null && mapArea.contains(platformPos.x, platformPos.y)) {
+        if (platformPos != null && onTerrain(platformPos.x, platformPos.y)) {
             return platformPos;
         }
 
@@ -3300,8 +3325,36 @@ public class MapleMap {
         this.footholds = footholds;
 
         footholdsById = new HashMap<>(allFootholds.size() * 2);
+        boolean any = false;
+        int minX = 0, maxX = 0, minY = 0, maxY = 0;
         for (final Foothold fh : allFootholds) {
             footholdsById.put(fh.getId(), fh);
+
+            if (fh.isWall()) {
+                continue;
+            }
+
+            int x1 = Math.min(fh.getX1(), fh.getX2());
+            int x2 = Math.max(fh.getX1(), fh.getX2());
+            int y1 = Math.min(fh.getY1(), fh.getY2());
+            int y2 = Math.max(fh.getY1(), fh.getY2());
+            if (!any) {
+                minX = x1;
+                maxX = x2;
+                minY = y1;
+                maxY = y2;
+                any = true;
+            } else {
+                minX = Math.min(minX, x1);
+                maxX = Math.max(maxX, x2);
+                minY = Math.min(minY, y1);
+                maxY = Math.max(maxY, y2);
+            }
+        }
+
+        if (any) {
+            terrainBounds.set(minX, minY, maxX, maxY);
+            hasTerrainBounds = true;
         }
     }
 
@@ -4121,6 +4174,21 @@ public class MapleMap {
 
         for (Character chr : players) {
             chr.changeMap(to, pto);
+        }
+    }
+
+    // Passengers who logged out on a ride map are no longer in its player list, so warpEveryone
+    // skips them. Persist their arrival when the ship docks, so a later login lands at the
+    // destination instead of being put aboard a following voyage.
+    public void moveOfflinePassengersTo(int arrivalMapId, int arrivalPortal) {
+        try {
+            ContentValues values = new ContentValues();
+            values.put("map", arrivalMapId);
+            values.put("spawnpoint", arrivalPortal);
+            DatabaseConnection.getConnection().update("characters", values, "map=?",
+                    new String[]{String.valueOf(mapid)});
+        } catch (SQLiteException e) {
+            log.error("moveOfflinePassengersTo error for map {}", mapid, e);
         }
     }
 

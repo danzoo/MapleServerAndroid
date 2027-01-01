@@ -51,25 +51,38 @@ public final class PetFoodHandler extends AbstractPacketHandler {
             c.sendPacket(PacketCreator.enableActions());
             return;
         }
-        int previousFullness = 100;
-        byte slot = 0;
-        Pet[] pets = chr.getPets();
-        for (byte i = 0; i < 3; i++) {
-            if (pets[i] != null) {
-                if (pets[i].getFullness() < previousFullness) {
-                    slot = i;
-                    previousFullness = pets[i].getFullness();
-                }
-            }
-        }
-
-        Pet pet = chr.getPet(slot);
-        if (pet == null) {
-            return;
-        }
 
         short pos = p.readShort();
         int itemId = p.readInt();
+
+        // The pet tooltip sends the pet it was opened for. Callers that send no pet id keep the
+        // former behaviour of feeding the hungriest pet.
+        Pet pet = null;
+        if (p.available() >= 4) {
+            int petId = p.readInt();
+            if (petId != 0) {
+                pet = chr.getPet(chr.getPetIndex(petId));
+            }
+        }
+
+        if (pet == null) {
+            int previousFullness = 100;
+            byte slot = 0;
+            Pet[] pets = chr.getPets();
+            for (byte i = 0; i < 3; i++) {
+                if (pets[i] != null) {
+                    if (pets[i].getFullness() < previousFullness) {
+                        slot = i;
+                        previousFullness = pets[i].getFullness();
+                    }
+                }
+            }
+
+            pet = chr.getPet(slot);
+        }
+        if (pet == null) {
+            return;
+        }
 
         if (c.tryacquireClient()) {
             try {

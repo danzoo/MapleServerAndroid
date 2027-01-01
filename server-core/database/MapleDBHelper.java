@@ -45,7 +45,24 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         migrateEquipDetailStats();
         migrateEquipAffixTables();
         migrateEquipAffixStatLabels();
+        migratePetAcquireInfo();
         EquipAffix.loadFromDatabase(getWritableDatabase());
+    }
+
+    private void migratePetAcquireInfo() {
+        SQLiteDatabase db = getWritableDatabase();
+        java.util.Set<String> existing = new java.util.HashSet<>();
+        try (android.database.Cursor cursor = db.rawQuery("PRAGMA table_info(pets)", null)) {
+            while (cursor.moveToNext()) {
+                existing.add(cursor.getString(cursor.getColumnIndexOrThrow("name")));
+            }
+        }
+        if (!existing.contains("acquired_at")) {
+            db.execSQL("ALTER TABLE pets ADD COLUMN acquired_at INTEGER NOT NULL DEFAULT 0");
+        }
+        if (!existing.contains("acquired_source")) {
+            db.execSQL("ALTER TABLE pets ADD COLUMN acquired_source INTEGER NOT NULL DEFAULT 0");
+        }
     }
 
     private void migrateEquipAffixStatLabels() {

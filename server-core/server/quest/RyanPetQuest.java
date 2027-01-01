@@ -32,9 +32,9 @@ public final class RyanPetQuest {
     public static final int PROGRESS_FOUND = 0;
     public static final int PROGRESS_PET = 1;
 
-    // Dog, brown/black cats, pink/white/black rabbits, husky, turkey: the client/sprite ids from
-    // Item.wz/Pet and String.wz/Pet.img.
-    private static final int[] PET_ITEM_IDS = {5000001, 5000000, 5000004, 5000002, 5000005, 5000034, 5000006, 5000022};
+    // Dog, brown/black cats, pink/white/black rabbits, husky, turkey, mystic rooster:
+    // the client/sprite ids from Item.wz/Pet and String.wz/Pet.img.
+    private static final int[] PET_ITEM_IDS = {5000001, 5000000, 5000004, 5000002, 5000005, 5000034, 5000006, 5000022, 5000653};
     // Panda (5000008) is rare: 1% chance, otherwise uniform among PET_ITEM_IDS.
     private static final int RARE_PET_ITEM_ID = 5000008;
     private static final int RARE_PET_CHANCE_PERCENT = 1;

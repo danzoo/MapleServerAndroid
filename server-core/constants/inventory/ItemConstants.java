@@ -27,9 +27,7 @@ import constants.id.ItemId;
 import server.ItemInformationProvider;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * @author Jay Estrella
@@ -52,14 +50,6 @@ public final class ItemConstants {
     public final static short PET_ACTIVE = 0x400;
 
     public final static boolean EXPIRING_ITEMS = true;
-    public final static Set<Integer> permanentItemids = new HashSet<>();
-
-    static {
-        // i ain't going to open one gigantic itemid cache just for 4 perma itemids, no way!
-        for (int petItemId : ItemId.getPermaPets()) {
-            permanentItemids.add(petItemId);
-        }
-    }
 
     public static int getFlagByInt(int type) {
         if (type == 128) {
@@ -124,7 +114,7 @@ public final class ItemConstants {
     }
 
     public static boolean isPet(int itemId) {
-        return itemId / 1000 == 5000;
+        return itemId / 10000 == 500;
     }
 
     public static boolean isExpirablePet(int itemId) {
@@ -132,7 +122,7 @@ public final class ItemConstants {
     }
 
     public static boolean isPermanentItem(int itemId) {
-        return permanentItemids.contains(itemId);
+        return isPet(itemId);
     }
 
     public static boolean isNewYearCardEtc(int itemId) {

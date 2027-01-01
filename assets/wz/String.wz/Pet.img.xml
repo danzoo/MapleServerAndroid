@@ -60,25 +60,13 @@
     <string name="name" value="圣诞鹿"/>
     <string name="desc" value="性格有点文静.但圣诞老人选择\n它以后性格变得很活泼了.是一\n个很善良而且可爱的小驯鹿..."/>
   </imgdir>
-  <imgdir name="5000015">
-    <string name="name" value="圣诞鹿"/>
-    <string name="desc" value="性格有点文静.但圣诞老人选择\n它以后性格变得很活泼了.是一\n个很善良而且可爱的小驯鹿..."/>
-  </imgdir>
   <imgdir name="5000017">
     <string name="name" value="机器人"/>
     <string name="desc" value="天才博士制作的机器人. 虽然是\n机器但是拥有人类的情感..."/>
   </imgdir>
-  <imgdir name="5000018">
-    <string name="name" value="雪犬"/>
-    <string name="desc" value="性格开朗.但有时候比较文静.饭\n量不多.聪明,很听话..."/>
-  </imgdir>
   <imgdir name="5000020">
     <string name="name" value="小白雪人"/>
     <string name="desc" value="小白雪人会默默地陪在主人身边\n,是个值得信赖的好伙伴!它会默\n默地为主人完成很多事情喔!"/>
-  </imgdir>
-  <imgdir name="5000021">
-    <string name="name" value="猴子"/>
-    <string name="desc" value="生性开朗,好奇心很重,带有自己\n的聊天窗口与名牌..."/>
   </imgdir>
   <imgdir name="5000022">
     <string name="name" value="火鸡"/>
@@ -203,18 +191,6 @@
   <imgdir name="5000066">
     <string name="name" value="啊呜啊呜"/>
     <string name="desc" value="幸运宠,全身上下散发着金色光\n芒的小老虎啊呜啊呜. "/>
-  </imgdir>
-  <imgdir name="5000100">
-    <string name="name" value="花蘑菇仔"/>
-    <string name="desc" value="特别喜欢闪烁的石头,性格开朗\n的花蘑菇仔.#c拥有永恒的生命.#"/>
-  </imgdir>
-  <imgdir name="5000101">
-    <string name="name" value="小白虎"/>
-    <string name="desc" value="性格温顺的小白虎,即使是陌生\n人也会马上变得很亲密.#c拥有永\n恒的生命.#"/>
-  </imgdir>
-  <imgdir name="5000102">
-    <string name="name" value="小白雪人"/>
-    <string name="desc" value="受到威舍的魔法,而诞生的#c小白\n雪人#.#c拥有永恒的生命.#"/>
   </imgdir>
   <imgdir name="5000016">
     <string name="name" value="云豹"/>

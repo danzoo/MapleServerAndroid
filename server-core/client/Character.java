@@ -68,6 +68,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import scripting.AbstractPlayerInteraction;
 import scripting.event.EventInstanceManager;
+import scripting.event.EventManager;
 import scripting.item.ItemScriptManager;
 import server.*;
 import server.ExpLogger.ExpLogRecord;
@@ -7662,6 +7663,51 @@ public class Character extends AbstractCharacterObject {
         updateRemainingSp(remainingSp, GameConstants.getSkillBook(job.getId()));
     }
 
+    // A passenger is saved on the boarded map (waiting room, deck or cabin) rather than the
+    // departure dock the maps' forced return would give. On login the Boats event decides where
+    // the passenger belongs: waiting on the pier while boarding is open, inside the cabin while
+    // the ship is at sea, or at the destination once the ship is back at dock (the voyage has
+    // ended).
+    private void resolveBoardedBoat(Client client, MapManager mapManager) {
+        EventManager boats = client.getEventManager("Boats");
+        String docked = boats != null ? boats.getProperty("docked") : null;
+
+        if (docked == null) {  // Boats event unavailable: keep the former forced-return behaviour
+            moveToLoginMap(mapManager, map.getForcedReturnId(), 0);
+            return;
+        }
+
+        if (MapId.isBoatWaitingRoom(mapid)) {
+            if ("true".equals(boats.getProperty("entry"))) {
+                return;  // boarding still open: takeoff will carry the waiting passenger aboard
+            }
+            if ("false".equals(docked)) {
+                moveToLoginMap(mapManager, MapId.getBoatCabinMap(mapid), 0);
+            } else {
+                moveToLoginMap(mapManager, MapId.getBoatDeckMap(mapid), 0);
+            }
+            return;
+        }
+
+        if ("false".equals(docked)) {
+            moveToLoginMap(mapManager, MapId.getBoatCabinMap(mapid), 0);  // ships at sea: spawn in the cabin
+            return;
+        }
+
+        moveToLoginMap(mapManager, MapId.getBoatArrivalMap(mapid), MapId.getBoatArrivalPortal(mapid));
+    }
+
+    private void moveToLoginMap(MapManager mapManager, int targetMapId, int targetPortal) {
+        MapleMap target = mapManager.getMap(targetMapId);
+        if (target == null) {
+            return;
+        }
+
+        map = target;
+        mapid = targetMapId;
+        initialSpawnPoint = targetPortal;
+    }
+
     public static Character loadCharFromDB(final int charid, Client client, boolean channelserver) throws SQLiteException {
         Character ret = new Character(Server.getInstance().getContext());
         ret.client = client;
@@ -8037,6 +8083,8 @@ public class Character extends AbstractCharacterObject {
 
                         if (ret.map == null) {
                             ret.map = mapManager.getMap(MapId.HENESYS);
+                        } else if (MapId.isBoatPassengerMap(ret.mapid)) {
+                            ret.resolveBoardedBoat(client, mapManager);
                         }
                         Portal portal = ret.map.getPortal(ret.initialSpawnPoint);
                         if (portal == null) {
@@ -9494,6 +9542,9 @@ public class Character extends AbstractCharacterObject {
 
                     if (map == null || (cashshop != null && cashshop.isOpened())) {
                         values.put("map", mapid);
+                    } else if (getHp() >= 1 && MapId.isBoatPassengerMap(map.getId())) {
+                        // keep the boarded ride (waiting room, deck or cabin) instead of the map's forced return dock
+                        values.put("map", map.getId());
                     } else {
                         if (map.getForcedReturnId() != MapId.NONE) {
                             values.put("map", map.getForcedReturnId());

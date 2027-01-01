@@ -51,6 +51,25 @@ var closeTime = 4 * 60 * 1000; //The time to close the gate
 var beginTime = 5 * 60 * 1000; //The time to begin the ride
 var rideTime = 5 * 60 * 1000; //The time that require move to destination
 
+// Trips run on wall-clock rounds of beginTime + rideTime (10 minutes), so the dock
+// clock and the schedule always agree: boarding opens at :00/:10/:20..., the ship
+// leaves 5 minutes later and arrives exactly on the next round.
+var slotBase = 0;
+
+function nowMs() {
+    return new Date().getTime();
+}
+
+function delayUntil(timestamp) {
+    var delay = timestamp - nowMs();
+    return delay > 0 ? delay : 0;
+}
+
+function currentSlotBase() {
+    var cycle = beginTime + rideTime;
+    return Math.floor(nowMs() / cycle) * cycle;
+}
+
 function init() {
     closeTime = em.getTransportationTime(closeTime);
     beginTime = em.getTransportationTime(beginTime);
@@ -65,17 +84,39 @@ function init() {
     Orbis_Station = em.getChannelServer().getMapFactory().getMap(200000100);
     Leafre_Station = em.getChannelServer().getMapFactory().getMap(240000100);
 
-    scheduleNew();
+    Orbis_docked.setDocked(true);
+    Leafre_docked.setDocked(true);
+
+    slotBase = currentSlotBase();
+    var offset = nowMs() - slotBase;
+    if (offset < closeTime) {
+        startBoarding();
+    } else if (offset < beginTime) {
+        stopEntry();
+        em.setProperty("docked", "true");
+        em.schedule("takeoff", delayUntil(slotBase + beginTime));
+    } else {
+        stopEntry();
+        em.setProperty("docked", "false");
+        Orbis_docked.broadcastShip(false);
+        Leafre_docked.broadcastShip(false);
+        em.schedule("arrived", delayUntil(slotBase + beginTime + rideTime));
+    }
 }
 
-function scheduleNew() {
+function startBoarding() {
     em.setProperty("docked", "true");
     Orbis_docked.setDocked(true);
     Leafre_docked.setDocked(true);
 
     em.setProperty("entry", "true");
-    em.schedule("stopEntry", closeTime); //The time to close the gate
-    em.schedule("takeoff", beginTime); //The time to begin the ride
+    em.schedule("stopEntry", delayUntil(slotBase + closeTime)); //The time to close the gate
+    em.schedule("takeoff", delayUntil(slotBase + beginTime)); //The time to begin the ride
+}
+
+function scheduleNew() {
+    slotBase += beginTime + rideTime;
+    startBoarding();
 }
 
 function stopEntry() {
@@ -93,7 +134,7 @@ function takeoff() {
     Orbis_docked.setDocked(false);
     Leafre_docked.setDocked(false);
 
-    em.schedule("arrived", rideTime); //The time that require move to destination
+    em.schedule("arrived", delayUntil(slotBase + beginTime + rideTime)); //The time that require move to destination
 }
 
 function arrived() {

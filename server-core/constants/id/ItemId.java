@@ -194,21 +194,11 @@ public class ItemId {
     public static final int ITEM_IGNORE = 1812007;
 
     public static boolean isPet(int itemId) {
-        return itemId / 1000 == 5000;
+        return itemId / 10000 == 500;
     }
 
     // Expirable pet
     public static final int PET_SNAIL = 5000054;
-
-    // Permanent pet
-    private static final int PERMA_PINK_BEAN = 5000060;
-    private static final int PERMA_KINO = 5000100;
-    private static final int PERMA_WHITE_TIGER = 5000101;
-    private static final int PERMA_MINI_YETI = 5000102;
-
-    public static int[] getPermaPets() {
-        return new int[]{PERMA_PINK_BEAN, PERMA_KINO, PERMA_WHITE_TIGER, PERMA_MINI_YETI};
-    }
 
     // Maker
     public static final int BASIC_MONSTER_CRYSTAL_1 = 4260000;

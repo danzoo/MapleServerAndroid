@@ -593,14 +593,22 @@ public class AbstractPlayerInteraction {
         return gainItem(id, quantity, randomStats, showMessage, expires, null);
     }
 
+    public Item gainPetItem(int id, int source) {
+        return gainItem(id, (short) 1, false, true, -1, null, source);
+    }
+
     public Item gainItem(int id, short quantity, boolean randomStats, boolean showMessage, long expires, Pet from) {
+        return gainItem(id, quantity, randomStats, showMessage, expires, from, Pet.SOURCE_NORMAL);
+    }
+
+    public Item gainItem(int id, short quantity, boolean randomStats, boolean showMessage, long expires, Pet from, int petSource) {
         Item item = null;
         Pet evolved;
         int petId = -1;
 
         if (quantity >= 0) {
             if (ItemConstants.isPet(id)) {
-                petId = Pet.createPet(id);
+                petId = Pet.createPet(id, petSource);
 
                 if (from != null) {
                     evolved = Pet.loadFromDb(id, (short) 0, petId);

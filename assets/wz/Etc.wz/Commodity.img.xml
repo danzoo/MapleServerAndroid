@@ -38171,20 +38171,6 @@
     <int name="Priority" value="15"/>
     <int name="SN" value="10102005"/>
   </imgdir>
-  <imgdir name="4328">
-    <int name="Class" value="1"/>
-    <int name="Count" value="1"/>
-    <int name="Gender" value="2"/>
-    <int name="ItemId" value="5000100"/>
-    <int name="OnSale" value="0"/>
-    <int name="PbCash" value="30"/>
-    <int name="PbGift" value="30"/>
-    <int name="PbPoint" value="30"/>
-    <int name="Period" value="0"/>
-    <int name="Price" value="9990"/>
-    <int name="Priority" value="15"/>
-    <int name="SN" value="10102006"/>
-  </imgdir>
   <imgdir name="4329">
     <int name="Class" value="1"/>
     <int name="Count" value="1"/>
@@ -38306,34 +38292,6 @@
     <int name="Price" value="7000"/>
     <int name="Priority" value="15"/>
     <int name="SN" value="10102014"/>
-  </imgdir>
-  <imgdir name="4337">
-    <int name="Class" value="1"/>
-    <int name="Count" value="1"/>
-    <int name="Gender" value="2"/>
-    <int name="ItemId" value="5000101"/>
-    <int name="OnSale" value="0"/>
-    <int name="PbCash" value="30"/>
-    <int name="PbGift" value="30"/>
-    <int name="PbPoint" value="30"/>
-    <int name="Period" value="0"/>
-    <int name="Price" value="9990"/>
-    <int name="Priority" value="15"/>
-    <int name="SN" value="10102015"/>
-  </imgdir>
-  <imgdir name="4338">
-    <int name="Class" value="1"/>
-    <int name="Count" value="1"/>
-    <int name="Gender" value="2"/>
-    <int name="ItemId" value="5000102"/>
-    <int name="OnSale" value="0"/>
-    <int name="PbCash" value="30"/>
-    <int name="PbGift" value="30"/>
-    <int name="PbPoint" value="30"/>
-    <int name="Period" value="0"/>
-    <int name="Price" value="9990"/>
-    <int name="Priority" value="15"/>
-    <int name="SN" value="10102016"/>
   </imgdir>
   <imgdir name="4339">
     <int name="Class" value="1"/>
@@ -82805,48 +82763,6 @@
     <int name="Price" value="4100"/>
     <int name="Priority" value="9"/>
     <int name="SN" value="60000079"/>
-  </imgdir>
-  <imgdir name="8244">
-    <int name="Class" value="0"/>
-    <int name="Count" value="1"/>
-    <int name="Gender" value="2"/>
-    <int name="ItemId" value="5000100"/>
-    <int name="OnSale" value="0"/>
-    <int name="PbCash" value="30"/>
-    <int name="PbGift" value="30"/>
-    <int name="PbPoint" value="30"/>
-    <int name="Period" value="0"/>
-    <int name="Price" value="9990"/>
-    <int name="Priority" value="12"/>
-    <int name="SN" value="60000080"/>
-  </imgdir>
-  <imgdir name="8245">
-    <int name="Class" value="0"/>
-    <int name="Count" value="1"/>
-    <int name="Gender" value="2"/>
-    <int name="ItemId" value="5000101"/>
-    <int name="OnSale" value="0"/>
-    <int name="PbCash" value="30"/>
-    <int name="PbGift" value="30"/>
-    <int name="PbPoint" value="30"/>
-    <int name="Period" value="0"/>
-    <int name="Price" value="9990"/>
-    <int name="Priority" value="12"/>
-    <int name="SN" value="60000081"/>
-  </imgdir>
-  <imgdir name="8246">
-    <int name="Class" value="0"/>
-    <int name="Count" value="1"/>
-    <int name="Gender" value="2"/>
-    <int name="ItemId" value="5000102"/>
-    <int name="OnSale" value="0"/>
-    <int name="PbCash" value="30"/>
-    <int name="PbGift" value="30"/>
-    <int name="PbPoint" value="30"/>
-    <int name="Period" value="0"/>
-    <int name="Price" value="9990"/>
-    <int name="Priority" value="12"/>
-    <int name="SN" value="60000082"/>
   </imgdir>
   <imgdir name="8247">
     <int name="Count" value="1"/>

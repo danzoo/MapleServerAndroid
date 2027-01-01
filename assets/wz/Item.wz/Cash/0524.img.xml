@@ -15,7 +15,6 @@
       <int name="0" value="5000011"/>
       <int name="1" value="5000007"/>
       <int name="2" value="5000013"/>
-      <int name="3" value="5000021"/>
       <int name="inc" value="100"/>
     </imgdir>
   </imgdir>
@@ -51,8 +50,7 @@
       <int name="0" value="5000001"/>
       <int name="1" value="5000006"/>
       <int name="2" value="5000007"/>
-      <int name="3" value="5000018"/>
-      <int name="4" value="5000037"/>
+      <int name="3" value="5000037"/>
       <int name="inc" value="100"/>
     </imgdir>
   </imgdir>
@@ -109,8 +107,7 @@
       <int name="2" value="5000007"/>
       <int name="3" value="5000013"/>
       <int name="4" value="5000014"/>
-      <int name="5" value="5000015"/>
-      <int name="6" value="5000034"/>
+      <int name="5" value="5000034"/>
       <int name="inc" value="100"/>
     </imgdir>
   </imgdir>
@@ -132,7 +129,6 @@
       <int name="3" value="5000007"/>
       <int name="4" value="5000012"/>
       <int name="5" value="5000044"/>
-      <int name="6" value="5000101"/>
       <int name="inc" value="100"/>
     </imgdir>
   </imgdir>
@@ -150,7 +146,6 @@
     <imgdir name="spec">
       <int name="0" value="5000020"/>
       <int name="1" value="5000007"/>
-      <int name="2" value="5000102"/>
       <int name="inc" value="100"/>
     </imgdir>
   </imgdir>
@@ -302,7 +297,6 @@
     <imgdir name="spec">
       <int name="0" value="5000042"/>
       <int name="1" value="5000046"/>
-      <int name="2" value="5000100"/>
       <int name="inc" value="100"/>
     </imgdir>
   </imgdir>
