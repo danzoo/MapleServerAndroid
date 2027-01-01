@@ -356,7 +356,8 @@ public enum SendOpcode {
     VEGA_SCROLL(0x166),
     WILD_PET(0x1A0),
     NOTICE_BALLOON(0x1A1),
-    CHAR_INFO_PART(0x1A2);
+    CHAR_INFO_PART(0x1A2),
+    MONSTER_BOOK_KILLS(0x1A3);
     private int code = -2;
 
     SendOpcode(int code) {

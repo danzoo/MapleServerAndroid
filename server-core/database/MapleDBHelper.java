@@ -46,7 +46,15 @@ public class MapleDBHelper extends SQLiteOpenHelper {
         migrateEquipAffixTables();
         migrateEquipAffixStatLabels();
         migratePetAcquireInfo();
+        migrateMonsterBookKills();
         EquipAffix.loadFromDatabase(getWritableDatabase());
+    }
+
+    private void migrateMonsterBookKills() {
+        SQLiteDatabase db = getWritableDatabase();
+        db.execSQL("CREATE TABLE IF NOT EXISTS monsterbook_kills ("
+            + "charid INTEGER NOT NULL, mobid INTEGER NOT NULL, kills INTEGER NOT NULL DEFAULT 0, "
+            + "PRIMARY KEY (charid, mobid))");
     }
 
     private void migratePetAcquireInfo() {

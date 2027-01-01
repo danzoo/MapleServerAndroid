@@ -2321,6 +2321,7 @@ public class Character extends AbstractCharacterObject {
             String whereClause6 = "charid = ?";
             String[] whereArgs6 = {String.valueOf(cid)};
             con.delete("monsterbook", whereClause6, whereArgs6);
+            con.delete("monsterbook_kills", whereClause6, whereArgs6);
 
             String whereClause7 = "id = ?";
             String[] whereArgs7 = {String.valueOf(cid)};
@@ -7946,6 +7947,7 @@ public class Character extends AbstractCharacterObject {
                 }
                     ret.monsterbook = new MonsterBook();
                     ret.monsterbook.loadCards(charid, con);
+                    ret.monsterbook.loadKills(charid, con);
                 if (vanquisherStageIdx != -1) {
                     ret.vanquisherStage = cursor.getInt(vanquisherStageIdx);
                 }
@@ -9601,6 +9603,7 @@ public class Character extends AbstractCharacterObject {
                     final long monsterBookStartedAt = System.nanoTime();
                     try {
                         monsterbook.saveCards(con, id);
+                        monsterbook.saveKills(con, id);
                     } finally {
                         timing.monsterBookNanos = System.nanoTime() - monsterBookStartedAt;
                     }
@@ -10523,7 +10526,7 @@ public class Character extends AbstractCharacterObject {
             }
 
             if (quantity <= iQuant && iQuant > 0) {
-                InventoryManipulator.removeFromSlot(c, type, (byte) slot, quantity, false);
+                InventoryManipulator.removeFromSlot(c, type, slot, quantity, false);
                 int recvMesos = ii.getPrice(itemid, quantity);
                 if (recvMesos > 0) {
                     gainMeso(recvMesos, false);
@@ -10692,7 +10695,7 @@ public class Character extends AbstractCharacterObject {
             statups.put(s.getKey(), newVal);
         }
 
-        InventoryManipulator.removeFromSlot(c, type, (byte) slot, quantity, false);
+        InventoryManipulator.removeFromSlot(c, type, slot, quantity, false);
     }
 
     public void setShop(Shop shop) {

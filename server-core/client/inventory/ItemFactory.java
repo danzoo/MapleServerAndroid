@@ -269,7 +269,7 @@ public enum ItemFactory {
                                 flagIdx != -1) {
                             Item item = new Item(
                                     cursor.getInt(itemidIdx),
-                                    (byte) cursor.getShort(positionIdx),
+                                    cursor.getShort(positionIdx),
                                     cursor.getShort(quantityIdx),
                                     petid
                             );
@@ -436,7 +436,7 @@ public enum ItemFactory {
                                     }
 
                                     Item item = new Item(cursor.getInt(itemidIdx),
-                                            (byte) cursor.getInt(positionIdx),
+                                            (short) cursor.getInt(positionIdx),
                                             (short) (bundles * cursor.getInt(quantityIdx)),
                                             petid);
                                     item.setOwner(cursor.getString(ownerIdx));

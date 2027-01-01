@@ -71,6 +71,10 @@ public class AutobanManager {
     }
 
     public void resetMisses() {
+        if (!YamlConfig.config.server.USE_AUTOBAN) {
+            this.misses = 0;
+            return;
+        }
         if (lastmisses == misses && misses > 6) {
             samemisscount++;
         }
@@ -115,14 +119,17 @@ public class AutobanManager {
      * @return Timestamp checker
      */
     public void setTimestamp(int type, int time, int times) {
+        if (!YamlConfig.config.server.USE_AUTOBAN) {
+            return;
+        }
         if (this.timestamp[type] == time) {
             this.timestampcounter[type]++;
             if (this.timestampcounter[type] >= times) {
-                if (YamlConfig.config.server.USE_AUTOBAN) {
-                    chr.getClient().disconnect(false, false);
-                }
+                chr.getClient().disconnect(false, false);
 
-                log.info("Autoban - Chr {} was caught spamming TYPE {} and has been disconnected", chr, type);
+                if (YamlConfig.config.server.USE_AUTOBAN_LOG) {
+                    log.info("Autoban - Chr {} was caught spamming TYPE {} and has been disconnected", chr, type);
+                }
             }
         } else {
             this.timestamp[type] = time;

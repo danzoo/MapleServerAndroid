@@ -45,6 +45,7 @@ public final class MonsterBook {
     private int bookLevel = 1;
     private static final Logger log = LoggerFactory.getLogger(MonsterBook.class);
     private final Map<Integer, Integer> cards = new LinkedHashMap<>();
+    private final Map<Integer, Integer> mobKills = new LinkedHashMap<>();
     private final Lock lock = new ReentrantLock();
 
     public Set<Entry<Integer, Integer>> getCardSet() {
@@ -126,6 +127,65 @@ public final class MonsterBook {
             return Collections.unmodifiableMap(cards);
         } finally {
             lock.unlock();
+        }
+    }
+
+    public void addKill(final Client c, final int mobId) {
+        int kills;
+        lock.lock();
+        try {
+            Integer prev = mobKills.get(mobId);
+            kills = (prev == null ? 0 : prev) + 1;
+            mobKills.put(mobId, kills);
+        } finally {
+            lock.unlock();
+        }
+
+        if (c != null) {
+            c.sendPacket(PacketCreator.monsterBookKill(mobId, kills));
+        }
+    }
+
+    public Map<Integer, Integer> getKills() {
+        lock.lock();
+        try {
+            return new LinkedHashMap<>(mobKills);
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void loadKills(final int charid, SQLiteDatabase con) throws SQLiteException {
+        lock.lock();
+        try (Cursor ps = con.rawQuery("SELECT mobid, kills FROM monsterbook_kills WHERE charid = ? ORDER BY mobid ASC",
+                     new String[]{String.valueOf(charid)})) {
+            int mobidIdx = ps.getColumnIndex("mobid");
+            int killsIdx = ps.getColumnIndex("kills");
+
+            while (ps.moveToNext() && mobidIdx != -1 && killsIdx != -1) {
+                mobKills.put(ps.getInt(mobidIdx), ps.getInt(killsIdx));
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void saveKills(SQLiteDatabase con, int chrId) throws SQLiteException {
+        Map<Integer, Integer> snapshot;
+        lock.lock();
+        try {
+            snapshot = new LinkedHashMap<>(mobKills);
+        } finally {
+            lock.unlock();
+        }
+
+        for (Entry<Integer, Integer> kill : snapshot.entrySet()) {
+            ContentValues values = new ContentValues();
+            values.put("charid", chrId);
+            values.put("mobid", kill.getKey());
+            values.put("kills", kill.getValue());
+
+            con.insertWithOnConflict("monsterbook_kills", null, values, SQLiteDatabase.CONFLICT_REPLACE);
         }
     }
 

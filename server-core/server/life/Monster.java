@@ -773,6 +773,12 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public Character killBy(final Character killer) {
+        if (killer != null) {
+            Client c = killer.getClient();
+            if (c != null) {
+                killer.getMonsterBook().addKill(c, this.getId());
+            }
+        }
         distributeExperience(killer != null ? killer.getId() : 0);
 
         final Pair<Character, Boolean> lastController = aggroRemoveController();

@@ -229,6 +229,7 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
             for (Packet infoPacket : PacketCreator.getCharInfoPackets(player)) {
                 c.sendPacket(infoPacket);
             }
+            c.sendPacket(PacketCreator.monsterBookKills(player.getMonsterBook().getKills()));
             // PLAYER_MAP_TRANSFER confirms the first fully visible game frame, not just SET_FIELD parsing.
             if (!player.isHidden()) {
                 if (player.isGM() && YamlConfig.config.server.USE_AUTOHIDE_GM) {

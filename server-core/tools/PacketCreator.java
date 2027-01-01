@@ -6243,6 +6243,26 @@ public class PacketCreator {
         return p;
     }
 
+    public static Packet monsterBookKill(int mobId, int kills) {
+        final OutPacket p = OutPacket.create(SendOpcode.MONSTER_BOOK_KILLS);
+        p.writeByte(0);
+        p.writeShort(1);
+        p.writeInt(mobId);
+        p.writeInt(kills);
+        return p;
+    }
+
+    public static Packet monsterBookKills(Map<Integer, Integer> kills) {
+        final OutPacket p = OutPacket.create(SendOpcode.MONSTER_BOOK_KILLS);
+        p.writeByte(1);
+        p.writeShort(kills.size());
+        for (Entry<Integer, Integer> kill : kills.entrySet()) {
+            p.writeInt(kill.getKey());
+            p.writeInt(kill.getValue());
+        }
+        return p;
+    }
+
     public static Packet aranGodlyStats() {
         OutPacket p = OutPacket.create(SendOpcode.FORCED_STAT_SET);
         p.writeBytes(new byte[]{
