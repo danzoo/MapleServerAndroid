@@ -233,6 +233,7 @@ public final class PacketProcessor {
         registerHandler(RecvOpcode.MOB_DAMAGE_MOB, new MobDamageMobHandler());
         registerHandler(RecvOpcode.REPORT, new ReportHandler());
         registerHandler(RecvOpcode.MONSTER_BOOK_COVER, new MonsterBookCoverHandler());
+        registerHandler(RecvOpcode.MONSTER_BOOK_DROPS_REQUEST, new MonsterBookDropsRequestHandler());
         registerHandler(RecvOpcode.AUTO_DISTRIBUTE_AP, new AutoAssignHandler());
         registerHandler(RecvOpcode.MAKER_SKILL, new MakerSkillHandler());
         registerHandler(RecvOpcode.OPEN_FAMILY_PEDIGREE, new OpenFamilyPedigreeHandler());

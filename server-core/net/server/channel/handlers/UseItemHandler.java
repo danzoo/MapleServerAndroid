@@ -21,6 +21,7 @@
 */
 package net.server.channel.handlers;
 
+import android.graphics.Point;
 import client.Character;
 import client.Client;
 import client.Disease;
@@ -77,8 +78,24 @@ public final class UseItemHandler extends AbstractPacketHandler {
                 chr.dispelDebuff(Disease.CURSE);
                 remove(c, slot);
                 return;
-            } else if (ItemConstants.isTownScroll(itemId)) {
+            } else if (ItemConstants.isReturnScroll(itemId)) {
                 if (ii.getItemEffect(toUse.getItemId()).applyTo(chr)) {
+                    remove(c, slot);
+                } else {
+                    chr.dropMessage(5, "现在没有可以返回的地图。");
+                    c.sendPacket(PacketCreator.enableActions());
+                }
+                return;
+            } else if (ItemConstants.isTownScroll(itemId)) {
+                int returnMapId = chr.getMapId();
+                Point returnPosition = new Point(chr.getPosition().x, chr.getPosition().y);
+                boolean canReturn = !isOnRopeOrInAir(chr);
+
+                if (ii.getItemEffect(toUse.getItemId()).applyTo(chr)) {
+                    // Only real town scrolls (2030000-2030099) leave a return point, not the 2031xxx ticket items.
+                    if (canReturn && itemId < ItemId.RETURN_SCROLL && chr.getMapId() != returnMapId) {
+                        chr.setReturnScrollPoint(returnMapId, returnPosition);
+                    }
                     remove(c, slot);
                 }
                 return;
@@ -100,5 +117,16 @@ public final class UseItemHandler extends AbstractPacketHandler {
     private void remove(Client c, short slot) {
         InventoryManipulator.removeFromSlot(c, InventoryType.USE, slot, (short) 1, false);
         c.sendPacket(PacketCreator.enableActions());
+    }
+
+    // Client Char::State values carried in the movement stance byte (+1 when facing left):
+    // 6 = FALL (mid-air), 14 = LADDER, 16 = ROPE.
+    private static final int STANCE_FALL = 6;
+    private static final int STANCE_LADDER = 14;
+    private static final int STANCE_ROPE = 16;
+
+    private static boolean isOnRopeOrInAir(Character chr) {
+        int state = chr.getStance() & ~1;
+        return state == STANCE_FALL || state == STANCE_LADDER || state == STANCE_ROPE;
     }
 }

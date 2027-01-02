@@ -301,6 +301,8 @@ public class Character extends AbstractCharacterObject {
     private int targetHpBarHash = 0;
     private long targetHpBarTime = 0;
     private long nextWarningTime = 0;
+    private int returnScrollMap = -1;
+    private Point returnScrollPosition = null;
     private long lastExpGainTime;
     private boolean pendingNameChange; //only used to change name on logout, not to be relied upon elsewhere
     private long loginTime;
@@ -1316,6 +1318,28 @@ public class Character extends AbstractCharacterObject {
         changeMap(map_, portal_ != null ? portal_ : map_.getRandomPlayerSpawnpoint());
     }
 
+    public void setReturnScrollPoint(int mapId, Point position) {
+        this.returnScrollMap = mapId;
+        this.returnScrollPosition = new Point(position.x, position.y);
+    }
+
+    public void clearReturnScrollPoint() {
+        this.returnScrollMap = -1;
+        this.returnScrollPosition = null;
+    }
+
+    public boolean hasReturnScrollPoint() {
+        return this.returnScrollMap != -1 && this.returnScrollPosition != null;
+    }
+
+    public int getReturnScrollMap() {
+        return this.returnScrollMap;
+    }
+
+    public Point getReturnScrollPosition() {
+        return this.returnScrollPosition;
+    }
+
     public void changeMap(int map) {
         MapleMap warpMap;
         EventInstanceManager eim = getEventInstance();
@@ -1406,6 +1430,8 @@ public class Character extends AbstractCharacterObject {
         MapleMap to = getWarpMap(target.getId());
         changeMapInternal(to, pos, PacketCreator.getWarpToMap(to, 0x80, pos, this));
         canWarpMap = false;
+
+        saveCharToDB(true);
 
         canWarpCounter--;
         if (canWarpCounter == 0) {
@@ -1704,6 +1730,7 @@ public class Character extends AbstractCharacterObject {
         this.mapTransitioning.set(true);
 
         this.unregisterChairBuff();
+        this.clearReturnScrollPoint();
         Trade.cancelTrade(this, Trade.TradeResult.UNSUCCESSFUL_ANOTHER_MAP);
         this.closePlayerInteractions();
 

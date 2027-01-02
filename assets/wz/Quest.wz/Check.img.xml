@@ -4866,18 +4866,6 @@
       <string name="endscript" value="q10319e"/>
     </imgdir>
   </imgdir>
-  <imgdir name="1032">
-    <imgdir name="0">
-      <imgdir name="job">
-        <int name="0" value="0"/>
-      </imgdir>
-      <int name="lvmax" value="10"/>
-      <int name="npc" value="2102"/>
-    </imgdir>
-    <imgdir name="1">
-      <int name="npc" value="2001"/>
-    </imgdir>
-  </imgdir>
   <imgdir name="10320">
     <imgdir name="0">
       <string name="end" value="2010030800"/>
@@ -5093,24 +5081,6 @@
     <imgdir name="1">
     </imgdir>
   </imgdir>
-  <imgdir name="1033">
-    <imgdir name="0">
-      <imgdir name="job">
-        <int name="0" value="0"/>
-      </imgdir>
-      <int name="lvmax" value="10"/>
-      <int name="npc" value="2001"/>
-      <imgdir name="quest">
-        <imgdir name="0">
-          <int name="id" value="1032"/>
-          <int name="state" value="2"/>
-        </imgdir>
-      </imgdir>
-    </imgdir>
-    <imgdir name="1">
-      <int name="npc" value="2102"/>
-    </imgdir>
-  </imgdir>
   <imgdir name="10330">
     <imgdir name="0">
       <string name="end" value="2009071600"/>
@@ -5193,30 +5163,6 @@
     </imgdir>
     <imgdir name="1">
       <int name="npc" value="9000065"/>
-    </imgdir>
-  </imgdir>
-  <imgdir name="1034">
-    <imgdir name="0">
-      <imgdir name="job">
-        <int name="0" value="0"/>
-      </imgdir>
-      <int name="lvmax" value="10"/>
-      <int name="npc" value="2102"/>
-      <imgdir name="quest">
-        <imgdir name="0">
-          <int name="id" value="1033"/>
-          <int name="state" value="2"/>
-        </imgdir>
-      </imgdir>
-    </imgdir>
-    <imgdir name="1">
-      <imgdir name="item">
-        <imgdir name="0">
-          <int name="count" value="10"/>
-          <int name="id" value="4031792"/>
-        </imgdir>
-      </imgdir>
-      <int name="npc" value="2001"/>
     </imgdir>
   </imgdir>
   <imgdir name="10340">
@@ -5402,30 +5348,6 @@
         </imgdir>
       </imgdir>
       <int name="npc" value="9010010"/>
-    </imgdir>
-  </imgdir>
-  <imgdir name="1035">
-    <imgdir name="0">
-      <imgdir name="job">
-        <int name="0" value="0"/>
-      </imgdir>
-      <int name="lvmax" value="10"/>
-      <int name="npc" value="2004"/>
-    </imgdir>
-    <imgdir name="1">
-      <imgdir name="item">
-        <imgdir name="0">
-          <int name="count" value="1"/>
-          <int name="id" value="4031802"/>
-        </imgdir>
-      </imgdir>
-      <imgdir name="mob">
-        <imgdir name="0">
-          <int name="count" value="1"/>
-          <int name="id" value="9300018"/>
-        </imgdir>
-      </imgdir>
-      <int name="npc" value="2002"/>
     </imgdir>
   </imgdir>
   <imgdir name="10350">
@@ -5623,18 +5545,6 @@
       <int name="npc" value="9010010"/>
     </imgdir>
   </imgdir>
-  <imgdir name="1036">
-    <imgdir name="0">
-      <imgdir name="job">
-        <int name="0" value="0"/>
-      </imgdir>
-      <int name="lvmax" value="10"/>
-      <int name="npc" value="2003"/>
-    </imgdir>
-    <imgdir name="1">
-      <int name="npc" value="2003"/>
-    </imgdir>
-  </imgdir>
   <imgdir name="10360">
     <imgdir name="0">
       <int name="dayByDay" value="1"/>
@@ -5660,24 +5570,6 @@
         </imgdir>
       </imgdir>
       <int name="npc" value="9010010"/>
-    </imgdir>
-  </imgdir>
-  <imgdir name="1037">
-    <imgdir name="0">
-      <imgdir name="job">
-        <int name="0" value="0"/>
-      </imgdir>
-      <int name="lvmax" value="10"/>
-      <int name="npc" value="2005"/>
-    </imgdir>
-    <imgdir name="1">
-      <imgdir name="mob">
-        <imgdir name="0">
-          <int name="count" value="10"/>
-          <int name="id" value="100100"/>
-        </imgdir>
-      </imgdir>
-      <int name="npc" value="2103"/>
     </imgdir>
   </imgdir>
   <imgdir name="10370">
@@ -5706,12 +5598,6 @@
       </imgdir>
       <int name="lvmax" value="10"/>
       <int name="npc" value="2103"/>
-      <imgdir name="quest">
-        <imgdir name="0">
-          <int name="id" value="1037"/>
-          <int name="state" value="2"/>
-        </imgdir>
-      </imgdir>
     </imgdir>
     <imgdir name="1">
       <imgdir name="item">
@@ -5979,7 +5865,7 @@
       <imgdir name="job">
         <int name="0" value="0"/>
       </imgdir>
-      <int name="lvmax" value="10"/>
+      <int name="lvmax" value="200"/>
       <int name="npc" value="12000"/>
       <imgdir name="quest">
         <imgdir name="0">
@@ -6062,7 +5948,7 @@
       <imgdir name="job">
         <int name="0" value="0"/>
       </imgdir>
-      <int name="lvmax" value="10"/>
+      <int name="lvmax" value="200"/>
       <int name="npc" value="12100"/>
       <imgdir name="quest">
         <imgdir name="0">
@@ -6236,7 +6122,7 @@
       <imgdir name="job">
         <int name="0" value="0"/>
       </imgdir>
-      <int name="lvmax" value="10"/>
+      <int name="lvmax" value="200"/>
       <int name="npc" value="12100"/>
       <imgdir name="quest">
         <imgdir name="0">
@@ -6347,7 +6233,7 @@
       <imgdir name="job">
         <int name="0" value="0"/>
       </imgdir>
-      <int name="lvmax" value="10"/>
+      <int name="lvmax" value="200"/>
       <int name="npc" value="12100"/>
       <imgdir name="quest">
         <imgdir name="0">
@@ -8503,7 +8389,7 @@
       <imgdir name="job">
         <int name="0" value="0"/>
       </imgdir>
-      <int name="lvmax" value="10"/>
+      <int name="lvmax" value="200"/>
       <int name="npc" value="12100"/>
       <imgdir name="quest">
         <imgdir name="0">
@@ -8516,7 +8402,7 @@
       <imgdir name="mob">
         <imgdir name="0">
           <int name="count" value="2"/>
-          <int name="id" value="1210100"/>
+          <int name="id" value="9500102"/>
         </imgdir>
       </imgdir>
       <int name="npc" value="12100"/>
@@ -9734,7 +9620,7 @@
       <imgdir name="job">
         <int name="0" value="0"/>
       </imgdir>
-      <int name="lvmax" value="10"/>
+      <int name="lvmax" value="200"/>
       <int name="npc" value="20001"/>
       <imgdir name="quest">
         <imgdir name="0">

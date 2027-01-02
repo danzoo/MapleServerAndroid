@@ -5,9 +5,9 @@
 		       Jan Christian Meyer <vimes@odinms.de>
 
     This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU Affero General Public License as
-    published by the Free Software Foundation version 3 as published by
-    the Free Software Foundation. You may not use, modify or distribute
+    it under the terms of the GNU Affero General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version. You may not use, modify or distribute
     this program under any other version of the GNU Affero General Public
     License.
 
@@ -19,102 +19,102 @@
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
-status = -1;
 
+// 枫叶旅行社：世界旅行目的地。新加坡、马来西亚和新叶城在数据里都有地图，但没有任何
+// 传送门或 NPC 通向它们，从总览大地图又只能看地图信息，所以统一从这里开放入口。
+var destinations = [
+    [800000000, 3000, "日本的蘑菇神社"],
+    [540000000, 10000, "新加坡的中心商务区"],
+    [550000000, 10000, "马来西亚的吉隆大都市"],
+    [600000000, 10000, "新叶城"]
+];
 
-var travelFrom = [777777777, 541000000];
-var travelFee = [3000, 10000];
+// 这些区域里的地图编号前缀，用来决定“返回”落点。
+var travelRegions = [540, 541, 550, 551, 600, 610, 682, 800, 801];
 
-var travelMap = [800000000, 550000000];
-var travelPlace = ["日本的蘑菇神社", "马来西亚的潮流区"];
-var travelPlaceShort = ["蘑菇神社", "潮流都市"];
-var travelPlaceCountry = ["日本", "马来西亚"];
-var travelAgent = ["我", "#r#p9201135##k"];
-
-var travelDescription = ["想感受日本的精髓，去被称为日本文化熔炉的神社再合适不过。蘑菇神社是从远古时期就供奉独一无二的蘑菇神的圣地。",
-    "想在轻快的氛围里感受热带的热烈，马来西亚的居民会热情欢迎你。而且潮流都市本身就是当地的经济中心，那里随时都有得玩、有得逛。"];
-
-var travelDescription2 = ["去看供奉蘑菇神的女巫祝吧，我还强烈推荐你尝尝章鱼烧、炒面这些日本街头小吃。那么，我们出发去#b蘑菇神社#k吧，那里可是传说中的圣地。",
-    "到了那里，我强烈建议你去卡姆邦村走一趟。为什么？幻想主题公园鬼屋乐园你总该听说过吧？没有？那说白了就是当地最棒的游乐园，很值得去！那么，我们出发去#b马来西亚的潮流区#k。"];
-
-var travelType;
-var travelStatus;
+var status = -1;
+var choice = -1;
 
 function start() {
-    travelStatus = getTravelingStatus(cm.getPlayer().getMapId());
+    status = -1;
+    choice = -1;
     action(1, 0, 0);
 }
 
-function getTravelingStatus(mapid) {
-    for (var i = 0; i < travelMap.length; i++) {
-        if (mapid == travelMap[i]) {
-            return i;
+function isTravelRegion(mapid) {
+    var region = Math.floor(mapid / 1000000);
+
+    for (var i = 0; i < travelRegions.length; i++) {
+        if (travelRegions[i] == region) {
+            return true;
         }
     }
 
-    return -1;
-}
-
-function getTravelType(mapid) {
-    for (var i = 0; i < travelFrom.length; i++) {
-        if (mapid == travelFrom[i]) {
-            return i;
-        }
-    }
-
-    return 0;
+    return false;
 }
 
 function action(mode, type, selection) {
-    status++;
     if (mode != 1) {
-        if (mode == 0 && status == 4) {
-            status -= 2;
-        } else {
+        cm.dispose();
+        return;
+    }
+
+    status++;
+
+    if (status == 0) {
+        var saved = cm.getPlayer().peekSavedLocation("WORLDTOUR");
+        var mapid = cm.getPlayer().getMapId();
+        var text = "过腻了一成不变的日常，何不出去换换心情？我们#b枫叶旅行社#k为你推荐#b世界旅行#k！\r\n\r\n";
+
+        if (saved != -1) {
+            text += "#L" + destinations.length + "#返回旅行前的地点\r\n";
+        } else if (isTravelRegion(mapid)) {
+            text += "#L" + destinations.length + "#返回明珠港\r\n";
+        }
+
+        for (var i = 0; i < destinations.length; i++) {
+            text += "#L" + i + "#" + destinations[i][2] + "（#r" + cm.numberWithCommas(destinations[i][1]) + "金币#k）\r\n";
+        }
+
+        cm.sendSimple(text);
+    } else if (status == 1) {
+        choice = selection;
+
+        if (choice == destinations.length) {
+            var back = cm.getPlayer().getSavedLocation("WORLDTOUR");
+
+            if (back == -1) {
+                back = 104000000;
+            }
+
+            cm.warp(back);
             cm.dispose();
             return;
         }
-    }
 
-    if (travelStatus != -1) {
-        if (status == 0) {
-            cm.sendSimple("旅行怎么样？玩得开心吗？#b\r\n#L0#是的，旅行到此为止，能送我回#m" + cm.getPlayer().peekSavedLocation("WORLDTOUR") + "#k吗？\r\n#L1#不，我还想继续逛逛这里。");
-        } else if (status == 1) {
-            if (selection == 0) {
-                cm.sendNext("好的。我送你回这次出门旅行之前待的地方。以后还想再出去旅行，随时来找我！");
-            } else if (selection == 1) {
-                cm.sendOk("好吧。改了主意再告诉我。");
-                cm.dispose();
-            }
-        } else if (status == 2) {
-            var map = cm.getPlayer().getSavedLocation("WORLDTOUR");
-            if (map == -1) {
-                map = 104000000;
-            }
-
-            cm.warp(map);
+        if (cm.getMeso() < destinations[choice][1]) {
+            cm.sendNext("金币不够，没法去旅行。");
             cm.dispose();
+            return;
         }
-    } else {
-        if (status == 0) {
-            travelType = getTravelType(cm.getPlayer().getMapId());
-            cm.sendNext("过腻了一成不变的日常，何不出去换换心情？沉浸在陌生的文化里、随时学到新东西，那种感觉最棒了。是时候出门旅行了。我们#b枫叶旅行社#k为你推荐#b世界旅行#k！担心旅费？不用怕！我们#b枫叶旅行社#k精心设计了这套方案，只要#b" + cm.numberWithCommas(travelFee[travelType]) + "金币#k！");
-        } else if (status == 1) {
-            cm.sendSimple("现在为你开放的旅行目的地是：#b" + travelPlace[travelType] + "#k。" + travelAgent[travelType] + "会在那里担任你的导游为你服务。放心，目的地以后会越来越多。那么，要去" + travelPlaceShort[travelType] + "吗？#b\r\n#L0#是的，送我去" + travelPlaceShort[travelType] + "（" + travelPlaceCountry[travelType] + "）");
-        } else if (status == 2) {
-            cm.sendNext("要去#b" + travelPlace[travelType] + "#k旅行吗？" + travelDescription[travelType]);
-        } else if (status == 3) {
-            if (cm.getMeso() < travelFee[travelType]) {
-                cm.sendNext("金币不够，没法去旅行。");
-                cm.dispose();
-                return;
-            }
-            cm.sendNextPrev(travelDescription2[travelType]);
-        } else if (status == 4) {
-            cm.gainMeso(-travelFee[travelType]);
+
+        cm.sendYesNo("要去#b" + destinations[choice][2] + "#k旅行吗？需要花费#r" + cm.numberWithCommas(destinations[choice][1]) + "金币#k。现在出发吗？");
+    } else if (status == 2) {
+        var fee = destinations[choice][1];
+
+        if (cm.getMeso() < fee) {
+            cm.sendNext("金币不够，没法去旅行。");
+            cm.dispose();
+            return;
+        }
+
+        cm.gainMeso(-fee);
+
+        if (!isTravelRegion(cm.getPlayer().getMapId())) {
             cm.getPlayer().saveLocation("WORLDTOUR");
-            cm.warp(travelMap[travelType], 0);
-            cm.dispose();
         }
+
+        cm.warp(destinations[choice][0], 0);
+        cm.dispose();
     }
 }

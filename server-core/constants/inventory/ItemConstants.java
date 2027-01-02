@@ -143,7 +143,11 @@ public final class ItemConstants {
     }
 
     public static boolean isTownScroll(int itemId) {
-        return itemId >= 2030000;
+        return itemId >= 2030000 && !isReturnScroll(itemId);
+    }
+
+    public static boolean isReturnScroll(int itemId) {
+        return itemId == ItemId.RETURN_SCROLL;
     }
 
     public static boolean isCleanSlate(int scrollId) {

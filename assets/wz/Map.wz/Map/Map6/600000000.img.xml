@@ -11889,5 +11889,17 @@
       <string name="type" value="n"/>
       <int name="fh" value="78"/>
     </imgdir>
+    <imgdir name="29">
+      <string name="id" value="9000020"/>
+      <int name="x" value="100"/>
+      <int name="y" value="800"/>
+      <int name="cy" value="801"/>
+      <int name="mobTime" value="0"/>
+      <int name="rx0" value="55"/>
+      <int name="rx1" value="130"/>
+      <int name="f" value="0"/>
+      <string name="type" value="n"/>
+      <int name="fh" value="16"/>
+    </imgdir>
   </imgdir>
 </imgdir>

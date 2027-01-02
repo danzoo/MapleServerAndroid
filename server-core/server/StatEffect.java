@@ -807,23 +807,31 @@ public class StatEffect {
 
         if (moveTo != -1) {
             if (moveTo != applyto.getMapId()) {
-                MapleMap target;
-                Portal pt;
-
-                if (moveTo == MapId.NONE) {
-                    target = applyto.getMap().getReturnMap();
-                    pt = target.getRandomPlayerSpawnpoint();
-                } else {
-                    target = applyto.getClient().getWorldServer().getChannel(applyto.getClient().getChannel()).getMapFactory().getMap(moveTo);
-                    int targetid = target.getId() / 10000000;
-                    if (targetid != 60 && applyto.getMapId() / 10000000 != 61 && targetid != applyto.getMapId() / 10000000 && targetid != 21 && targetid != 20 && targetid != 12 && (applyto.getMapId() / 10000000 != 10 && applyto.getMapId() / 10000000 != 12)) {
+                if (moveTo == MapId.NONE && sourceid == ItemId.RETURN_SCROLL) {
+                    if (!applyto.hasReturnScrollPoint()) {
                         return false;
                     }
 
-                    pt = target.getRandomPlayerSpawnpoint();
-                }
+                    applyto.changeMap(applyto.getWarpMap(applyto.getReturnScrollMap()), applyto.getReturnScrollPosition());
+                } else {
+                    MapleMap target;
+                    Portal pt;
 
-                applyto.changeMap(target, pt);
+                    if (moveTo == MapId.NONE) {
+                        target = applyto.getMap().getReturnMap();
+                        pt = target.getRandomPlayerSpawnpoint();
+                    } else {
+                        target = applyto.getClient().getWorldServer().getChannel(applyto.getClient().getChannel()).getMapFactory().getMap(moveTo);
+                        int targetid = target.getId() / 10000000;
+                        if (targetid != 60 && applyto.getMapId() / 10000000 != 61 && targetid != applyto.getMapId() / 10000000 && targetid != 21 && targetid != 20 && targetid != 12 && (applyto.getMapId() / 10000000 != 10 && applyto.getMapId() / 10000000 != 12)) {
+                            return false;
+                        }
+
+                        pt = target.getRandomPlayerSpawnpoint();
+                    }
+
+                    applyto.changeMap(target, pt);
+                }
             } else {
                 return false;
             }

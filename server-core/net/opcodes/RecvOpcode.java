@@ -203,7 +203,8 @@ public enum RecvOpcode {
     MTS_OPERATION(0xFD),
     USE_MAPLELIFE(0x100),
     USE_HAMMER(0x104),
-    WILD_PET_TOUCH(0x1F1);
+    WILD_PET_TOUCH(0x1F1),
+    MONSTER_BOOK_DROPS_REQUEST(0x1F2);
 
     private int code = -2;
 

@@ -2953,7 +2953,6 @@ public class PacketCreator {
         p.writeInt(book.getNormalCard());
         p.writeInt(book.getSpecialCard());
         p.writeInt(book.getTotalCards());
-        p.writeInt(chr.getMonsterBookCover() > 0 ? ItemInformationProvider.getInstance().getCardMobId(chr.getMonsterBookCover()) : 0);
         Item medal = chr.getInventory(InventoryType.EQUIPPED).getItem((short) -49);
         if (medal != null) {
             p.writeInt(medal.getItemId());
@@ -3705,12 +3704,13 @@ public class PacketCreator {
     public static Packet getKeymap(Map<Integer, KeyBinding> keybindings) {
         final OutPacket p = OutPacket.create(SendOpcode.KEYMAP);
         p.writeByte(0);
-        // 210, not the original 90: ids 100-131 carry the client's 32 virtual quick-slot cells,
+        // 215, not the original 90: ids 100-131 carry the client's 32 virtual quick-slot cells,
         // ids 132-155 the controller's original 24 slots, ids 160-197 the on-screen pad's original
-        // 19 layout and 19 style rows, ids 198-201 the screen-only buttons' controller slots and
-        // ids 202-209 those buttons' own layout and style rows, all stored per character. The
-        // packet is positional, so this has to reach as far as the client's read loop.
-        for (int x = 0; x < 210; x++) {
+        // 19 layout and 19 style rows, ids 198-201 the screen-only buttons' controller slots,
+        // ids 202-209 those buttons' own layout and style rows and ids 210-214 the quest progress
+        // window's position/state/tracked rows, all stored per character. The packet is
+        // positional, so this has to reach as far as the client's read loop.
+        for (int x = 0; x < 215; x++) {
             KeyBinding binding = keybindings.get(x);
             if (binding != null) {
                 p.writeByte(binding.getType());
@@ -6259,6 +6259,24 @@ public class PacketCreator {
         for (Entry<Integer, Integer> kill : kills.entrySet()) {
             p.writeInt(kill.getKey());
             p.writeInt(kill.getValue());
+        }
+        return p;
+    }
+
+    public static Packet monsterBookDrops(int mobId, List<MonsterDropEntry> drops) {
+        final OutPacket p = OutPacket.create(SendOpcode.MONSTER_BOOK_DROPS);
+        p.writeInt(mobId);
+        List<Integer> itemIds = new ArrayList<>();
+        for (MonsterDropEntry drop : drops) {
+            // Skip the meso row (itemId 0), quest-only drops and monster cards: the Dropping
+            // page lists the items a mob can actually be farmed for.
+            if (drop.itemId > 0 && drop.questid == 0 && drop.itemId / 10000 != 238) {
+                itemIds.add(drop.itemId);
+            }
+        }
+        p.writeShort(itemIds.size());
+        for (int itemId : itemIds) {
+            p.writeInt(itemId);
         }
         return p;
     }

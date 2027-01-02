@@ -1662,15 +1662,6 @@
     <int name="autoStart" value="1"/>
     <string name="name" value="Artifact Hunt 1000 points acquired!"/>
   </imgdir>
-  <imgdir name="1032">
-    <string name="0" value="Apparently, #bNina#k, a proud resident of the Mushroom Town, has a little brother..."/>
-    <string name="1" value="Nina asked me to ask her brother #bSen#k what he wants for dinner. Since Sen&apos;s at the #bresidential area of Mushroom Town#k, I better go inside the house where he stays."/>
-    <string name="2" value="Sen told me he wants a tasty #bMushroom Candy#k."/>
-    <int name="area" value="20"/>
-    <string name="name" value="Nina&apos;s Brother Sen"/>
-    <int name="order" value="1"/>
-    <string name="parent" value="Nina&apos;s Request"/>
-  </imgdir>
   <imgdir name="10320">
     <string name="0" value="You have acquired 2500 points in Artifact Hunt."/>
     <string name="1" value="You have acquired 2500 points in Artifact Hunt."/>
@@ -1745,14 +1736,6 @@
     <int name="autoStart" value="1"/>
     <string name="name" value="Start the Artifact Hunt"/>
   </imgdir>
-  <imgdir name="1033">
-    <string name="1" value="What Sen wanted was a nice, tasty #bMushroom Candy#k. I better tell this to #bNina#k."/>
-    <string name="2" value="I told Nina what Sen wanted right now."/>
-    <int name="area" value="20"/>
-    <string name="name" value="What Sen Wants"/>
-    <int name="order" value="2"/>
-    <string name="parent" value="Nina&apos;s Request"/>
-  </imgdir>
   <imgdir name="10330">
     <string name="0" value="Dr. Kim at the Omega Sector HQ is holding a Physical Fitness Event! Check the #bEvent Schedule on the website#k to see what time the event will occur on your world."/>
     <string name="1" value="Transform into an Alien Gray and go to the top of the Henesys Pet-Walking Road after you answer the agents&apos; questions. The Maple Admin will tell you which agents you need to meet."/>
@@ -1782,14 +1765,6 @@
     <string name="2" value="Shall we head over to see Agent C now?"/>
     <int name="area" value="50"/>
     <string name="name" value="Special Order! Find Agent O!"/>
-  </imgdir>
-  <imgdir name="1034">
-    <string name="1" value="I told Nina Sen wanted a Mushroom Candy. She then took out ten of those from her pocket, and asked me if I could give those to him. I better go see #bSen#k right now."/>
-    <string name="2" value="When Sen received the Mushroom Candy, he seemed very grateful and even gave me 2 of those."/>
-    <int name="area" value="20"/>
-    <string name="name" value="Tasty Mushroom Candy"/>
-    <int name="order" value="3"/>
-    <string name="parent" value="Nina&apos;s Request"/>
   </imgdir>
   <imgdir name="10340">
     <string name="0" value="Cassandra told you that her crystal ball is telling her that &apos;he&apos; is coming back. Who is &apos;he,&apos; anyway? You should visit #bCassandra#k and find out more about this."/>
@@ -1866,13 +1841,6 @@
     <string name="demandSummary" value="#i1442000:# #t1442000:# #c1442000# / 1"/>
     <string name="name" value="Preparing for the Arrival"/>
   </imgdir>
-  <imgdir name="1035">
-    <string name="0" value="At the East entrance of the Mushroom Town, there&apos;s a fella named #bTodd#k who can teach me how to hunt in the world of Maple. I better go see him right now."/>
-    <string name="1" value="Todd instructed me that the #bCtrl#k key allows me to hunt in a basic manner, and told me to hunt the Jr. Sentinel nearby. I should hunt #rJr. Sentinel#k, grab 1 piece of #bJr. Sentinel Shellpiece#k and bring them to #bPeter#k to learn hunting methods using skills. \n\nJr. Sentinel #r#a1##k   \n\n#i4031802# #t4031802# #b#c4031802##k/1"/>
-    <string name="2" value="I have learned that skills can be accessed through pressing #bK#k to open the skill window, and unlike regular attacks, skills can only be accessed by raising the skill level by assigning skill points. He also told me that it&apos;s much easier to use the skill by saving it on the Quick Slot. I better do that."/>
-    <int name="area" value="20"/>
-    <string name="name" value="Todd&apos;s Hunting Method"/>
-  </imgdir>
   <imgdir name="10350">
     <string name="0" value="You don&apos;t think you have enough Aran Memory Fragments yet. This means you should visit Cassandra, right?"/>
     <string name="1" value="You need to find some Lingering Aran Memories."/>
@@ -1923,13 +1891,6 @@
     <int name="area" value="50"/>
     <string name="name" value="Delivering Cassandra&apos;s Album"/>
   </imgdir>
-  <imgdir name="1036">
-    <string name="0" value="#bRobin#k, who exudes confidence as he stands at Snail Hunting Ground 1, apparently knows a lot about job advancements and stats. I better go talk to him right now."/>
-    <string name="1" value="Robin told me that he&apos;ll teach me all I need to know about the stats, AP, and job advancement, then quiz me on it. I better learn some things about Ap first before continuing with the quest of Robin the Walking Encyclopedia."/>
-    <string name="2" value="I was able to pass Robin&apos;s quiz. Phew..."/>
-    <int name="area" value="20"/>
-    <string name="name" value="Robin the Walking Encyclopedia"/>
-  </imgdir>
   <imgdir name="10360">
     <string name="0" value="To commemorate the launch of Aran, Cassandra has prepared an event that has the odds of you winning at 100%!"/>
     <string name="1" value="In celebration of the legendary hero Aran&apos;s release, Cassandra has prepared a foolproof lottery event!"/>
@@ -1941,15 +1902,6 @@
     <string name="name" value="Aran Welcome Celebration"/>
     <string name="rewardSummary" value="#rSelect one of the following:#k\nMapleStory-skinned Laptop\nCanon Digital Camera\nApple iPod\n$25 NX Game Card\nVarious Cash Items\nAran Paper Box"/>
   </imgdir>
-  <imgdir name="1037">
-    <string name="0" value="#bSam#k at the Snail Hunting Ground 1 apparently is looking for me. I better go see him right now..."/>
-    <string name="1" value="Sam asked me to take care of some snails to protect #bMaria#k, who ventured off town to collect some mushrooms. I better slay #r10 Snails#k and notify Maria that the field is clear.\n\nSnail #r#a10371##k"/>
-    <string name="2" value="I told Maria I took care of the snails."/>
-    <int name="area" value="20"/>
-    <string name="name" value="Help Hunt the Snails"/>
-    <int name="order" value="1"/>
-    <string name="parent" value="Sam&apos;s Request"/>
-  </imgdir>
   <imgdir name="10370">
     <string name="0" value="You reach Level 15 and #b#p9010010##k approaches you to start a conversation..."/>
     <string name="1" value="Highest Score : #e#r#R10335##b#n Combo#k\n"/>
@@ -1959,12 +1911,14 @@
     <string name="name" value="Find the Master of Combos"/>
   </imgdir>
   <imgdir name="1038">
-    <string name="1" value="Maria said that she feels relieved that the snails are gone, and that she can now concentrate on collecting the mushrooms. To make sure no one worries about her, she told me to give this letter to #bChief Lucas#k of #bAmherst#k."/>
-    <string name="2" value="After reading the letter, Lucas seemed quite relieved, and told me he has someone he wants to introduce to me #bthat can train me#k."/>
+    <string name="1" value="玛丽亚采蘑菇时担心大家挂念，正好遇到我，便托我把这封信交给彩虹村的#b路卡斯酋长#k，好让他放心。"/>
+    <string name="2" value="路卡斯读完信后松了口气，还说有位能训练我的人想介绍给我认识。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Maria&apos;s Letter"/>
+    <string name="name" value="玛丽亚的信"/>
     <int name="order" value="2"/>
     <string name="parent" value="Sam&apos;s Request"/>
+    <string name="0" value="彩虹村的玛丽亚好像有事想拜托我……"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10380">
     <string name="0" value="You reach Level 20 and #b#p9010000##k suddenly starts talking to you about something…"/>
@@ -1983,11 +1937,12 @@
     <string name="name" value="Lilin&apos;s Present 3"/>
   </imgdir>
   <imgdir name="1039">
-    <string name="0" value="Apparently #bYoona#k is in a bit of trouble after wandering outside Amherst."/>
-    <string name="1" value="Yoona obviously didn&apos;t think it&apos;d be all that when she left town, only to realize that there were lots of monsters outside. To help her return home, she asked me to take care of some#rBlue Snails#k and #rShrooms#k.\n\nBlue Snail #r#a10391##k  \nShroom #r#a10392##k"/>
-    <string name="2" value="I told Yoona that I have taken care of some Blue Snails and Shrooms."/>
+    <string name="0" value="看起来#b尤娜#k跑出城镇后遇到了点麻烦。"/>
+    <string name="1" value="尤娜离开城镇时没想到外面会有那么多怪物。为了帮她平安回家，她拜托我清理一些#r蓝蜗牛#k和#r蘑菇仔#k。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;蓝蜗牛 #r10只#k / 蘑菇仔 #r10只#k"/>
+    <string name="2" value="我告诉尤娜已经清理掉了一些蓝蜗牛和蘑菇仔。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Helping Out Yoona"/>
+    <string name="name" value="帮助尤娜"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10390">
     <string name="0" value="You can apparently get some help from #b#p1002001##k at Lith Harbor..."/>
@@ -2061,11 +2016,12 @@
     <string name="name" value="류호의 개척자"/>
   </imgdir>
   <imgdir name="1040">
-    <string name="0" value="For taking care of the snails for the safety of Maria, #bLucas#k offered to introduce me to a person that&apos;ll train me. Who would that be? I better go see him."/>
-    <string name="1" value="Lucas told me to head to #bthe East Field of Amherst#k and find #bMai#k, who trains by herself there. He wanted me to to receive Mai&apos;s trainings. He said the training will definitely come in handy, since she used to apply her trades at Victoria Island...  #k\n\n#y1041# #b (#u1041#)#k\n#y1042#  #b(#u1042#)#k\n#y1043#  #b(#u1043#)#k\n#y1044# #b(#u1044#)#k\n"/>
-    <string name="2" value="I completed all of Mai&apos;s Trainings and returned to Lucas."/>
+    <string name="0" value="从玛丽亚那里回来，路卡斯酋长说想介绍一位能训练我的人给我认识。会是谁呢？我最好去见他。"/>
+    <string name="1" value="路卡斯让我去#b彩虹村东边的训练场#k找独自在那里训练的#b麦加#k，接受她的全部训练。他说这些训练肯定用得上，因为麦加过去曾在金银岛历练……"/>
+    <string name="2" value="我完成了麦加的全部训练，回到路卡斯身边。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Chief&apos;s Introduction"/>
+    <string name="name" value="酋长的介绍"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10400">
     <string name="0" value="Winter is here, and the chilly cold is already affecting everyone! If you wish to become the Winter King or Winter Queen of 2010, you&apos;d better go see Cassandra."/>
@@ -2091,13 +2047,14 @@
     <string name="name" value="2009 Pink Flower Floatie!"/>
   </imgdir>
   <imgdir name="1041">
-    <string name="0" value="I was finally introduced to the person that&apos;ll train me through Lucas. Apparently, at the #bEast Field of Amherst#k, I can find #bMai#k training by herself. I better head East."/>
-    <string name="1" value="Mai instructed me to work on my hunting by first working on easy monsters. She then instructed me to hunt #r5 Stumps#k and collect #b3 Tree Branches#k. \n\nStump #r#a10411##k #i4000003# #t4000003# #b#c4000003# #k/3"/>
-    <string name="2" value="I managed to hunt 5 Stumps, gathered all the branches, and reported them to Mai."/>
+    <string name="0" value="通过路卡斯的介绍，我终于见到了能训练我的人。据说在#b彩虹村东边的训练场#k，能见到独自训练的#b麦加#k。我最好往东走。"/>
+    <string name="1" value="麦加让我先从弱小的怪物练起，去打倒#r5只木妖#k并收集#b3根树枝#k。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;木妖 #r5只#k #i4000003# #t4000003# #b#c4000003# / 3#k"/>
+    <string name="2" value="我打倒了5只木妖，集齐树枝交给了麦加。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Mai&apos;s First Training"/>
+    <string name="name" value="麦加的第一次训练"/>
     <int name="order" value="1"/>
     <string name="parent" value="Mai&apos;s Training!"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10410">
     <string name="0" value="The time between February and March is what many call the prime hunting season! Receive some hunting pointers from Scadur and become the best hunter on the block!#b\n\n&lt;Event Period&gt;\nFebruary 19, 2010 - February 21, 2010\n\n&lt;How to Join the Event&gt;\n1. Receive the 2x EXP item that Scadur hands out once a week.\n2. Use the item when in need of an extra boost of Luck.\n3. Hunt away!\n\n&lt;Notes&gt;\n1. 2x EXP item will expire at midnight on Sunday.\n2. New 2x item will become available the following Monday."/>
@@ -2193,12 +2150,14 @@
     <string name="summary" value="Gather 20 #b#t4032421#s#k dropped by monsters and take them to Cassandra."/>
   </imgdir>
   <imgdir name="1042">
-    <string name="1" value="After coming back from hunting Stumps, Mai thought I had some talent, and proceeded to turn up the training by a notch. This time, I&apos;ll have to hunt #r5 Red Snails#k. Apparently they are faster than Stumps, so I better watch out. \n\nRed Snail #r#a10421##k"/>
-    <string name="2" value="Red Snails have much higher endurance than Snails and Blue Snails. They also move faster than Stumps. I better not underestimate those sneaky creatures."/>
+    <string name="1" value="打倒木妖回来之后，麦加觉得我有点天赋，决定加大训练强度。这次要打倒#r5只红蜗牛#k。据说它们比木妖快，得小心点。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;红蜗牛 #r5只#k"/>
+    <string name="2" value="红蜗牛比蜗牛和蓝蜗牛耐打得多，跑起来也比木妖快。这次打倒了5只红蜗牛，顺利完成了训练。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Mai&apos;s Second Training"/>
+    <string name="name" value="麦加的第二次训练"/>
     <int name="order" value="2"/>
     <string name="parent" value="Mai&apos;s Training!"/>
+    <string name="0" value="去找#b麦加#k进行第二次训练吧。"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10420">
     <string name="0" value="There&apos;s no better time for Bingo than in the middle of a dreary winter! Check the Bingo board every day and receive some awesome prizes when you&apos;ve filled up the entire Bingo board! Try making it to the game every day!\n\n&lt;Event Periods&gt;\nFebruary 22, 2010 - March 26, 2010"/>
@@ -2228,12 +2187,14 @@
     <string name="name" value="폴라로이드가 필요해요."/>
   </imgdir>
   <imgdir name="1043">
-    <string name="1" value="After coming back from hunting 5 Red Snails, Mai told me it&apos;s time for me to hunt even more powerful monsters. She then instructed me to hunt #r3 Slimes#k and bring back #b1 Squishy Liquid#k. \n\nSlime #r#a10431##k #i4000004# #t4000004# #b#c4000004# #k/1"/>
-    <string name="2" value="After succesfully hunting Slimes, I obtained the Squishy Liquid and reported it to Mai."/>
+    <string name="1" value="打倒5只红蜗牛回来后，麦加说该挑战更强的怪物了。她要我打倒#r3只绿水灵#k，并带回#b1个绿液球#k。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;绿水灵 #r3只#k #i4000004# #t4000004# #b#c4000004# / 1#k"/>
+    <string name="2" value="我成功打倒绿水灵，拿到绿液球交给了麦加。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Mai&apos;s Third Training"/>
+    <string name="name" value="麦加的第三次训练"/>
     <int name="order" value="3"/>
     <string name="parent" value="Mai&apos;s Training!"/>
+    <string name="0" value="去找#b麦加#k进行第三次训练吧。"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10430">
     <string name="0" value="드디어 시작된 레인보우 위크! 그림 그리기에 서툰 카산드라가 특별히 부탁하고 싶은 일이 있다고 하는데 무슨 일일까?&amp;#x0D;&amp;#x0A;\r\n#b&lt;이벤트 기간&gt;\r\n 2009년10월17일 ~ 2009년11월1일"/>
@@ -2327,12 +2288,14 @@
     <string name="rewardSummary" value="경험치 3,000&amp;#x0D;&amp;#x0A;#Wbasic#&amp;#x0D;&amp;#x0A;#i4001332:# #t4001332:# 1 개&amp;#x0D;&amp;#x0A;"/>
   </imgdir>
   <imgdir name="1044">
-    <string name="1" value="I defeated the Slimes and brought back the Squishy Liquid to Mai. She seemed to be impressed, and instructed me this time to hunt a really powerful monster. She then told me to hunt #r2 Pigs#k.\n\nPig #r#a10441##k"/>
-    <string name="2" value="I was able to defeat 2 Pigs and reported the result to Mai."/>
+    <string name="1" value="我把绿液球交给麦加后，她似乎很满意，这次让我去挑战真正强大的怪物——打倒#r2只花蘑菇#k。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;花蘑菇 #r2只#k"/>
+    <string name="2" value="我打倒了2只花蘑菇，把结果报告给了麦加。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Mai&apos;s Last Training"/>
+    <string name="name" value="麦加的最后训练"/>
     <int name="order" value="4"/>
     <string name="parent" value="Mai&apos;s Training!"/>
+    <string name="0" value="去找#b麦加#k进行最后一次训练吧。"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10440">
     <string name="1" value="그림 그리기는 좋아하지만 색칠하기에는 서툰 카산드라가 레인보우위크에 사용할 무지개 그림을 마저 완성해 달라고 부탁했다. 천하의 카산드라도 못하는 일이 있다니... 7색의 크레파스는 가가가 가지고 있다고 하는데 카산드라의 부탁이라고 솔직하게 말하면 크레파스를 안 빌려줄지도 모른다. &amp;#x0D;&amp;#x0A;\n또, 요일마다 빌려주는 크레파스의 색이 다르다는데 무슨 수로 크레파스를 빌려서 그림을 완성하지?&amp;#x0D;&amp;#x0A;#b\r\n- 월요일 : 빨간색\n- 화요일 : 주황색\n- 수요일 : 노란색\n- 목요일 : 초록색\n- 금요일 : 파란색\n- 토요일 : 남색\n- 일요일 : 보라색\n#r* 특별히 10월31일, 11월1일에는 원하는 색을 빌릴 수 있다."/>
@@ -2389,11 +2352,12 @@
     <string name="rewardSummary" value="경험치 3,000&amp;#x0D;&amp;#x0A;#Wselect#&amp;#x0D;&amp;#x0A;#i4001326:# #t4001326:# 1 개&amp;#x0D;&amp;#x0A;#i4001327:# #t4001327:# 1 개&amp;#x0D;&amp;#x0A;#i4001328:# #t4001328:# 1 개&amp;#x0D;&amp;#x0A;#i4001329:# #t4001329:# 1 개&amp;#x0D;&amp;#x0A;#i4001330:# #t4001330:# 1 개&amp;#x0D;&amp;#x0A;#i4001331:# #t4001331:# 1 개&amp;#x0D;&amp;#x0A;#i4001332:# #t4001332:# 1 개&amp;#x0D;&amp;#x0A;"/>
   </imgdir>
   <imgdir name="1045">
-    <string name="0" value="At the #bWest Field of Southperry#k, #bBari#k seems to be looking for me..."/>
-    <string name="1" value="Bari told me he had been requested by Mai to test my skills, and instructed me to defeat the most powerful monster in Maple Island, #rOrange Mushroom#k, and bring back #b1 Orange Mushroom Cap#k. \n\nOrange Mushroom #r#a10451##k n#i4000001# #t4000001# #b#c4000001# #k/1"/>
-    <string name="2" value="I was able to defeat Orange Mushroom and bring back an Orange Mushroom Cap to Bari. This completed all of Mai&apos;s trainings. I think I&apos;m now ready to take on the Victoria Island."/>
+    <string name="0" value="在#b南港西郊平原#k，#b白瑞德#k似乎在找我……"/>
+    <string name="1" value="白瑞德说他受麦加之托来测试我的实力，让我去打倒彩虹岛最强的怪物#r花蘑菇#k，带回#b1个花蘑菇盖#k。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;花蘑菇 #r1只#k #i4000001# #t4000001# #b#c4000001# / 1#k"/>
+    <string name="2" value="我打倒了花蘑菇，把花蘑菇盖交给白瑞德。麦加的全部训练就此完成，我已经准备好去金银岛闯荡了。"/>
     <int name="area" value="20"/>
-    <string name="name" value="Bari&apos;s Test"/>
+    <string name="name" value="白瑞德的测试"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="10450">
     <string name="0" value="일곱빛깔 혜택으로 빛나는 레인보우 위크가 시작되었다. #b#p9010010##k가 빨간색 월요일의 마법을 걸어준다고 하는데..."/>
@@ -2799,14 +2763,15 @@
     <int name="viewMedalItem" value="1142151"/>
   </imgdir>
   <imgdir name="2000">
-    <string name="0" value="I heard that Blackbull is fixing his house..."/>
-    <string name="1" value="Right here, in this dusty town of Perion, I ran into an oddly-dressed man named Blackbull. He told me he needs to fix is house and wondered if I could help him out by getting him #b30 tree branches and 50 firewoods#k. If I do him a favor, I get myself a nice shield that he has, but what if I say no? I wouldn&apos;t ... be ... EATEN BY HIM ... no?? I really hope not..."/>
-    <string name="2" value="I got Blackbull of Perion #b30 tree branches and 50 firewoods#k. With these, he can finally fix his house. I got this shield as a reward ... and ... well, scratchmarks here and there, and it looks pretty old ... is this even usable?"/>
+    <string name="0" value="听说勇士部落的#p1020000#正在修房子……"/>
+    <string name="1" value="在勇士部落，我遇到了打扮古怪的#p1020000#。他说正在修理房子，想请我帮忙找#r30根树枝#k和#b50个木块#k。如果帮了他，他会送给我一面盾牌……要是拒绝的话，该不会被他吃掉吧？！"/>
+    <string name="2" value="我把#b30根树枝#k和#b50个木块#k交给了勇士部落的#p1020000#。这下他的房子终于能修好了。作为回报，我拿到了一面有些旧的盾牌……这面盾牌真的还能用吗？"/>
     <int name="area" value="30"/>
     <string name="demandSummary" value="#i4000018:# #t4000018:# #c4000018# / 50&amp;#x0D;&amp;#x0A;#i4000003:# #t4000003:# #c4000003# / 30&amp;#x0D;&amp;#x0A;"/>
-    <string name="name" value="Fixing Blackbull&apos;s House"/>
-    <string name="rewardSummary" value="EXP 300&amp;#x0D;&amp;#x0A;#Wprob#&amp;#x0D;&amp;#x0A;#i1092000:# #t1092000:# #c1092000# 1 개&amp;#x0D;&amp;#x0A;#i1092001:# #t1092001:# #c1092001# 1 개&amp;#x0D;&amp;#x0A;"/>
-    <string name="summary" value="You must collect the materials to fix Blackbull&apos;s house."/>
+    <string name="name" value="帮酋长修房子"/>
+    <string name="rewardSummary" value="经验值 300&amp;#x0D;&amp;#x0A;#Wprob#&amp;#x0D;&amp;#x0A;#i1092000:# #t1092000:# ×1&amp;#x0D;&amp;#x0A;#i1092001:# #t1092001:# ×1&amp;#x0D;&amp;#x0A;"/>
+    <string name="summary" value="采集修理房子所需的材料。"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="20000">
     <string name="0" value="I have decided to become one of the Knights serving the young Empress and battle the indestructible Black Mage. I better first meet up with #b#p1101000# and formally introduce myself."/>
@@ -4492,18 +4457,20 @@
     <string name="parent" value="Icarus and the Flying Pill"/>
   </imgdir>
   <imgdir name="2088">
-    <string name="0" value="I should go see Bruce in Henesys..."/>
-    <string name="1" value="I got to meet Bruce, who has been studying the monsters and animals in general in Henesys. His bright smile and the easy-going demeanor belies the painful fact that his daughter has been missing for some time, and that he&apos;s been studying the mushroom monsters for the sake of finding a clue on his daughter&apos;s whereabouts. He asks me if I can help him out, and I just can&apos;t say no to a worthy cause like this...\n\n#t4000011# #b#c4000011##k/10 \n#t4000001# #b#c4000001##k/40 "/>
-    <string name="2" value="I helped Bruce gather up the materials necessary for his studies. Will these help him find his daughter?"/>
+    <string name="0" value="该去射手村见见#p1012111#了……"/>
+    <string name="1" value="我在射手村见到了研究各种怪物与动物的#p1012111#。他脸上挂着爽朗的笑容，却一直埋头研究蘑菇怪物——原来他的女儿失踪了，他希望从中找到线索。他问我能不能帮帮他，这样的请求实在让人无法拒绝……&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;#i4000011##t4000011# #b#c4000011# / 10#k&amp;#x0D;&amp;#x0A;#i4000001##t4000001# #b#c4000001# / 40#k"/>
+    <string name="2" value="我帮布鲁斯收集齐了研究所需的材料，希望这些能帮他找到女儿的线索。"/>
     <int name="area" value="30"/>
-    <string name="name" value="The Reason Behind the Mushroom Studies"/>
+    <string name="name" value="蘑菇研究背后的原因"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="2089">
-    <string name="0" value="Whenever I walk past Wing the Fairy of Ellinia, he seems to be asking for help. I wonder what it is..."/>
-    <string name="1" value="Wing the Fairy of Ellinia seems to have a general disdain for humans. Definitely not the kind of attitude I expect from someone in need of help. He asked me if I can get him 30 tree branches, 30 squishy liquids, and 10 slime bubbles. He needs them so he can make a potion for his homework. \n\n#t4000003# #b#c4000003##k/30 \n#t4000004# #b#c4000004##k/30 \n#t4000010# #b#c4000010##k/10"/>
-    <string name="2" value="I helped Wing the Fairy of Ellinia with his homework. I have no idea how that potion works, though."/>
+    <string name="0" value="每次路过魔法密林的#p1032106#，他看起来都有事想找人帮忙……"/>
+    <string name="1" value="魔法密林的#p1032106#对人类似乎总有些嫌弃。他问我能不能帮他收集#r30根树枝#k、#b30个绿液球#k和#b10个绿水灵珠#k，说是要用来做药水交作业。&amp;#x0D;&amp;#x0A;&amp;#x0D;&amp;#x0A;#i4000003##t4000003# #b#c4000003# / 30#k&amp;#x0D;&amp;#x0A;#i4000004##t4000004# #b#c4000004# / 30#k&amp;#x0D;&amp;#x0A;#i4000010##t4000010# #b#c4000010# / 10#k"/>
+    <string name="2" value="我帮魔法密林的妖精维英准备好了做药水的材料。至于那瓶药水到底是怎么做出来的，我就完全不知道了。"/>
     <int name="area" value="30"/>
-    <string name="name" value="I Need Help on My Homework!"/>
+    <string name="name" value="妖精维英的作业"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="2090">
     <string name="0" value="I should go see Icarus, who&apos;s at the top of a building in Kerning City. He seems to be bored out of his mind. "/>
@@ -6001,11 +5968,12 @@
     <string name="type" value="[Skill]"/>
   </imgdir>
   <imgdir name="2176">
-    <string name="0" value="Mrs. Reade, who is in charge of keeping The Nautilus clean, says she is in need of help. Apparently the wash cloths that she uses for cleaning the ship have become tattered from incessant cleaning and she&apos;s in need of some new wash cloths... I should go talk to Mrs. Reade myself in the upper deck corridors where she&apos;s cleaning."/>
-    <string name="1" value="I&apos;ll go find a #bpig&apos;s ribbon#k which Mrs. Reade can use as a wash cloth."/>
-    <string name="2" value="Looks like Mrs. Reade&apos;s making good use of the pig&apos;s ribbon I brought her, but poor Mrs. Reade, she&apos;s cleaning all day long...as usual."/>
+    <string name="0" value="负责给诺特勒斯号打扫卫生的#p1092009#好像需要帮忙。她平时擦船用的抹布已经破得不成样子，正需要一些新的抹布……我应该去上层走廊找她聊聊。"/>
+    <string name="1" value="我得帮#p1092009#找一条#b蝴蝶结#k，好让她当抹布用。"/>
+    <string name="2" value="看来#p1092009#正拿我带来的蝴蝶结物尽其用，不过她还是整天都在打扫卫生……真辛苦啊。"/>
     <int name="area" value="30"/>
-    <string name="name" value="Cleaning The Nautilus 1"/>
+    <string name="name" value="打扫诺特勒斯号 1"/>
+    <int name="npcIcon" value="1"/>
   </imgdir>
   <imgdir name="21766">
     <string name="0" value="#p1002001# has noticed that #p20000# has been acting weird lately. You&apos;d better head over to Lith Harbor and talk to #p1002001# to see what&apos;s up."/>

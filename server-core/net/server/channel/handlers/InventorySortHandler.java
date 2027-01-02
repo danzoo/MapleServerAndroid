@@ -75,33 +75,6 @@ class PairedQuicksort {
         return ii.getWatkForProjectile(item.getItemId());
     }
 
-    private void PartitionByProjectileAtk(int Esq, int Dir, ArrayList<Item> A) {
-        Item x, w;
-
-        i = Esq;
-        j = Dir;
-
-        x = A.get((i + j) / 2);
-        do {
-            int watk = getWatkForProjectile(x);
-            while (watk < getWatkForProjectile(A.get(i))) {
-                i++;
-            }
-            while (watk > getWatkForProjectile(A.get(j))) {
-                j--;
-            }
-
-            if (i <= j) {
-                w = A.get(i);
-                A.set(i, A.get(j));
-                A.set(j, w);
-
-                i++;
-                j--;
-            }
-        } while (i <= j);
-    }
-
     private void PartitionByName(int Esq, int Dir, ArrayList<Item> A) {
         Item x, w;
 
@@ -250,9 +223,17 @@ class PairedQuicksort {
     }
 
     public void reverseSortSublist(ArrayList<Item> A, int[] range) {
-        if (range != null) {
-            PartitionByProjectileAtk(range[0], range[1], A);
+        if (range == null) {
+            return;
         }
+        // Sort by watk descending, then item id so equal-watk stacks of the same item stay grouped.
+        A.subList(range[0], range[1] + 1).sort((a, b) -> {
+            int watkCmp = Integer.compare(getWatkForProjectile(b), getWatkForProjectile(a));
+            if (watkCmp != 0) {
+                return watkCmp;
+            }
+            return Integer.compare(a.getItemId(), b.getItemId());
+        });
     }
 
     public PairedQuicksort(ArrayList<Item> A, int primarySort, int secondarySort) {

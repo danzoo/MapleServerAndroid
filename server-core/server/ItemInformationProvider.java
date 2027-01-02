@@ -112,7 +112,6 @@ public class ItemInformationProvider {
     protected Map<Integer, Boolean> dropRestrictionCache = new HashMap<>();
     protected Map<Integer, Boolean> pickupRestrictionCache = new HashMap<>();
     protected Map<Integer, Integer> getMesoCache = new HashMap<>();
-    protected Map<Integer, Integer> monsterBookID = new HashMap<>();
     protected Map<Integer, Boolean> untradeableCache = new HashMap<>();
     protected Map<Integer, Boolean> onEquipUntradeableCache = new HashMap<>();
     protected Map<Integer, ScriptedItem> scriptedItemCache = new HashMap<>();
@@ -142,7 +141,6 @@ public class ItemInformationProvider {
     protected Map<Integer, QuestConsItem> questItemConsCache = new HashMap<>();
 
     private ItemInformationProvider() {
-        loadCardIdData();
         itemData = DataProviderFactory.getDataProvider(WZFiles.ITEM);
         equipData = DataProviderFactory.getDataProvider(WZFiles.CHARACTER);
         stringData = DataProviderFactory.getDataProvider(WZFiles.STRING);
@@ -1665,34 +1663,6 @@ public class ItemInformationProvider {
         boolean partyquestItem = (data != null && DataTool.getIntConvert("info/pquest", data, 0) == 1);
         isPartyQuestItemCache.put(itemId, partyquestItem);
         return partyquestItem;
-    }
-
-    private void loadCardIdData() {
-        Map<Integer, Integer> monsterBookID = new HashMap<>();
-        String monsterCardDataTable = "monstercarddata";
-        String[] columns = { "cardid", "mobid" };
-        SQLiteDatabase con = DatabaseConnection.getConnection();
-        try (Cursor cursor = con.query(monsterCardDataTable, columns, null, null, null, null, null)) {
-            if (cursor != null) {
-                if (cursor.moveToFirst()) {
-                    do {
-                        int cardidIdx = cursor.getColumnIndex("cardid");
-                        int mobidIdx = cursor.getColumnIndex("mobid");
-                        if (cardidIdx != -1 && mobidIdx != -1) {
-                            int cardId = cursor.getInt(cardidIdx);
-                            int mobId = cursor.getInt(mobidIdx);
-                            monsterBookID.put(cardId, mobId);
-                        }
-                    } while (cursor.moveToNext());
-                }
-            }
-        } catch (SQLiteException e) {
-            log.error("loadCardIdData error", e);
-        }
-    }
-
-    public int getCardMobId(int id) {
-        return monsterBookID.get(id);
     }
 
     public boolean isUntradeableOnEquip(int itemId) {

@@ -97,6 +97,9 @@ public class MapleMap {
     private static final Map<Integer, Pair<Integer, Integer>> dropBoundsCache = new HashMap<>(100);
     // How far a drop's fan-out x is kept from the ends of the platform it is clamped onto.
     private static final int PLATFORM_DROP_MARGIN = 8;
+    // Client characters stop this far short of the outermost footholds (FootholdTree's wall
+    // margin), so loot resting inside that band can never be reached by the center pickup line.
+    private static final int MAP_EDGE_DROP_INSET = 25;
 
     // Longest a mob death and its loot may be held back to line up with the blow that caused it.
     // The length comes out of the attacker's own packet, so it is not something to trust outright.
@@ -572,10 +575,20 @@ public class MapleMap {
         }
 
         int dropX = dropPos.x;
-        if (dropX < left || dropX > right) {
-            // A short platform must not turn the two margins into an inverted clamp range.
-            int margin = Math.min(PLATFORM_DROP_MARGIN, Math.max(0, (right - left) / 2));
-            dropX = Math.max(left + margin, Math.min(right - margin, dropX));
+        // A short platform must not turn the two margins into an inverted clamp range.
+        int margin = Math.min(PLATFORM_DROP_MARGIN, Math.max(0, (right - left) / 2));
+        int lo = left + margin;
+        int hi = right - margin;
+        if (hasTerrainBounds) {
+            int inset = mapEdgeDropInset();
+            lo = Math.max(lo, terrainBounds.left + inset);
+            hi = Math.min(hi, terrainBounds.right - inset);
+        }
+        if (lo > hi) {
+            // No stretch of this platform is inside the client's walkable range; centre it there.
+            dropX = (left + right) / 2;
+        } else {
+            dropX = Math.max(lo, Math.min(hi, dropX));
         }
 
         for (Foothold fh : platform) {
@@ -585,6 +598,35 @@ public class MapleMap {
         }
 
         return null;
+    }
+
+    private int mapEdgeDropInset() {
+        if (!hasTerrainBounds) {
+            return 0;
+        }
+
+        return Math.min(MAP_EDGE_DROP_INSET, Math.max(0, (terrainBounds.right - terrainBounds.left) / 2));
+    }
+
+    // Pulls a candidate drop back out of the outer wall band and seats it on the terrain under
+    // the new column.
+    private Point keepDropInsideWalls(final Point dropPos) {
+        if (!hasTerrainBounds) {
+            return dropPos;
+        }
+
+        int inset = mapEdgeDropInset();
+        int x = Math.max(terrainBounds.left + inset, Math.min(terrainBounds.right - inset, dropPos.x));
+        if (x == dropPos.x) {
+            return dropPos;
+        }
+
+        Point seated = calcPointBelow(new Point(x, dropPos.y - 85));
+        if (seated != null && onTerrain(seated.x, seated.y)) {
+            return seated;
+        }
+
+        return new Point(x, dropPos.y);
     }
 
     // Terrain bounds rather than mapArea: the latter is the WZ view rectangle and can be
@@ -616,7 +658,7 @@ public class MapleMap {
                 int left = Math.min(lp.x, rp.x);
                 int right = Math.max(lp.x, rp.x);
                 // A short platform must not turn the two margins into an inverted clamp range.
-                int margin = right - left > 28 ? 14 : 0;
+                int margin = Math.min(MAP_EDGE_DROP_INSET, Math.max(0, (right - left) / 2));
                 xLimits = new Pair<>(left + margin, right - margin);
                 dropBoundsCache.put(mapid, xLimits);
             }
@@ -662,10 +704,10 @@ public class MapleMap {
         }
 
         if (!onTerrain(ret.x, ret.y)) { // found drop pos outside the map :O
-            return fallback;
+            return keepDropInsideWalls(fallback);
         }
 
-        return ret;
+        return keepDropInsideWalls(ret);
     }
 
     /**

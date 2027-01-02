@@ -30,6 +30,7 @@ import net.packet.InPacket;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import scripting.npc.NPCScriptManager;
+import server.life.LifeFactory;
 import server.life.NPC;
 import server.life.PlayerNPC;
 import server.maps.MapObject;
@@ -75,6 +76,8 @@ public final class NPCTalkHandler extends AbstractPacketHandler {
                     if (!hasNpcScript) {
                         if (!npc.hasShop()) {
                             log.warn("NPC {} ({}) is not coded", npc.getName(), npc.getId());
+                            c.sendPacket(PacketCreator.getNPCTalk(npc.getId(), (byte) 0, LifeFactory.getNPCDefaultTalk(npc.getId()), "00 00", (byte) 0));
+                            c.sendPacket(PacketCreator.enableActions());
                             return;
                         } else if (c.getPlayer().getShop() != null) {
                             c.sendPacket(PacketCreator.enableActions());
