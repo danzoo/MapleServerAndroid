@@ -7846,6 +7846,11 @@ public class Character extends AbstractCharacterObject {
                 if (hpIdx != -1) {
                     ret.hp = cursor.getInt(hpIdx);
                 }
+                // 死亡后没点回城就下线的角色离线时 HP 存成 0（地图已经按回城点存了）；
+                // 读档按回城复活的标准血量恢复，免得重登后带着 0 血被当成死人。
+                if (ret.hp <= 0) {
+                    ret.hp = 50;
+                }
                 if (maxHpIdx != -1) {
                     ret.setMaxHp(cursor.getInt(maxHpIdx));
                 }

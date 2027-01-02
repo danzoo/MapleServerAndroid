@@ -23,9 +23,6 @@ import client.Client;
 import client.Job;
 import client.creator.CharacterFactory;
 import client.creator.CharacterFactoryRecipe;
-import client.inventory.InventoryType;
-import constants.id.ItemId;
-import constants.id.MapId;
 
 /**
  * @author RonanLana
@@ -33,13 +30,7 @@ import constants.id.MapId;
 public class BeginnerCreator extends CharacterFactory {
 
     private static CharacterFactoryRecipe createRecipe(Job job, int level, int map, int top, int bottom, int shoes, int weapon) {
-        CharacterFactoryRecipe recipe = new CharacterFactoryRecipe(job, level, map, top, bottom, shoes, weapon);
-        giveItem(recipe, ItemId.BEGINNERS_GUIDE, 1, InventoryType.ETC);
-        return recipe;
-    }
-
-    private static void giveItem(CharacterFactoryRecipe recipe, int itemid, int quantity, InventoryType itemType) {
-        recipe.addStartingItem(itemid, quantity, itemType);
+        return new CharacterFactoryRecipe(job, level, map, top, bottom, shoes, weapon);
     }
 
     public static int createCharacter(Client c, String name, int face, int hair, int skin, int ear, int top, int bottom, int shoes, int weapon, int gender) {

@@ -180,7 +180,9 @@ public class MonsterInformationProvider {
             return ret;
         }
 
-        drops.put(monsterId, ret);
+        if (!ret.isEmpty()) {
+            drops.put(monsterId, ret);
+        }
         return ret;
     }
 

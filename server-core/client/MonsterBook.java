@@ -124,7 +124,7 @@ public final class MonsterBook {
     public Map<Integer, Integer> getCards() {
         lock.lock();
         try {
-            return Collections.unmodifiableMap(cards);
+            return Collections.unmodifiableMap(new LinkedHashMap<>(cards));
         } finally {
             lock.unlock();
         }
@@ -245,7 +245,15 @@ public final class MonsterBook {
     }
 
     public void saveCards(SQLiteDatabase con, int chrId) throws SQLiteException {
-        for (Entry<Integer, Integer> cardAndLevel : cards.entrySet()) {
+        Map<Integer, Integer> snapshot;
+        lock.lock();
+        try {
+            snapshot = new LinkedHashMap<>(cards);
+        } finally {
+            lock.unlock();
+        }
+
+        for (Entry<Integer, Integer> cardAndLevel : snapshot.entrySet()) {
             final int card = cardAndLevel.getKey();
             final int level = cardAndLevel.getValue();
 

@@ -28,6 +28,7 @@ import server.life.MonsterDropEntry;
 import server.life.MonsterInformationProvider;
 import tools.PacketCreator;
 
+import java.util.Collections;
 import java.util.List;
 
 public final class MonsterBookDropsRequestHandler extends AbstractPacketHandler {
@@ -35,6 +36,10 @@ public final class MonsterBookDropsRequestHandler extends AbstractPacketHandler 
     @Override
     public final void handlePacket(InPacket p, Client c) {
         int mobId = p.readInt();
+        if (mobId < 100000 || mobId >= 10000000) {
+            c.sendPacket(PacketCreator.monsterBookDrops(mobId, Collections.emptyList()));
+            return;
+        }
         List<MonsterDropEntry> drops = MonsterInformationProvider.getInstance().retrieveDrop(mobId);
         c.sendPacket(PacketCreator.monsterBookDrops(mobId, drops));
     }
