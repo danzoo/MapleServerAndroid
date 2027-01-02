@@ -50638,10 +50638,10 @@
         <string name="name" value="狂龙战士-女脸"/>
       </imgdir>
       <imgdir name="20859">
-        <string name="name" value="未命名20859"/>
+        <string name="name" value="温柔幻影-男脸"/>
       </imgdir>
       <imgdir name="20876">
-        <string name="name" value="未命名20876"/>
+        <string name="name" value="狂龙战士-男脸"/>
       </imgdir>
       <imgdir name="22000">
         <string name="name" value="怪物品克缤脸型"/>
@@ -59796,6 +59796,717 @@
       <imgdir name="81821">
         <string name="name" value="호오~? 얼굴"/>
       </imgdir>
+      <imgdir name="20858">
+        <string name="name" value="耍酷幻影-男脸"/>
+      </imgdir>
+      <imgdir name="20861">
+        <string name="name" value="豆豆-男脸"/>
+      </imgdir>
+      <imgdir name="20865">
+        <string name="name" value="双刀-男脸"/>
+      </imgdir>
+      <imgdir name="20869">
+        <string name="name" value="米哈尔-男脸"/>
+      </imgdir>
+      <imgdir name="20871">
+        <string name="name" value="瞳焰红-男脸"/>
+      </imgdir>
+      <imgdir name="20874">
+        <string name="name" value="坚韧异瞳-男脸"/>
+      </imgdir>
+      <imgdir name="20875">
+        <string name="name" value="冷静异瞳-男脸"/>
+      </imgdir>
+      <imgdir name="20877">
+        <string name="name" value="铃铛眼-男脸"/>
+      </imgdir>
+      <imgdir name="20894">
+        <string name="name" value="雄心勃勃-男脸"/>
+      </imgdir>
+      <imgdir name="20899">
+        <string name="name" value="提斯-男脸"/>
+      </imgdir>
+      <imgdir name="21037">
+        <string name="name" value="PPL脸型(黑色)"/>
+      </imgdir>
+      <imgdir name="21137">
+        <string name="name" value="PPL脸型(蓝色)"/>
+      </imgdir>
+      <imgdir name="21237">
+        <string name="name" value="PPL脸型(红色)"/>
+      </imgdir>
+      <imgdir name="21337">
+        <string name="name" value="PPL脸型(绿色)"/>
+      </imgdir>
+      <imgdir name="21437">
+        <string name="name" value="PPL脸型(褐色)"/>
+      </imgdir>
+      <imgdir name="21537">
+        <string name="name" value="PPL脸型(宝蓝色)"/>
+      </imgdir>
+      <imgdir name="21637">
+        <string name="name" value="PPL脸型(紫色)"/>
+      </imgdir>
+      <imgdir name="21737">
+        <string name="name" value="PPL脸型(淡紫色)"/>
+      </imgdir>
+      <imgdir name="21837">
+        <string name="name" value="PPL脸型(白色)"/>
+      </imgdir>
+      <imgdir name="21861">
+        <string name="name" value="双刀-女脸"/>
+      </imgdir>
+      <imgdir name="21864">
+        <string name="name" value="忧愁-女脸"/>
+      </imgdir>
+      <imgdir name="21869">
+        <string name="name" value="坚韧异瞳-女脸"/>
+      </imgdir>
+      <imgdir name="21870">
+        <string name="name" value="冷静异瞳-女脸"/>
+      </imgdir>
+      <imgdir name="21872">
+        <string name="name" value="铃铛眼-女脸"/>
+      </imgdir>
+      <imgdir name="21873">
+        <string name="name" value="萌天使-女脸"/>
+      </imgdir>
+      <imgdir name="21874">
+        <string name="name" value="聪明诺巴-女脸"/>
+      </imgdir>
+      <imgdir name="21875">
+        <string name="name" value="可爱诺巴-女脸"/>
+      </imgdir>
+      <imgdir name="21894">
+        <string name="name" value="亲切冒险家-女脸"/>
+      </imgdir>
+      <imgdir name="21895">
+        <string name="name" value="非凡冒险家-女脸"/>
+      </imgdir>
+      <imgdir name="21897">
+        <string name="name" value="修嘉-女脸"/>
+      </imgdir>
+      <imgdir name="21898">
+        <string name="name" value="奥利维亚-女脸"/>
+      </imgdir>
+      <imgdir name="23009">
+        <string name="name" value="未命名23009"/>
+      </imgdir>
+      <imgdir name="23109">
+        <string name="name" value="未命名23109"/>
+      </imgdir>
+      <imgdir name="23209">
+        <string name="name" value="未命名23209"/>
+      </imgdir>
+      <imgdir name="23309">
+        <string name="name" value="未命名23309"/>
+      </imgdir>
+      <imgdir name="23409">
+        <string name="name" value="未命名23409"/>
+      </imgdir>
+      <imgdir name="23509">
+        <string name="name" value="未命名23509"/>
+      </imgdir>
+      <imgdir name="23609">
+        <string name="name" value="未命名23609"/>
+      </imgdir>
+      <imgdir name="23709">
+        <string name="name" value="未命名23709"/>
+      </imgdir>
+      <imgdir name="23800">
+        <string name="name" value="活力冒险家-男脸"/>
+      </imgdir>
+      <imgdir name="23801">
+        <string name="name" value="勇敢冒险家-男脸"/>
+      </imgdir>
+      <imgdir name="23809">
+        <string name="name" value="未命名23809"/>
+      </imgdir>
+      <imgdir name="23812">
+        <string name="name" value="隐月-男脸"/>
+      </imgdir>
+      <imgdir name="23841">
+        <string name="name" value="刚毅-男脸"/>
+      </imgdir>
+      <imgdir name="23842">
+        <string name="name" value="深邃-男脸"/>
+      </imgdir>
+      <imgdir name="23874">
+        <string name="name" value="秀丽的脸型"/>
+      </imgdir>
+      <imgdir name="23875">
+        <string name="name" value="魔性的脸型"/>
+      </imgdir>
+      <imgdir name="23885">
+        <string name="name" value="氧气面容"/>
+      </imgdir>
+      <imgdir name="24803">
+        <string name="name" value="坚毅女侠-女脸"/>
+      </imgdir>
+      <imgdir name="24838">
+        <string name="name" value="冷酷-女脸"/>
+      </imgdir>
+      <imgdir name="24839">
+        <string name="name" value="正直 -女脸"/>
+      </imgdir>
+      <imgdir name="24851">
+        <string name="name" value="婴儿脸-女脸"/>
+      </imgdir>
+      <imgdir name="24875">
+        <string name="name" value="魔性的脸型"/>
+      </imgdir>
+      <imgdir name="24883">
+        <string name="name" value="氧气面容"/>
+      </imgdir>
+      <imgdir name="24886">
+        <string name="name" value="冷静的面容"/>
+      </imgdir>
+      <imgdir name="25826">
+        <string name="name" value="麦吉脸型"/>
+      </imgdir>
+      <imgdir name="25827">
+        <string name="name" value="粉红鼻子脸型"/>
+      </imgdir>
+      <imgdir name="25833">
+        <string name="name" value="夏林脸型"/>
+      </imgdir>
+      <imgdir name="25879">
+        <string name="name" value="不屑脸型"/>
+      </imgdir>
+      <imgdir name="25885">
+        <string name="name" value="吃豆人脸型"/>
+      </imgdir>
+      <imgdir name="26832">
+        <string name="name" value="粉红鼻子脸型"/>
+      </imgdir>
+      <imgdir name="26885">
+        <string name="name" value="不屑脸型"/>
+      </imgdir>
+      <imgdir name="26891">
+        <string name="name" value="吃豆人脸型"/>
+      </imgdir>
+      <imgdir name="27817">
+        <string name="name" value="银寒脸型"/>
+      </imgdir>
+      <imgdir name="27819">
+        <string name="name" value="回声脸型"/>
+      </imgdir>
+      <imgdir name="27835">
+        <string name="name" value="决断脸型"/>
+      </imgdir>
+      <imgdir name="27844">
+        <string name="name" value="琅琅脸型"/>
+      </imgdir>
+      <imgdir name="27852">
+        <string name="name" value="虎影脸型"/>
+      </imgdir>
+      <imgdir name="27864">
+        <string name="name" value="严肃脸型"/>
+      </imgdir>
+      <imgdir name="27865">
+        <string name="name" value="挑衅脸型"/>
+      </imgdir>
+      <imgdir name="27866">
+        <string name="name" value="生气脸型"/>
+      </imgdir>
+      <imgdir name="27869">
+        <string name="name" value="云画脸型"/>
+      </imgdir>
+      <imgdir name="27870">
+        <string name="name" value="鹿眼脸型"/>
+      </imgdir>
+      <imgdir name="27873">
+        <string name="name" value="疑心脸型"/>
+      </imgdir>
+      <imgdir name="27876">
+        <string name="name" value="小鹿眼脸型"/>
+      </imgdir>
+      <imgdir name="27878">
+        <string name="name" value="高冷脸型"/>
+      </imgdir>
+      <imgdir name="27879">
+        <string name="name" value="天空脸型"/>
+      </imgdir>
+      <imgdir name="27880">
+        <string name="name" value="糖果脸型"/>
+      </imgdir>
+      <imgdir name="27885">
+        <string name="name" value="小鹿眼脸型"/>
+      </imgdir>
+      <imgdir name="27886">
+        <string name="name" value="肥嘟嘟脸型"/>
+      </imgdir>
+      <imgdir name="27892">
+        <string name="name" value="阿黛尔脸型"/>
+      </imgdir>
+      <imgdir name="28812">
+        <string name="name" value="司令官希纳斯脸型"/>
+      </imgdir>
+      <imgdir name="28823">
+        <string name="name" value="活力十足脸型"/>
+      </imgdir>
+      <imgdir name="28841">
+        <string name="name" value="决断脸型"/>
+      </imgdir>
+      <imgdir name="28850">
+        <string name="name" value="回声脸型"/>
+      </imgdir>
+      <imgdir name="28857">
+        <string name="name" value="虎影脸型"/>
+      </imgdir>
+      <imgdir name="28870">
+        <string name="name" value="奥兹脸型"/>
+      </imgdir>
+      <imgdir name="28871">
+        <string name="name" value="挑衅脸型"/>
+      </imgdir>
+      <imgdir name="28872">
+        <string name="name" value="瞌睡虫脸型"/>
+      </imgdir>
+      <imgdir name="28875">
+        <string name="name" value="塞伦脸型"/>
+      </imgdir>
+      <imgdir name="28876">
+        <string name="name" value="云画脸型"/>
+      </imgdir>
+      <imgdir name="28878">
+        <string name="name" value="鹿眼脸型"/>
+      </imgdir>
+      <imgdir name="28879">
+        <string name="name" value="小可爱脸型"/>
+      </imgdir>
+      <imgdir name="28882">
+        <string name="name" value="疑心脸型"/>
+      </imgdir>
+      <imgdir name="28885">
+        <string name="name" value="小鹿眼脸型"/>
+      </imgdir>
+      <imgdir name="28887">
+        <string name="name" value="高冷脸型"/>
+      </imgdir>
+      <imgdir name="28889">
+        <string name="name" value="糖果脸型"/>
+      </imgdir>
+      <imgdir name="28891">
+        <string name="name" value="美瞳脸型"/>
+      </imgdir>
+      <imgdir name="28894">
+        <string name="name" value="小鹿眼脸型"/>
+      </imgdir>
+      <imgdir name="28896">
+        <string name="name" value="傲娇脸型"/>
+      </imgdir>
+      <imgdir name="50016">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50083">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50084">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50095">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50116">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50183">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50184">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50195">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50216">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50283">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50284">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50295">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50316">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50383">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50384">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50395">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50416">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50483">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50484">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50495">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50516">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50583">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50584">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50595">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50616">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50683">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50684">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50695">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50716">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50783">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50784">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50795">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="50803">
+        <string name="name" value="浓重黑眼圈脸型"/>
+      </imgdir>
+      <imgdir name="50804">
+        <string name="name" value="勇者无畏脸型（白色眼睛）"/>
+      </imgdir>
+      <imgdir name="50807">
+        <string name="name" value="耿直脸型"/>
+      </imgdir>
+      <imgdir name="50816">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="50821">
+        <string name="name" value="绿豆脸型"/>
+      </imgdir>
+      <imgdir name="50837">
+        <string name="name" value="生气脸"/>
+      </imgdir>
+      <imgdir name="50853">
+        <string name="name" value="笑吟吟脸型"/>
+      </imgdir>
+      <imgdir name="50854">
+        <string name="name" value="红扑扑的脸"/>
+      </imgdir>
+      <imgdir name="50855">
+        <string name="name" value="含蓄脸"/>
+      </imgdir>
+      <imgdir name="50856">
+        <string name="name" value="想念的脸庞"/>
+      </imgdir>
+      <imgdir name="50859">
+        <string name="name" value="艾德脸型"/>
+      </imgdir>
+      <imgdir name="50866">
+        <string name="name" value="沉稳的路西德脸"/>
+      </imgdir>
+      <imgdir name="50867">
+        <string name="name" value="隐约的睡眼蒙眬脸"/>
+      </imgdir>
+      <imgdir name="50868">
+        <string name="name" value="幸福的小乖乖脸"/>
+      </imgdir>
+      <imgdir name="50873">
+        <string name="name" value="大眼萌仔脸型"/>
+      </imgdir>
+      <imgdir name="50874">
+        <string name="name" value="魄力十足脸型"/>
+      </imgdir>
+      <imgdir name="50876">
+        <string name="name" value="豆豆眼脸型"/>
+      </imgdir>
+      <imgdir name="50877">
+        <string name="name" value="冷漠脸脸型"/>
+      </imgdir>
+      <imgdir name="50883">
+        <string name="name" value="傲慢脸型"/>
+      </imgdir>
+      <imgdir name="50884">
+        <string name="name" value="小狗眼脸型"/>
+      </imgdir>
+      <imgdir name="50890">
+        <string name="name" value="买给我嘛脸型"/>
+      </imgdir>
+      <imgdir name="50895">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="51030">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51098">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51099">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51130">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51198">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51199">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51230">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51298">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51299">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51330">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51398">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51399">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51430">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51498">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51499">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51530">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51598">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51599">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51630">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51698">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51699">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51730">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51798">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51799">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="51802">
+        <string name="name" value="阿黛尔脸型"/>
+      </imgdir>
+      <imgdir name="51809">
+        <string name="name" value="拉尼娅脸型"/>
+      </imgdir>
+      <imgdir name="51817">
+        <string name="name" value="肥嘟嘟脸型"/>
+      </imgdir>
+      <imgdir name="51820">
+        <string name="name" value="艾琳脸型"/>
+      </imgdir>
+      <imgdir name="51830">
+        <string name="name" value="明智光秀脸型"/>
+      </imgdir>
+      <imgdir name="51835">
+        <string name="name" value="绿豆脸型"/>
+      </imgdir>
+      <imgdir name="51850">
+        <string name="name" value="杏脸"/>
+      </imgdir>
+      <imgdir name="51851">
+        <string name="name" value="生气脸"/>
+      </imgdir>
+      <imgdir name="51866">
+        <string name="name" value="笑吟吟脸型"/>
+      </imgdir>
+      <imgdir name="51867">
+        <string name="name" value="红扑扑的脸"/>
+      </imgdir>
+      <imgdir name="51868">
+        <string name="name" value="含蓄脸"/>
+      </imgdir>
+      <imgdir name="51869">
+        <string name="name" value="想念的脸庞"/>
+      </imgdir>
+      <imgdir name="51881">
+        <string name="name" value="沉稳的路西德脸"/>
+      </imgdir>
+      <imgdir name="51882">
+        <string name="name" value="隐约的睡眼蒙眬脸"/>
+      </imgdir>
+      <imgdir name="51883">
+        <string name="name" value="幸福的小乖乖脸"/>
+      </imgdir>
+      <imgdir name="51888">
+        <string name="name" value="大眼萌仔脸型"/>
+      </imgdir>
+      <imgdir name="51890">
+        <string name="name" value="浓密睫毛脸型"/>
+      </imgdir>
+      <imgdir name="51891">
+        <string name="name" value="豆豆眼脸型"/>
+      </imgdir>
+      <imgdir name="51892">
+        <string name="name" value="冷漠脸脸型"/>
+      </imgdir>
+      <imgdir name="51898">
+        <string name="name" value="美丽脸型"/>
+      </imgdir>
+      <imgdir name="51899">
+        <string name="name" value="思念脸型"/>
+      </imgdir>
+      <imgdir name="53001">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53101">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53201">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53301">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53401">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53501">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53601">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53701">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53801">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="53830">
+        <string name="name" value="雾濛濛脸型"/>
+      </imgdir>
+      <imgdir name="53843">
+        <string name="name" value="沉香脸型"/>
+      </imgdir>
+      <imgdir name="53873">
+        <string name="name" value="晴天脸型"/>
+      </imgdir>
+      <imgdir name="53894">
+        <string name="name" value="什么事表情"/>
+      </imgdir>
+      <imgdir name="54010">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54016">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54110">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54116">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54210">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54216">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54310">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54316">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54410">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54416">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54510">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54516">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54610">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54616">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54710">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54716">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54805">
+        <string name="name" value="买给我嘛脸型"/>
+      </imgdir>
+      <imgdir name="54810">
+        <string name="name" value="索拉瑞亚脸型"/>
+      </imgdir>
+      <imgdir name="54816">
+        <string name="name" value="低垂眼眸脸型"/>
+      </imgdir>
+      <imgdir name="54845">
+        <string name="name" value="雾濛濛脸型"/>
+      </imgdir>
+      <imgdir name="54857">
+        <string name="name" value="沉香脸型"/>
+      </imgdir>
+      <imgdir name="54893">
+        <string name="name" value="晴天脸型"/>
+      </imgdir>
+      <imgdir name="55815">
+        <string name="name" value="温润眼眶脸型"/>
+      </imgdir>
+      <imgdir name="56814">
+        <string name="name" value="什么事表情"/>
+      </imgdir>
+      <imgdir name="56835">
+        <string name="name" value="温润眼眶脸型"/>
+      </imgdir>
     </imgdir>
     <imgdir name="Glove">
       <imgdir name="1080000">
@@ -61704,7 +62415,7 @@
         <string name="name" value="褐色短中分"/>
       </imgdir>
       <imgdir name="30010">
-        <string name="name" value="窿鸥 赣府"/>
+        <string name="name" value="Zeta发型"/>
       </imgdir>
       <imgdir name="30020">
         <string name="name" value="黑色酷型侧分"/>
@@ -114783,6 +115494,1263 @@
       </imgdir>
       <imgdir name="71597">
         <string name="name" value="褐色蓬蓬双马尾发型"/>
+      </imgdir>
+      <imgdir name="30011">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30012">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30013">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30014">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30015">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30016">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30017">
+        <string name="name" value="Zeta发型"/>
+      </imgdir>
+      <imgdir name="30960">
+        <string name="name" value="黑色清爽少年短发"/>
+      </imgdir>
+      <imgdir name="30963">
+        <string name="name" value="黄色清爽少年短发"/>
+      </imgdir>
+      <imgdir name="30964">
+        <string name="name" value="绿色清爽少年短发"/>
+      </imgdir>
+      <imgdir name="30966">
+        <string name="name" value="紫色清爽少年短发"/>
+      </imgdir>
+      <imgdir name="30967">
+        <string name="name" value="褐色清爽少年短发"/>
+      </imgdir>
+      <imgdir name="30970">
+        <string name="name" value="黑色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30971">
+        <string name="name" value="红色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30972">
+        <string name="name" value="橙色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30973">
+        <string name="name" value="黄色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30974">
+        <string name="name" value="绿色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30975">
+        <string name="name" value="蓝色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30976">
+        <string name="name" value="紫色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="30977">
+        <string name="name" value="褐色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31970">
+        <string name="name" value="黑色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31971">
+        <string name="name" value="红色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31972">
+        <string name="name" value="橙色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31973">
+        <string name="name" value="黄色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31974">
+        <string name="name" value="绿色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31975">
+        <string name="name" value="蓝色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31976">
+        <string name="name" value="紫色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31977">
+        <string name="name" value="褐色阿苏莎发型"/>
+      </imgdir>
+      <imgdir name="31980">
+        <string name="name" value="未命名31980"/>
+      </imgdir>
+      <imgdir name="31981">
+        <string name="name" value="未命名31981"/>
+      </imgdir>
+      <imgdir name="31982">
+        <string name="name" value="未命名31982"/>
+      </imgdir>
+      <imgdir name="31983">
+        <string name="name" value="未命名31983"/>
+      </imgdir>
+      <imgdir name="31984">
+        <string name="name" value="未命名31984"/>
+      </imgdir>
+      <imgdir name="31985">
+        <string name="name" value="未命名31985"/>
+      </imgdir>
+      <imgdir name="31986">
+        <string name="name" value="未命名31986"/>
+      </imgdir>
+      <imgdir name="31987">
+        <string name="name" value="未命名31987"/>
+      </imgdir>
+      <imgdir name="32000">
+        <string name="name" value="未命名32000"/>
+      </imgdir>
+      <imgdir name="32001">
+        <string name="name" value="未命名32001"/>
+      </imgdir>
+      <imgdir name="32002">
+        <string name="name" value="未命名32002"/>
+      </imgdir>
+      <imgdir name="32003">
+        <string name="name" value="未命名32003"/>
+      </imgdir>
+      <imgdir name="32004">
+        <string name="name" value="未命名32004"/>
+      </imgdir>
+      <imgdir name="32005">
+        <string name="name" value="未命名32005"/>
+      </imgdir>
+      <imgdir name="32006">
+        <string name="name" value="未命名32006"/>
+      </imgdir>
+      <imgdir name="32007">
+        <string name="name" value="未命名32007"/>
+      </imgdir>
+      <imgdir name="32010">
+        <string name="name" value="未命名32010"/>
+      </imgdir>
+      <imgdir name="32011">
+        <string name="name" value="未命名32011"/>
+      </imgdir>
+      <imgdir name="32012">
+        <string name="name" value="未命名32012"/>
+      </imgdir>
+      <imgdir name="32013">
+        <string name="name" value="未命名32013"/>
+      </imgdir>
+      <imgdir name="32014">
+        <string name="name" value="未命名32014"/>
+      </imgdir>
+      <imgdir name="32015">
+        <string name="name" value="未命名32015"/>
+      </imgdir>
+      <imgdir name="32016">
+        <string name="name" value="未命名32016"/>
+      </imgdir>
+      <imgdir name="32017">
+        <string name="name" value="未命名32017"/>
+      </imgdir>
+      <imgdir name="32020">
+        <string name="name" value="未命名32020"/>
+      </imgdir>
+      <imgdir name="32021">
+        <string name="name" value="未命名32021"/>
+      </imgdir>
+      <imgdir name="32022">
+        <string name="name" value="未命名32022"/>
+      </imgdir>
+      <imgdir name="32023">
+        <string name="name" value="未命名32023"/>
+      </imgdir>
+      <imgdir name="32024">
+        <string name="name" value="未命名32024"/>
+      </imgdir>
+      <imgdir name="32025">
+        <string name="name" value="未命名32025"/>
+      </imgdir>
+      <imgdir name="32026">
+        <string name="name" value="未命名32026"/>
+      </imgdir>
+      <imgdir name="32027">
+        <string name="name" value="未命名32027"/>
+      </imgdir>
+      <imgdir name="32030">
+        <string name="name" value="未命名32030"/>
+      </imgdir>
+      <imgdir name="32031">
+        <string name="name" value="未命名32031"/>
+      </imgdir>
+      <imgdir name="32032">
+        <string name="name" value="未命名32032"/>
+      </imgdir>
+      <imgdir name="32033">
+        <string name="name" value="未命名32033"/>
+      </imgdir>
+      <imgdir name="32034">
+        <string name="name" value="未命名32034"/>
+      </imgdir>
+      <imgdir name="32035">
+        <string name="name" value="未命名32035"/>
+      </imgdir>
+      <imgdir name="32036">
+        <string name="name" value="未命名32036"/>
+      </imgdir>
+      <imgdir name="32037">
+        <string name="name" value="未命名32037"/>
+      </imgdir>
+      <imgdir name="32040">
+        <string name="name" value="未命名32040"/>
+      </imgdir>
+      <imgdir name="32041">
+        <string name="name" value="未命名32041"/>
+      </imgdir>
+      <imgdir name="32042">
+        <string name="name" value="未命名32042"/>
+      </imgdir>
+      <imgdir name="32043">
+        <string name="name" value="未命名32043"/>
+      </imgdir>
+      <imgdir name="32044">
+        <string name="name" value="未命名32044"/>
+      </imgdir>
+      <imgdir name="32045">
+        <string name="name" value="未命名32045"/>
+      </imgdir>
+      <imgdir name="32046">
+        <string name="name" value="未命名32046"/>
+      </imgdir>
+      <imgdir name="32047">
+        <string name="name" value="未命名32047"/>
+      </imgdir>
+      <imgdir name="32050">
+        <string name="name" value="黑色天狗发型"/>
+      </imgdir>
+      <imgdir name="32051">
+        <string name="name" value="红色天狗发型"/>
+      </imgdir>
+      <imgdir name="32052">
+        <string name="name" value="橙色天狗发型"/>
+      </imgdir>
+      <imgdir name="32053">
+        <string name="name" value="黄色天狗发型"/>
+      </imgdir>
+      <imgdir name="32054">
+        <string name="name" value="绿色天狗发型"/>
+      </imgdir>
+      <imgdir name="32055">
+        <string name="name" value="蓝色天狗发型"/>
+      </imgdir>
+      <imgdir name="32056">
+        <string name="name" value="紫色天狗发型"/>
+      </imgdir>
+      <imgdir name="32057">
+        <string name="name" value="褐色天狗发型"/>
+      </imgdir>
+      <imgdir name="32310">
+        <string name="name" value="黑色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32311">
+        <string name="name" value="红色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32312">
+        <string name="name" value="橙色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32313">
+        <string name="name" value="黄色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32314">
+        <string name="name" value="绿色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32315">
+        <string name="name" value="蓝色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32316">
+        <string name="name" value="紫色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32317">
+        <string name="name" value="褐色俏皮女郎发型"/>
+      </imgdir>
+      <imgdir name="32320">
+        <string name="name" value="黑色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32321">
+        <string name="name" value="红色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32322">
+        <string name="name" value="橙色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32323">
+        <string name="name" value="黄色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32324">
+        <string name="name" value="绿色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32325">
+        <string name="name" value="蓝色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32326">
+        <string name="name" value="紫色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32327">
+        <string name="name" value="褐色吉恩发型"/>
+      </imgdir>
+      <imgdir name="32330">
+        <string name="name" value="黑色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32331">
+        <string name="name" value="红色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32332">
+        <string name="name" value="橙色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32333">
+        <string name="name" value="黄色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32334">
+        <string name="name" value="绿色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32335">
+        <string name="name" value="蓝色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32336">
+        <string name="name" value="紫色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32337">
+        <string name="name" value="褐色洛克西发型"/>
+      </imgdir>
+      <imgdir name="32340">
+        <string name="name" value="黑色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32341">
+        <string name="name" value="红色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32342">
+        <string name="name" value="橙色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32343">
+        <string name="name" value="黄色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32344">
+        <string name="name" value="绿色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32345">
+        <string name="name" value="蓝色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32346">
+        <string name="name" value="紫色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32347">
+        <string name="name" value="褐色狂野猎手发型"/>
+      </imgdir>
+      <imgdir name="32350">
+        <string name="name" value="黑色龙神发型"/>
+      </imgdir>
+      <imgdir name="32351">
+        <string name="name" value="红色龙神发型"/>
+      </imgdir>
+      <imgdir name="32352">
+        <string name="name" value="橙色龙神发型"/>
+      </imgdir>
+      <imgdir name="32353">
+        <string name="name" value="黄色龙神发型"/>
+      </imgdir>
+      <imgdir name="32354">
+        <string name="name" value="银色龙神发型"/>
+      </imgdir>
+      <imgdir name="32355">
+        <string name="name" value="蓝色龙神发型"/>
+      </imgdir>
+      <imgdir name="32356">
+        <string name="name" value="紫色龙神发型"/>
+      </imgdir>
+      <imgdir name="32357">
+        <string name="name" value="褐色龙神发型"/>
+      </imgdir>
+      <imgdir name="32360">
+        <string name="name" value="黑色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32361">
+        <string name="name" value="红色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32362">
+        <string name="name" value="橙色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32363">
+        <string name="name" value="黄色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32364">
+        <string name="name" value="绿色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32365">
+        <string name="name" value="蓝色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32366">
+        <string name="name" value="紫色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32367">
+        <string name="name" value="褐色暗影双刀发型"/>
+      </imgdir>
+      <imgdir name="32370">
+        <string name="name" value="黑色狂热发型"/>
+      </imgdir>
+      <imgdir name="32371">
+        <string name="name" value="红色狂热发型"/>
+      </imgdir>
+      <imgdir name="32372">
+        <string name="name" value="橙色狂热发型"/>
+      </imgdir>
+      <imgdir name="32373">
+        <string name="name" value="黄色狂热发型"/>
+      </imgdir>
+      <imgdir name="32374">
+        <string name="name" value="绿色狂热发型"/>
+      </imgdir>
+      <imgdir name="32375">
+        <string name="name" value="蓝色狂热发型"/>
+      </imgdir>
+      <imgdir name="32376">
+        <string name="name" value="紫色狂热发型"/>
+      </imgdir>
+      <imgdir name="32377">
+        <string name="name" value="褐色狂热发型"/>
+      </imgdir>
+      <imgdir name="32380">
+        <string name="name" value="黑色重金属发型"/>
+      </imgdir>
+      <imgdir name="32381">
+        <string name="name" value="红色重金属发型"/>
+      </imgdir>
+      <imgdir name="32382">
+        <string name="name" value="橙色重金属发型"/>
+      </imgdir>
+      <imgdir name="32383">
+        <string name="name" value="黄色重金属发型"/>
+      </imgdir>
+      <imgdir name="32384">
+        <string name="name" value="绿色重金属发型"/>
+      </imgdir>
+      <imgdir name="32385">
+        <string name="name" value="蓝色重金属发型"/>
+      </imgdir>
+      <imgdir name="32386">
+        <string name="name" value="紫色重金属发型"/>
+      </imgdir>
+      <imgdir name="32387">
+        <string name="name" value="褐色重金属发型"/>
+      </imgdir>
+      <imgdir name="32390">
+        <string name="name" value="黑色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32391">
+        <string name="name" value="红色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32392">
+        <string name="name" value="橙色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32393">
+        <string name="name" value="黄色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32394">
+        <string name="name" value="绿色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32395">
+        <string name="name" value="蓝色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32396">
+        <string name="name" value="紫色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32397">
+        <string name="name" value="褐色凌乱睡醒发型"/>
+      </imgdir>
+      <imgdir name="32400">
+        <string name="name" value="黑色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32401">
+        <string name="name" value="红色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32402">
+        <string name="name" value="橙色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32403">
+        <string name="name" value="黄色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32404">
+        <string name="name" value="绿色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32405">
+        <string name="name" value="蓝色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32406">
+        <string name="name" value="紫色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32407">
+        <string name="name" value="褐色亚历克斯发型"/>
+      </imgdir>
+      <imgdir name="32410">
+        <string name="name" value="黑色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32411">
+        <string name="name" value="红色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32412">
+        <string name="name" value="白色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32413">
+        <string name="name" value="黄色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32414">
+        <string name="name" value="绿色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32415">
+        <string name="name" value="蓝色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32416">
+        <string name="name" value="紫色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32417">
+        <string name="name" value="褐色蓬乱长发发型"/>
+      </imgdir>
+      <imgdir name="32420">
+        <string name="name" value="黑色偶像发型"/>
+      </imgdir>
+      <imgdir name="32421">
+        <string name="name" value="红色偶像发型"/>
+      </imgdir>
+      <imgdir name="32422">
+        <string name="name" value="橙色偶像发型"/>
+      </imgdir>
+      <imgdir name="32423">
+        <string name="name" value="黄色偶像发型"/>
+      </imgdir>
+      <imgdir name="32424">
+        <string name="name" value="绿色偶像发型"/>
+      </imgdir>
+      <imgdir name="32425">
+        <string name="name" value="蓝色偶像发型"/>
+      </imgdir>
+      <imgdir name="32426">
+        <string name="name" value="紫色偶像发型"/>
+      </imgdir>
+      <imgdir name="32427">
+        <string name="name" value="褐色偶像发型"/>
+      </imgdir>
+      <imgdir name="32460">
+        <string name="name" value="黑色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32461">
+        <string name="name" value="红色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32462">
+        <string name="name" value="橙色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32463">
+        <string name="name" value="黄色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32464">
+        <string name="name" value="绿色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32465">
+        <string name="name" value="蓝色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32466">
+        <string name="name" value="紫色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32467">
+        <string name="name" value="褐色爆炸头发型"/>
+      </imgdir>
+      <imgdir name="32480">
+        <string name="name" value="黑色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32481">
+        <string name="name" value="红色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32482">
+        <string name="name" value="橙色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32483">
+        <string name="name" value="黄色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32484">
+        <string name="name" value="绿色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32485">
+        <string name="name" value="蓝色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32486">
+        <string name="name" value="紫色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32487">
+        <string name="name" value="褐色海风海藻发型"/>
+      </imgdir>
+      <imgdir name="32520">
+        <string name="name" value="黑色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32521">
+        <string name="name" value="红色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32522">
+        <string name="name" value="橙色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32523">
+        <string name="name" value="黄色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32524">
+        <string name="name" value="绿色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32525">
+        <string name="name" value="蓝色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32526">
+        <string name="name" value="紫色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32527">
+        <string name="name" value="褐色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="32530">
+        <string name="name" value="黑色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32531">
+        <string name="name" value="红色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32532">
+        <string name="name" value="橙色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32533">
+        <string name="name" value="黄色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32534">
+        <string name="name" value="绿色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32535">
+        <string name="name" value="蓝色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32536">
+        <string name="name" value="紫色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32537">
+        <string name="name" value="褐色西尔女士发型"/>
+      </imgdir>
+      <imgdir name="32540">
+        <string name="name" value="黑色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32541">
+        <string name="name" value="红色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32542">
+        <string name="name" value="橙色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32543">
+        <string name="name" value="黄色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32544">
+        <string name="name" value="绿色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32545">
+        <string name="name" value="蓝色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32546">
+        <string name="name" value="紫色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32547">
+        <string name="name" value="褐色浪漫编发发型"/>
+      </imgdir>
+      <imgdir name="32550">
+        <string name="name" value="黑色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32551">
+        <string name="name" value="红色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32552">
+        <string name="name" value="橙色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32553">
+        <string name="name" value="黄色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32554">
+        <string name="name" value="绿色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32555">
+        <string name="name" value="蓝色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32556">
+        <string name="name" value="紫色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32557">
+        <string name="name" value="褐色甜美猫咪发型"/>
+      </imgdir>
+      <imgdir name="32560">
+        <string name="name" value="黑色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32561">
+        <string name="name" value="红色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32563">
+        <string name="name" value="黄色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32564">
+        <string name="name" value="绿色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32565">
+        <string name="name" value="蓝色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32566">
+        <string name="name" value="紫色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32567">
+        <string name="name" value="褐色活力运动短发"/>
+      </imgdir>
+      <imgdir name="32640">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32641">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32642">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32643">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32644">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32645">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32646">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="32647">
+        <string name="name" value="桐人发型"/>
+      </imgdir>
+      <imgdir name="33010">
+        <string name="name" value="黑色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33011">
+        <string name="name" value="红色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33012">
+        <string name="name" value="橙色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33013">
+        <string name="name" value="黄色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33014">
+        <string name="name" value="绿色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33015">
+        <string name="name" value="蓝色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33016">
+        <string name="name" value="紫色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33017">
+        <string name="name" value="褐色莉兹发型"/>
+      </imgdir>
+      <imgdir name="33020">
+        <string name="name" value="黑色优伊发型"/>
+      </imgdir>
+      <imgdir name="33021">
+        <string name="name" value="红色优伊发型"/>
+      </imgdir>
+      <imgdir name="33022">
+        <string name="name" value="橙色优伊发型"/>
+      </imgdir>
+      <imgdir name="33023">
+        <string name="name" value="黄色优伊发型"/>
+      </imgdir>
+      <imgdir name="33024">
+        <string name="name" value="绿色优伊发型"/>
+      </imgdir>
+      <imgdir name="33025">
+        <string name="name" value="蓝色优伊发型"/>
+      </imgdir>
+      <imgdir name="33026">
+        <string name="name" value="紫色优伊发型"/>
+      </imgdir>
+      <imgdir name="33027">
+        <string name="name" value="褐色优伊发型"/>
+      </imgdir>
+      <imgdir name="34580">
+        <string name="name" value="白色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34581">
+        <string name="name" value="红色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34582">
+        <string name="name" value="橙色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34583">
+        <string name="name" value="黄色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34584">
+        <string name="name" value="绿色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34585">
+        <string name="name" value="蓝色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34586">
+        <string name="name" value="紫色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="34587">
+        <string name="name" value="褐色肉桂卷发型"/>
+      </imgdir>
+      <imgdir name="36060">
+        <string name="name" value="黑色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36061">
+        <string name="name" value="红色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36062">
+        <string name="name" value="橙色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36063">
+        <string name="name" value="黄色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36064">
+        <string name="name" value="绿色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36065">
+        <string name="name" value="蓝色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36066">
+        <string name="name" value="紫色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36067">
+        <string name="name" value="褐色夜曲发型"/>
+      </imgdir>
+      <imgdir name="36270">
+        <string name="name" value="黑色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36271">
+        <string name="name" value="红色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36272">
+        <string name="name" value="橙色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36273">
+        <string name="name" value="黄色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36274">
+        <string name="name" value="绿色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36275">
+        <string name="name" value="蓝色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36276">
+        <string name="name" value="紫色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36277">
+        <string name="name" value="褐色浪子波浪发型"/>
+      </imgdir>
+      <imgdir name="36610">
+        <string name="name" value="黑色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36611">
+        <string name="name" value="红色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36612">
+        <string name="name" value="橙色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36613">
+        <string name="name" value="黄色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36614">
+        <string name="name" value="绿色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36615">
+        <string name="name" value="蓝色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36616">
+        <string name="name" value="紫色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36617">
+        <string name="name" value="褐色战国硬派发型"/>
+      </imgdir>
+      <imgdir name="36960">
+        <string name="name" value="黑色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36961">
+        <string name="name" value="红色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36962">
+        <string name="name" value="橙色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36963">
+        <string name="name" value="黄色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36964">
+        <string name="name" value="绿色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36965">
+        <string name="name" value="蓝色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36966">
+        <string name="name" value="紫色狂战士发型"/>
+      </imgdir>
+      <imgdir name="36967">
+        <string name="name" value="褐色狂战士发型"/>
+      </imgdir>
+      <imgdir name="37150">
+        <string name="name" value="黑色利落发型"/>
+      </imgdir>
+      <imgdir name="37151">
+        <string name="name" value="红色利落发型"/>
+      </imgdir>
+      <imgdir name="37152">
+        <string name="name" value="橙色利落发型"/>
+      </imgdir>
+      <imgdir name="37153">
+        <string name="name" value="黄色利落发型"/>
+      </imgdir>
+      <imgdir name="37154">
+        <string name="name" value="绿色利落发型"/>
+      </imgdir>
+      <imgdir name="37155">
+        <string name="name" value="蓝色利落发型"/>
+      </imgdir>
+      <imgdir name="37156">
+        <string name="name" value="紫色利落发型"/>
+      </imgdir>
+      <imgdir name="37157">
+        <string name="name" value="褐色利落发型"/>
+      </imgdir>
+      <imgdir name="37160">
+        <string name="name" value="黑色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37161">
+        <string name="name" value="红色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37162">
+        <string name="name" value="橙色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37163">
+        <string name="name" value="黄色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37164">
+        <string name="name" value="绿色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37165">
+        <string name="name" value="蓝色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37166">
+        <string name="name" value="紫色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37167">
+        <string name="name" value="褐色蓬松刘海发型"/>
+      </imgdir>
+      <imgdir name="37170">
+        <string name="name" value="黑色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37171">
+        <string name="name" value="红色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37172">
+        <string name="name" value="橙色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37173">
+        <string name="name" value="黄色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37174">
+        <string name="name" value="绿色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37175">
+        <string name="name" value="蓝色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37176">
+        <string name="name" value="紫色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="37177">
+        <string name="name" value="褐色飞扬刘海发型"/>
+      </imgdir>
+      <imgdir name="38510">
+        <string name="name" value="黑色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38511">
+        <string name="name" value="红色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38512">
+        <string name="name" value="白色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38513">
+        <string name="name" value="黄色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38514">
+        <string name="name" value="绿色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38515">
+        <string name="name" value="蓝色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38516">
+        <string name="name" value="紫色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="38517">
+        <string name="name" value="褐色神秘波波头发型"/>
+      </imgdir>
+      <imgdir name="39340">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39341">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39342">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39343">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39344">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39345">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39346">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39347">
+        <string name="name" value="爱蜜莉雅发型"/>
+      </imgdir>
+      <imgdir name="39420">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39421">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39422">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39423">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39424">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39425">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39426">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39427">
+        <string name="name" value="小樱发型"/>
+      </imgdir>
+      <imgdir name="39430">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39431">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39432">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39433">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39434">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39435">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39436">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="39437">
+        <string name="name" value="小狼发型"/>
+      </imgdir>
+      <imgdir name="40080">
+        <string name="name" value="黑色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40081">
+        <string name="name" value="红色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40082">
+        <string name="name" value="橙色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40083">
+        <string name="name" value="黄色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40084">
+        <string name="name" value="绿色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40085">
+        <string name="name" value="蓝色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40086">
+        <string name="name" value="紫色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="40087">
+        <string name="name" value="褐色绅士健司发型"/>
+      </imgdir>
+      <imgdir name="43260">
+        <string name="name" value="黑色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43261">
+        <string name="name" value="红色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43262">
+        <string name="name" value="橙色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43263">
+        <string name="name" value="黄色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43264">
+        <string name="name" value="绿色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43265">
+        <string name="name" value="蓝色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43266">
+        <string name="name" value="紫色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43267">
+        <string name="name" value="褐色和服盘发发型(男)"/>
+      </imgdir>
+      <imgdir name="43270">
+        <string name="name" value="黑色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43271">
+        <string name="name" value="红色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43272">
+        <string name="name" value="橙色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43273">
+        <string name="name" value="黄色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43274">
+        <string name="name" value="绿色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43275">
+        <string name="name" value="蓝色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43276">
+        <string name="name" value="紫色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="43277">
+        <string name="name" value="褐色剑豪发型(男)"/>
+      </imgdir>
+      <imgdir name="44440">
+        <string name="name" value="黑色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44441">
+        <string name="name" value="红色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44442">
+        <string name="name" value="橙色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44443">
+        <string name="name" value="黄色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44444">
+        <string name="name" value="绿色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44445">
+        <string name="name" value="蓝色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44446">
+        <string name="name" value="紫色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44447">
+        <string name="name" value="褐色和服盘发发型(女)"/>
+      </imgdir>
+      <imgdir name="44450">
+        <string name="name" value="黑色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44451">
+        <string name="name" value="红色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44452">
+        <string name="name" value="橙色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44453">
+        <string name="name" value="黄色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44454">
+        <string name="name" value="绿色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44455">
+        <string name="name" value="蓝色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44456">
+        <string name="name" value="紫色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="44457">
+        <string name="name" value="褐色兽耳发型(女)"/>
+      </imgdir>
+      <imgdir name="45490">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45491">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45492">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45493">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45494">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45495">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45496">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="45497">
+        <string name="name" value="花露发型"/>
+      </imgdir>
+      <imgdir name="47140">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47141">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47142">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47143">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47144">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47145">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47146">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47147">
+        <string name="name" value="知世发型"/>
+      </imgdir>
+      <imgdir name="47180">
+        <string name="name" value="黑色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47181">
+        <string name="name" value="红色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47182">
+        <string name="name" value="橙色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47183">
+        <string name="name" value="黄色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47184">
+        <string name="name" value="绿色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47185">
+        <string name="name" value="蓝色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47186">
+        <string name="name" value="紫色德古拉伯爵发型"/>
+      </imgdir>
+      <imgdir name="47187">
+        <string name="name" value="褐色德古拉伯爵发型"/>
       </imgdir>
     </imgdir>
     <imgdir name="Longcoat">

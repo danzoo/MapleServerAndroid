@@ -278,6 +278,9 @@ public final class ItemConstants {
     }
 
     public static boolean isHair(int itemId) {
-        return itemId >= 30000 && itemId < 35000;
+        // 3xxxx/4xxxx are the classic and event styles, 6xxxx/7xxxx the newer ones;
+        // 5xxxx and 8xxxx belong to isFace above.
+        return (itemId >= 30000 && itemId < 50000)
+                || (itemId >= 60000 && itemId < 80000);
     }
 }
